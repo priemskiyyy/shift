@@ -1,0 +1,63 @@
+{
+  "name": "@priemskiyyy/shift-op-sqlite",
+  "version": "0.1.0",
+  "description": "op-sqlite for Shift: a durable transactional queue, with WAL on its modern bundled SQLite, over the op-sqlite you pass in.",
+  "type": "module",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/priemskiyyy/shift.git",
+    "directory": "packages/adapters/op-sqlite"
+  },
+  "bugs": {
+    "url": "https://github.com/priemskiyyy/shift/issues"
+  },
+  "homepage": "https://github.com/priemskiyyy/shift/tree/main/packages/adapters/op-sqlite#readme",
+  "keywords": [
+    "shift",
+    "op-sqlite",
+    "sqlite",
+    "queue",
+    "react-native",
+    "adapter",
+    "typescript"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "sideEffects": false,
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsdown",
+    "lint:typescript": "tsc --noEmit -p .",
+    "lint:eslint": "eslint src",
+    "test:unit": "vitest run --root ../../.. --project adapters/op-sqlite"
+  },
+  "peerDependencies": {
+    "@priemskiyyy/shift": ">=0.1.0-0 <0.2.0-0",
+    "@priemskiyyy/shift-sqlite": ">=0.1.0-0 <0.2.0-0",
+    "@op-engineering/op-sqlite": ">=18.0.0 <19"
+  },
+  "devDependencies": {
+    "@priemskiyyy/shift": "workspace:*",
+    "@priemskiyyy/shift-sqlite": "workspace:*"
+  },
+  "peerDependenciesMeta": {
+    "@op-engineering/op-sqlite": {
+      "optional": true
+    }
+  }
+}
