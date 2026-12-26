@@ -1,6 +1,7 @@
 import { Worker } from "node:worker_threads";
 
 import type { SqliteDatabase } from "src/types/SqliteDatabase";
+import type { SqliteRow } from "src/types/SqliteRow";
 import type { SqliteValue } from "src/types/SqliteValue";
 
 const workerCode = `
@@ -94,11 +95,11 @@ export const openNodeSqlite = async (name: string): Promise<SqliteDatabase> => {
     execAsync: async (sql) => {
       await send("exec", sql);
     },
-    runAsync: async (sql, parameters) =>
+    runAsync: async (sql, parameters): Promise<{ changes: number }> =>
       JSON.parse(await send("run", sql, parameters)),
-    getFirstAsync: async (sql, parameters = []) =>
+    getFirstAsync: async (sql, parameters = []): Promise<SqliteRow | null> =>
       JSON.parse(await send("first", sql, parameters)),
-    getAllAsync: async (sql, parameters = []) =>
+    getAllAsync: async (sql, parameters = []): Promise<SqliteRow[]> =>
       JSON.parse(await send("all", sql, parameters)),
     closeAsync: async () => {
       await send("close");
