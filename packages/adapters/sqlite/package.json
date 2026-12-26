@@ -1,0 +1,66 @@
+{
+  "name": "@priemskiyyy/shift-sqlite",
+  "version": "0.1.0",
+  "description": "SQLite for Shift: a durable transactional queue over any dedicated SQLite connection you open.",
+  "type": "module",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/priemskiyyy/shift.git",
+    "directory": "packages/adapters/sqlite"
+  },
+  "bugs": {
+    "url": "https://github.com/priemskiyyy/shift/issues"
+  },
+  "homepage": "https://github.com/priemskiyyy/shift/tree/main/packages/adapters/sqlite#readme",
+  "keywords": [
+    "shift",
+    "sqlite",
+    "queue",
+    "react-native",
+    "adapter",
+    "typescript"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "sideEffects": false,
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    },
+    "./testing": {
+      "types": "./dist/testing.d.ts",
+      "import": "./dist/testing.js",
+      "default": "./dist/testing.js"
+    }
+  },
+  "typesVersions": {
+    "*": {
+      "testing": [
+        "./dist/testing.d.ts"
+      ]
+    }
+  },
+  "scripts": {
+    "build": "tsdown",
+    "lint:typescript": "tsc --noEmit -p .",
+    "lint:eslint": "eslint src",
+    "test:unit": "vitest run --root ../../.. --project adapters/sqlite"
+  },
+  "peerDependencies": {
+    "@priemskiyyy/shift": ">=0.1.0-0 <0.2.0-0"
+  },
+  "devDependencies": {
+    "@priemskiyyy/shift": "workspace:*"
+  }
+}
