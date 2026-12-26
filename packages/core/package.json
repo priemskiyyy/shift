@@ -1,0 +1,78 @@
+{
+  "name": "@priemskiyyy/shift",
+  "version": "0.1.0",
+  "description": "Durable, typed, observable jobs for React Native.",
+  "type": "module",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/priemskiyyy/shift.git",
+    "directory": "packages/core"
+  },
+  "sideEffects": false,
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    },
+    "./mock": {
+      "types": "./dist/mock.d.ts",
+      "import": "./dist/mock.js",
+      "default": "./dist/mock.js"
+    },
+    "./testing": {
+      "types": "./dist/testing.d.ts",
+      "import": "./dist/testing.js",
+      "default": "./dist/testing.js"
+    },
+    "./adapter": {
+      "types": "./dist/adapter.d.ts",
+      "import": "./dist/adapter.js",
+      "default": "./dist/adapter.js"
+    }
+  },
+  "typesVersions": {
+    "*": {
+      "mock": [
+        "./dist/mock.d.ts"
+      ],
+      "testing": [
+        "./dist/testing.d.ts"
+      ],
+      "adapter": [
+        "./dist/adapter.d.ts"
+      ]
+    }
+  },
+  "scripts": {
+    "build": "tsdown",
+    "lint:typescript": "tsc --noEmit -p ."
+  },
+  "dependencies": {
+    "@noble/hashes": "^2.4.0",
+    "zod": "^4.1.12"
+  },
+  "bugs": {
+    "url": "https://github.com/priemskiyyy/shift/issues"
+  },
+  "homepage": "https://github.com/priemskiyyy/shift/tree/main/packages/core#readme",
+  "keywords": [
+    "react-native",
+    "job-queue",
+    "durable",
+    "background",
+    "offline",
+    "typescript"
+  ]
+}
