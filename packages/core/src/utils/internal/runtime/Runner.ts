@@ -508,6 +508,8 @@ export class Runner {
     reservation.physical = true;
     report.started += 1;
 
+    const remaining = deadline - runtime.monotonic();
+
     const scope = new ExecutionScope({
       job: authorized.job,
       session,
@@ -515,6 +517,8 @@ export class Runner {
       runtime,
       opportunity,
       deadline: deadline - SETTLE_MARGIN,
+      isShortened:
+        flow.shared && remaining < opportunity.budget - BUDGET_RESERVE,
       physicalSettled: () => {
         reservation.physical = false;
         reservation.release();
@@ -523,6 +527,7 @@ export class Runner {
     });
 
     countResult(await scope.run(prepared), report);
+    flow.shared = true;
   };
 
   #drain = async (
@@ -552,7 +557,14 @@ export class Runner {
     }
 
     const active = new Set<Promise<void>>();
-    const flow: ScanFlow = { stop: false, rescan: false, networkFailed: false };
+
+    const flow: ScanFlow = {
+      stop: false,
+      rescan: false,
+      networkFailed: false,
+      shared: false,
+    };
+
     let scanned = 0;
     let scan: CandidateScan | null = null;
 
