@@ -1,0 +1,21 @@
+{
+  "expo": {
+    "name": "Shift Dispatch",
+    "slug": "shift-dispatch",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "scheme": "shift-dispatch",
+    "userInterfaceStyle": "automatic",
+    "ios": {
+      "bundleIdentifier": "dev.shift.dispatch"
+    },
+    "android": {
+      "package": "dev.shift.dispatch"
+    },
+    "web": {
+      "bundler": "metro",
+      "output": "single"
+    },
+    "plugins": ["expo-background-task", "expo-sqlite"]
+  }
+}
