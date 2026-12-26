@@ -1,0 +1,29 @@
+version: 2
+
+# Actions are pinned to commit SHAs, so a new release arrives as a pull request
+# to read, not as a moved tag. The cooldown matches the workspace's
+# minimumReleaseAge: a release younger than that is not proposed.
+updates:
+  - package-ecosystem: github-actions
+    directories:
+      - /
+      - /.github/actions/setup
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 1
+    groups:
+      actions:
+        patterns:
+          - "*"
+
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
+    cooldown:
+      default-days: 1
+    groups:
+      development:
+        dependency-type: development
