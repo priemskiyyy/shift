@@ -1,0 +1,51 @@
+name: docs-test
+
+on:
+  workflow_call:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - "package.json"
+      - "pnpm-lock.yaml"
+      - "pnpm-workspace.yaml"
+      - "README.md"
+      - ".github/actions/setup/**"
+      - ".github/workflows/docs.test.yml"
+      - "docs/**"
+      - "packages/**"
+
+permissions:
+  contents: read
+
+env:
+  TZ: UTC
+
+concurrency:
+  group: docs-test-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  test:
+    name: docs-test
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Setup workspace
+        uses: ./.github/actions/setup
+
+      # The documented examples are typechecked against the declarations the packages ship.
+      - name: Build packages
+        run: pnpm build
+
+      - name: Typecheck every documented example
+        run: pnpm verify:snippets
+
+      - name: Build documentation
+        run: pnpm build:docs
+
+      - name: Verify pages, links and metadata
+        run: pnpm verify:docs
