@@ -1,0 +1,23 @@
+packages:
+  - packages/*
+  - packages/adapters/*
+  - examples/*
+
+# A release younger than a day is not installed, so a compromised publish has
+# time to be caught before it reaches this workspace.
+minimumReleaseAge: 1440
+
+# A transitive dependency cannot come from a git or tarball URL, and an
+# install script nobody listed under allowBuilds fails the install.
+blockExoticSubdeps: true
+strictDepBuilds: true
+
+allowBuilds:
+  esbuild: true
+
+# Known holes in what the examples and the tools bring along.
+overrides:
+  cross-spawn@7: ^7.1.1
+  shell-quote@1: ^1.11.0
+  vite@8: ^8.3.7
+  vitepress>vite: 6.4.6
