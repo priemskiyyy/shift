@@ -1,0 +1,49 @@
+{
+  "name": "@priemskiyyy/shift-devtools",
+  "version": "0.1.0",
+  "description": "A passive, payload-free inspector model for Shift.",
+  "type": "module",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/priemskiyyy/shift.git",
+    "directory": "packages/devtools"
+  },
+  "sideEffects": false,
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsdown",
+    "lint:typescript": "tsc --noEmit -p ."
+  },
+  "peerDependencies": {
+    "@priemskiyyy/shift": ">=0.1.0-0 <0.2.0-0"
+  },
+  "devDependencies": {
+    "@priemskiyyy/shift": "workspace:*"
+  },
+  "bugs": {
+    "url": "https://github.com/priemskiyyy/shift/issues"
+  },
+  "homepage": "https://github.com/priemskiyyy/shift/tree/main/packages/devtools#readme",
+  "keywords": [
+    "devtools",
+    "inspector",
+    "shift"
+  ]
+}
