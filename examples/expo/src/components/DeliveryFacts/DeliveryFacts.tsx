@@ -5,7 +5,7 @@ import { Fact } from "src/components/Fact/Fact";
 type DeliveryFactsProps = {
   title: string;
   note?: string;
-  facts: Array<{ label: string; value: string }>;
+  facts: { label: string; value: string }[];
 };
 
 export const DeliveryFacts: React.FunctionComponent<DeliveryFactsProps> = ({

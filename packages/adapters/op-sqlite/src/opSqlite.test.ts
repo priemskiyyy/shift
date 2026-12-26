@@ -15,7 +15,7 @@ const request = {
 };
 
 test("every session opens its own connection with the configured name and location", async () => {
-  const opened: Array<{ name: string; location: string | undefined }> = [];
+  const opened: { name: string; location: string | undefined }[] = [];
 
   const queue = opSqlite({
     database: { name: "shift.db", location: "/data" },

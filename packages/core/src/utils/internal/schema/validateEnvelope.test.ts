@@ -6,7 +6,7 @@ import { validateEnvelope } from "src/utils/internal/schema/validateEnvelope";
 type Page = { page: number };
 
 const record = () => {
-  const received: Array<object | string | number | boolean | null | undefined> =
+  const received: (object | string | number | boolean | null | undefined)[] =
     [];
 
   const schema: StandardSchema<Page, Page> = {

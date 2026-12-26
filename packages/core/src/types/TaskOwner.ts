@@ -8,7 +8,7 @@
  */
 export type TaskOwner = {
   /** The key parts the generation was activated with. */
-  key: Array<string | number | boolean | null>;
+  key: (string | number | boolean | null)[];
   /** The generation, which changes when the owner is replaced. */
   generation: string;
 };

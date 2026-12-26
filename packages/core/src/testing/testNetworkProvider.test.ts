@@ -52,7 +52,7 @@ const harnessOf = (
 });
 
 const failedChecks = async (create: () => NetworkProviderHarness) => {
-  const checks: Array<{ name: string; run: () => Promise<void> }> = [];
+  const checks: { name: string; run: () => Promise<void> }[] = [];
 
   testNetworkProvider({
     test: (name, run) => {

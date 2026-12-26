@@ -16,8 +16,7 @@ export const registerCandidatesTests = (register: Register) => {
         await first.submit(createSubmission(id));
       }
 
-      const ids = (jobs: Array<{ id: string }>) =>
-        jobs.map((job) => job.id).join();
+      const ids = (jobs: { id: string }[]) => jobs.map((job) => job.id).join();
 
       const newest = await first.queryJobs({ limit: 2, order: "newest" });
       const cursor = newest.at(-1)?.sequence;

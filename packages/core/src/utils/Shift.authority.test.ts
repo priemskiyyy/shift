@@ -336,7 +336,7 @@ test("an owned handler reads the owner key and generation its job was enqueued u
 test("a job enqueued before its task became owned is quarantined instead of running without an owner", async () => {
   const runtime = createMockRuntime();
   const queue = createMockQueue();
-  const owners: Array<TaskOwner | null> = [];
+  const owners: (TaskOwner | null)[] = [];
 
   const before = createShift({
     namespace: "became-owned",

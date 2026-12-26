@@ -7,7 +7,7 @@ export type OpSqliteDatabase = {
     params?: OpSqliteScalar[],
   ) => Promise<{
     rowsAffected: number;
-    rows: Array<Record<string, OpSqliteScalar>>;
+    rows: Record<string, OpSqliteScalar>[];
   }>;
   closeAsync: () => Promise<void>;
 };

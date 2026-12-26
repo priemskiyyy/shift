@@ -125,9 +125,14 @@ const play = async (load: Load) => {
 
     if (load.driver === "run" && !isRunning) {
       isRunning = true;
-      jobs.run().finally(() => {
-        isRunning = false;
-      });
+      jobs.run().then(
+        () => {
+          isRunning = false;
+        },
+        (error: Error) => {
+          throw error;
+        },
+      );
     }
 
     await runtime.advance(TICK);

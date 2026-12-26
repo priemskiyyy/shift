@@ -1,6 +1,6 @@
 import type { JobState } from "@priemskiyyy/shift";
 
-export const OUTCOME_LEGEND: Array<{ state: JobState; meaning: string }> = [
+export const OUTCOME_LEGEND: { state: JobState; meaning: string }[] = [
   {
     state: "queued",
     meaning:

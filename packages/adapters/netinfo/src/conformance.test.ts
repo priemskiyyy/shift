@@ -9,8 +9,8 @@ import {
 import { netInfo } from "src/netInfo";
 import type { NetInfoOptions } from "src/types/NetInfoOptions";
 
-const PLATFORMS: Array<NetInfoOptions["platform"]> = ["ios", "android", "web"];
-const REACHABILITIES: Array<"probe" | "ignore"> = ["probe", "ignore"];
+const PLATFORMS: NetInfoOptions["platform"][] = ["ios", "android", "web"];
+const REACHABILITIES: ("probe" | "ignore")[] = ["probe", "ignore"];
 
 for (const platform of PLATFORMS) {
   for (const reachability of REACHABILITIES) {

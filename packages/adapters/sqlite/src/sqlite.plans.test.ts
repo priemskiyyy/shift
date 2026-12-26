@@ -12,7 +12,7 @@ const planOf = async (
   path: string,
   run: (queue: QueueSession) => Promise<object>,
 ) => {
-  const selects: Array<{ sql: string; parameters: SqliteValue[] }> = [];
+  const selects: { sql: string; parameters: SqliteValue[] }[] = [];
 
   const sdk: NodeSqliteSdk = {
     openDatabaseAsync: async (name, options) => {

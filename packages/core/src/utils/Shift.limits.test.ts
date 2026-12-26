@@ -51,7 +51,7 @@ test("input nested 32 levels deep is accepted and 33 levels is rejected before v
   const jobs = create();
 
   try {
-    const wraps: Array<"array" | "object"> = ["array", "object"];
+    const wraps: ("array" | "object")[] = ["array", "object"];
 
     for (const wrap of wraps) {
       expect((await jobs.task("tree").enqueue(nested(32, wrap))).status).toBe(

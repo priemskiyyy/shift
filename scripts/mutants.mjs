@@ -907,17 +907,17 @@ export const mutants = [
     tests: ["packages/adapters/sqlite/src/sqlite.damagedSlot.test.ts"],
   },
   {
-    describes: "a lost answer to BEGIN keeps the write lock",
-    file: "packages/adapters/sqlite/src/utils/SqliteConnection.ts",
-    find: 'nothing to roll back.\n      await connection.execAsync("ROLLBACK").catch(() => {});',
-    replace: "nothing to roll back.",
-    tests: ["packages/adapters/sqlite/src/sqlite.lostBegin.test.ts"],
-  },
-  {
     describes: "op-sqlite gets a location that is not set",
     file: "packages/adapters/op-sqlite/src/opSqlite.ts",
     find: "...(location === undefined ? {} : { location })",
     replace: "location",
     tests: ["packages/adapters/op-sqlite/src/opSqlite.test.ts"],
+  },
+  {
+    describes: "a lost answer to BEGIN keeps the write lock",
+    file: "packages/adapters/sqlite/src/utils/SqliteConnection.ts",
+    find: 'keep the write lock.\n      await connection.execAsync("ROLLBACK")',
+    replace: "keep the write lock.\n      await Promise.resolve()",
+    tests: ["packages/adapters/sqlite/src/sqlite.lostBegin.test.ts"],
   },
 ];

@@ -14,7 +14,7 @@ const rejected: EnqueueResult<TaskDefinition> = {
 };
 
 test("an answer that is known is returned as it is", async () => {
-  const recoveries: Array<{ request?: { id: string } }> = [];
+  const recoveries: { request?: { id: string } }[] = [];
 
   const result = await enqueueRecovering(async (recovery) => {
     recoveries.push(recovery);
@@ -27,7 +27,7 @@ test("an answer that is known is returned as it is", async () => {
 });
 
 test("an unknown answer is asked again once with the same request ID", async () => {
-  const recoveries: Array<{ request?: { id: string } }> = [];
+  const recoveries: { request?: { id: string } }[] = [];
 
   const result = await enqueueRecovering(async (recovery) => {
     recoveries.push(recovery);

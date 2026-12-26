@@ -21,7 +21,7 @@ export type SubmissionOptions = {
   effect?: { key: string };
   /** A second job with the same key and input joins the first instead of being created. `join-pending` joins until the first job is claimed, and `join-active` until it ends. */
   dedupe?: {
-    key: Array<string | number | boolean | null>;
+    key: (string | number | boolean | null)[];
     mode: "join-pending" | "join-active";
   };
   /** When the job becomes eligible: after a relative `delay`, or at an absolute `notBefore`, never both. `expires` is the last admissible start, an absolute time in epoch milliseconds, not a completion deadline. */

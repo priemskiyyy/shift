@@ -102,7 +102,9 @@ export class QueueClient {
       .then(async (session) => {
         if (this.#closed) {
           await withinBudget(this.runtime, session.close(), CLOSE_GRACE).catch(
-            () => {},
+            () => {
+              // Closing is best effort, and the disposal is the answer.
+            },
           );
 
           throw new ShiftError({
@@ -206,8 +208,9 @@ export class QueueClient {
       return;
     }
 
-    // Closing is best effort: a driver that times out or fails to close must not reject disposal.
-    await withinBudget(this.runtime, closing, CLOSE_GRACE).catch(() => {});
+    await withinBudget(this.runtime, closing, CLOSE_GRACE).catch(() => {
+      // Closing is best effort: a driver that times out or fails to close must not reject disposal.
+    });
   };
 
   #notify = (change: QueueChange = UNKNOWN_CHANGE) => {

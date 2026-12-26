@@ -42,7 +42,7 @@ const database = async (
 };
 
 const open = (path: string) => {
-  const resumed: Array<number | undefined> = [];
+  const resumed: (number | undefined)[] = [];
   const runtime = createMockRuntime({ now: OPENED_AT });
 
   const jobs = new Shift({
