@@ -1,0 +1,60 @@
+{
+  "name": "@priemskiyyy/shift-react-native",
+  "version": "0.1.0",
+  "description": "React Native for Shift: the runtime that maps AppState, clocks, timers and abort controllers onto what Shift needs.",
+  "type": "module",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/priemskiyyy/shift.git",
+    "directory": "packages/adapters/react-native"
+  },
+  "bugs": {
+    "url": "https://github.com/priemskiyyy/shift/issues"
+  },
+  "homepage": "https://github.com/priemskiyyy/shift/tree/main/packages/adapters/react-native#readme",
+  "keywords": [
+    "shift",
+    "react-native",
+    "appstate",
+    "runtime",
+    "adapter",
+    "typescript"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "sideEffects": false,
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsdown",
+    "lint:typescript": "tsc --noEmit -p . && tsc --noEmit -p tsconfig.strict.json",
+    "lint:eslint": "eslint src",
+    "test:unit": "vitest run --root ../../.. --project adapters/react-native"
+  },
+  "peerDependencies": {
+    "@priemskiyyy/shift": ">=0.1.0-0 <0.2.0-0",
+    "react-native": ">=0.80.0 <0.88"
+  },
+  "devDependencies": {
+    "@priemskiyyy/shift": "workspace:*"
+  },
+  "peerDependenciesMeta": {
+    "react-native": {
+      "optional": true
+    }
+  }
+}
