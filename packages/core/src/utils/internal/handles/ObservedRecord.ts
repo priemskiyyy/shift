@@ -11,6 +11,8 @@ export class ObservedRecord<TValue> {
 
   #reservation = 0;
 
+  #published = 0;
+
   #revision: string | null = null;
 
   #closed: boolean;
@@ -57,11 +59,18 @@ export class ObservedRecord<TValue> {
     try {
       const result = await this.#load();
 
-      if (reservation !== this.#reservation) {
+      // A later read has answered already, and what this one found is older.
+      if (this.#closed || reservation < this.#published) {
         return this.get();
       }
 
+      this.#published = reservation;
+
       if (result === null) {
+        if (this.get().status === "missing") {
+          return this.get();
+        }
+
         this.#previous = null;
         this.#revision = null;
         this.#state.set(Object.freeze({ status: "missing" }));
@@ -77,11 +86,12 @@ export class ObservedRecord<TValue> {
       this.#previous = result.value;
       this.#state.set(Object.freeze({ status: "ready", value: result.value }));
     } catch (cause) {
-      if (reservation !== this.#reservation) {
+      if (this.#closed || reservation < this.#published) {
         return this.get();
       }
 
       if (cause instanceof ShiftError && cause.code === "DISPOSED") {
+        this.#published = reservation;
         this.#state.set(
           Object.freeze({ status: "disposed", previous: this.#previous }),
         );
@@ -98,9 +108,19 @@ export class ObservedRecord<TValue> {
               cause: cause instanceof Error ? cause : undefined,
             });
 
-      this.#state.set(
-        Object.freeze({ status: "error", error, previous: this.#previous }),
-      );
+      const failure: Observed<TValue> = Object.freeze({
+        status: "error",
+        error,
+        previous: this.#previous,
+      });
+
+      // A later read is on its way, so only the caller of this one hears that it failed.
+      if (reservation !== this.#reservation) {
+        return failure;
+      }
+
+      this.#published = reservation;
+      this.#state.set(failure);
     }
 
     return this.get();

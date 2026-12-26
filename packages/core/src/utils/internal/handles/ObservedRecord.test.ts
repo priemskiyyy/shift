@@ -107,3 +107,52 @@ test("a failed read keeps the original error as the cause of its error snapshot"
     error: { code: "QUEUE_IO", cause: failure },
   });
 });
+
+test("a read that failed while a later one is on its way tells only its caller", async () => {
+  let isBroken = true;
+
+  let release = () => {};
+
+  const held = new Promise<void>((resolve) => {
+    release = resolve;
+  });
+
+  const record = new ObservedRecord<number>(
+    async () => {
+      if (isBroken) {
+        isBroken = false;
+
+        throw new Error("busy");
+      }
+
+      await held;
+
+      return { value: 2, revision: "2" };
+    },
+    () => () => {},
+    false,
+  );
+
+  const seen: string[] = [];
+
+  record.subscribe(() => seen.push(record.get().status));
+
+  const second = record.refresh();
+
+  await Promise.resolve();
+  await Promise.resolve();
+  release();
+  expect(await second).toMatchObject({ status: "ready", value: 2 });
+  expect(seen).toEqual(["loading", "ready"]);
+
+  isBroken = true;
+
+  const [failed, fresh] = await Promise.all([
+    record.refresh(),
+    record.refresh(),
+  ]);
+
+  expect(failed).toMatchObject({ status: "error", previous: 2 });
+  expect(fresh).toMatchObject({ status: "ready", value: 2 });
+  expect(seen).toEqual(["loading", "ready"]);
+});
