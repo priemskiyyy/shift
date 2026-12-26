@@ -57,7 +57,7 @@ export class SqliteConnection {
 
       try {
         connection = await this.#acquire();
-        await connection.execAsync("BEGIN IMMEDIATE");
+        await this.#begin(connection);
         began = true;
 
         const result = await operation(connection);
@@ -113,6 +113,17 @@ export class SqliteConnection {
       this.#connection = null;
       await connection?.closeAsync();
     });
+
+  #begin = async (connection: SqliteDatabase) => {
+    try {
+      await connection.execAsync("BEGIN IMMEDIATE");
+    } catch (error) {
+      // It may have begun although its answer was lost, and would keep the write lock. After an ordinary refusal there is nothing to roll back.
+      await connection.execAsync("ROLLBACK").catch(() => {});
+
+      throw error;
+    }
+  };
 
   #connect = async () => {
     if (this.#closed) {
