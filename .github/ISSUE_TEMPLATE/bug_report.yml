@@ -1,0 +1,32 @@
+name: Bug report
+description: Report incorrect behavior with a reproducible example.
+labels: [bug]
+body:
+  - type: textarea
+    id: behavior
+    attributes:
+      label: What happened?
+      description: Describe the actual behavior and what you expected.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Reproduction
+      description: Link a minimal repository or provide steps and a small code example. Include the task, its retry policy and the queue and scheduler adapters involved, and whether the job was accepted, executed or confirmed.
+    validations:
+      required: true
+  - type: textarea
+    id: versions
+    attributes:
+      label: Environment
+      description: Include the Shift packages, the SQLite driver and its version, React Native or Expo, and the platform and OS version.
+    validations:
+      required: true
+  - type: textarea
+    id: diagnostics
+    attributes:
+      label: Job state and diagnostics
+      description: Include the job's snapshot (state, counts, effect outcome and error code), `job.explain()` output and the `jobs.diagnostics` events around it. Diagnostics carry no payloads, but remove tokens and personal data from anything else you paste.
+    validations:
+      required: true

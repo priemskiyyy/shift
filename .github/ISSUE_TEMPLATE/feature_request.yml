@@ -1,0 +1,18 @@
+name: Feature request
+description: Propose a new capability or adapter.
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: Describe what you are trying to do and why the current API makes it hard.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposal
+      description: Describe the API you would expect, with a small code example.
+    validations:
+      required: true
