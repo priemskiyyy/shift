@@ -192,7 +192,7 @@ A relative time is a `Duration`: `timing.delay`, `timeout`, `backoff`, `retryAft
 
 A `Duration` is an object of units that add up: `{ milliseconds }`, `{ seconds }`, `{ minutes }`, `{ hours }` and `{ days }`, each finite and not negative, so `{ minutes: 1, seconds: 30 }` is 90 seconds and `{}` is zero. The total must be a whole number of milliseconds.
 
-`join-pending` releases its slot when the first job is claimed, so a later enqueue creates a new job. `join-active` holds it until the job is terminal, including while it retries or is quarantined. A dedupe key that already refers to a different input is `DEDUPE_CONFLICT`.
+`join-pending` releases its slot when the first job is claimed, so a later enqueue creates a new job. `join-active` holds it until the job is terminal, including while it retries or is quarantined. A dedupe key that already refers to a different input is `DEDUPE_CONFLICT`. A job that waits past its `expires` time can no longer start, so it holds its key only until the next enqueue with that key, which settles it as `expired` and creates a new job.
 
 ### The three answers
 

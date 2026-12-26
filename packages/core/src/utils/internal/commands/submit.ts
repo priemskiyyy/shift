@@ -1,6 +1,7 @@
 import type { QueueTransaction } from "src/types/QueueTransaction";
 import type { StoredJob } from "src/types/StoredJob";
 import type { SubmitRequest } from "src/types/SubmitRequest";
+import { releaseExpiredSlot } from "src/utils/internal/commands/releaseExpiredSlot";
 import { advanceCounter } from "src/utils/internal/protocol/advanceCounter";
 import { requireNamespace } from "src/utils/internal/protocol/requireNamespace";
 import { ShiftError } from "src/utils/ShiftError";
@@ -58,6 +59,8 @@ export const submit = async (
       });
     }
   }
+
+  await releaseExpiredSlot(transaction, request);
 
   const namespace = await requireNamespace(transaction);
   const dedupe = request.dedupe;
