@@ -65,6 +65,8 @@ export class Shift<in out TRegistry extends Record<string, TaskDefinition>> {
 
   #retention: number | null = null;
 
+  #stops = 0;
+
   #disposing: Promise<void> | null = null;
 
   /**
@@ -281,8 +283,16 @@ export class Shift<in out TRegistry extends Record<string, TaskDefinition>> {
    * ```
    */
   start = async () => {
+    const stops = this.#stops;
+
     await this.ready();
     this.#queue.assertOpen();
+
+    // stop() was called while storage opened, and the later call wins.
+    if (stops !== this.#stops) {
+      return;
+    }
+
     this.#runner.start();
     this.#sweep().catch(() => {});
   };
@@ -297,7 +307,11 @@ export class Shift<in out TRegistry extends Record<string, TaskDefinition>> {
    * await jobs.stop();
    * ```
    */
-  stop = () => this.#runner.stop();
+  stop = () => {
+    this.#stops += 1;
+
+    return this.#runner.stop();
+  };
 
   /**
    * The installation binding, for a queue restored onto another device.
