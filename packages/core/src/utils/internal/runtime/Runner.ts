@@ -25,6 +25,7 @@ import {
   RECOVERY_BATCH,
   SCAN_LIMIT,
   SETTLE_MARGIN,
+  SLOW_MIGRATIONS,
   VALIDATION_TIMEOUT,
 } from "src/utils/constants/defaults";
 import { countResult } from "src/utils/internal/runtime/countResult";
@@ -80,7 +81,11 @@ export class Runner {
 
   #draining = new Map<Promise<void>, ExecutionOpportunity["source"]>();
 
-  #revived = false;
+  /** The sequence of the last quarantined job that got its second chance, or `null` once all of them did. */
+  #revival: number | null = 0;
+
+  /** Jobs whose migration ran out of time. They let the others go first until a pass came to all of them. */
+  #postponed = new Set<string>();
 
   #position = new ScanPosition();
 
@@ -352,7 +357,16 @@ export class Runner {
         return;
       }
 
-      const job = await migrate({
+      if (candidate.task.version < definition.implementation.identity.version) {
+        if (
+          flow.slowMigrations >= SLOW_MIGRATIONS ||
+          this.#postponed.has(candidate.id)
+        ) {
+          return;
+        }
+      }
+
+      const migrated = await migrate({
         job: candidate,
         definition: definition.implementation,
         session,
@@ -360,12 +374,20 @@ export class Runner {
         signal: opportunity.signal,
       });
 
+      if (migrated.status === "slow") {
+        flow.slowMigrations += 1;
+        this.#postponed.add(candidate.id);
+      }
+
       this.#assertBeforeReserve(opportunity, deadline);
 
-      if (
-        job === null ||
-        !(await this.#networkSatisfied(job, opportunity, flow))
-      ) {
+      if (migrated.status !== "ready") {
+        return;
+      }
+
+      const { job } = migrated;
+
+      if (!(await this.#networkSatisfied(job, opportunity, flow))) {
         return;
       }
 
@@ -544,26 +566,27 @@ export class Runner {
       limit: RECOVERY_BATCH,
     });
 
-    // New code may carry the migration a quarantined job was waiting for, and the code only changes when the process restarts.
-    if (!this.#revived) {
-      await reviveQuarantined({
-        session,
-        definitions: this.#definitions,
-        runtime: this.#queue.runtime,
-        signal: opportunity.signal,
-      });
-
-      this.#revived = !opportunity.signal.aborted;
-    }
-
     const active = new Set<Promise<void>>();
 
     const flow: ScanFlow = {
       stop: false,
       rescan: false,
       networkFailed: false,
+      slowMigrations: 0,
       shared: false,
     };
+
+    // New code may carry the migration a quarantined job was waiting for, and the code only changes when the process restarts.
+    if (this.#revival !== null) {
+      this.#revival = await reviveQuarantined({
+        session,
+        definitions: this.#definitions,
+        runtime: this.#queue.runtime,
+        signal: opportunity.signal,
+        flow,
+        after: this.#revival,
+      });
+    }
 
     let scanned = 0;
     let scan: CandidateScan | null = null;
@@ -635,6 +658,10 @@ export class Runner {
 
         if (page.next === null) {
           await Promise.all(active);
+
+          if (flow.slowMigrations < SLOW_MIGRATIONS) {
+            this.#postponed.clear();
+          }
 
           // A claim refused for fairness raced with another claim: start over from the best job.
           if (!flow.rescan || flow.stop) {

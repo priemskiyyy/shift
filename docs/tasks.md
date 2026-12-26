@@ -69,7 +69,7 @@ export const syncPagesV2 = task({
 });
 ```
 
-A migration runs outside any database transaction, and each step has one second. One that takes longer leaves the job queued for a later opportunity. A missing step in the chain, a migration that throws, or a result the new schema rejects quarantines the job with the code `MIGRATION_FAILED`. A migration never changes a job's owner. A migrated job runs under the new version's retry, timeout and network policy and keeps the priority it was enqueued with. `task()` refuses a `migrations` key that is not an older version number, from 1 up to the version before this one, with `INVALID_CONFIGURATION`.
+A migration runs outside any database transaction, and each step has one second. One that takes longer leaves the job queued for a later opportunity. After three of them in one opportunity the other jobs go first, so a migration that never ends cannot hold up the queue. A missing step in the chain, a migration that throws, or a result the new schema rejects quarantines the job with the code `MIGRATION_FAILED`. A migration never changes a job's owner. A migrated job runs under the new version's retry, timeout and network policy and keeps the priority it was enqueued with. `task()` refuses a `migrations` key that is not an older version number, from 1 up to the version before this one, with `INVALID_CONFIGURATION`.
 
 ### Changing a task that has jobs queued
 

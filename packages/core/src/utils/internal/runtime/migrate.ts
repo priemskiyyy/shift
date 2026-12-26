@@ -1,3 +1,4 @@
+import type { MigrationAnswer } from "src/types/internal/MigrationAnswer";
 import type { TaskImplementation } from "src/types/internal/TaskImplementation";
 import type { ShiftRuntime } from "src/types/ShiftRuntime";
 import type { StoredJob } from "src/types/StoredJob";
@@ -13,18 +14,18 @@ export const migrate = async (options: {
   session: QueueSession;
   runtime: ShiftRuntime;
   signal: AbortSignal;
-}): Promise<StoredJob | null> => {
+}): Promise<MigrationAnswer> => {
   const { job, definition, session, runtime, signal } = options;
 
   if (job.task.version === definition.identity.version) {
-    return job;
+    return { status: "ready", job };
   }
 
   if (
     job.task.version > definition.identity.version ||
     job.payload.status !== "retained"
   ) {
-    return null;
+    return { status: "waiting" };
   }
 
   const authority =
@@ -35,11 +36,11 @@ export const migrate = async (options: {
     job.owner !== null &&
     (authority === null || authority.state === "revoked")
   ) {
-    return job;
+    return { status: "ready", job };
   }
 
   if (job.owner !== null && authority?.state !== "active") {
-    return null;
+    return { status: "waiting" };
   }
 
   let input = job.payload.input;
@@ -74,7 +75,7 @@ export const migrate = async (options: {
       );
 
       if (signal.aborted) {
-        return null;
+        return { status: "waiting" };
       }
 
       input = captureEnvelope(migrated.input);
@@ -98,7 +99,7 @@ export const migrate = async (options: {
     }
 
     if (signal.aborted) {
-      return null;
+      return { status: "waiting" };
     }
 
     const result = await session.migrateJob({
@@ -112,11 +113,19 @@ export const migrate = async (options: {
     });
 
     if (result.status !== "applied") {
-      return null;
+      return { status: "waiting" };
     }
 
-    return result.job;
+    return { status: "ready", job: result.job };
   } catch (error) {
+    if (
+      !signal.aborted &&
+      error instanceof ShiftError &&
+      error.code === "TIMEOUT"
+    ) {
+      return { status: "slow" };
+    }
+
     const deterministic =
       !(error instanceof ShiftError) || error.code === "VALIDATION";
 
@@ -132,6 +141,6 @@ export const migrate = async (options: {
       });
     }
 
-    return null;
+    return { status: "waiting" };
   }
 };

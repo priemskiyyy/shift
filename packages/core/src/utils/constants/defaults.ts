@@ -70,6 +70,9 @@ export const NETWORK_READ_TIMEOUT = 1000;
 /** Milliseconds a task migration step may take. */
 export const MIGRATION_TIMEOUT = 1000;
 
+/** Migrations one pass lets run out of time before it leaves the rest for a later one. */
+export const SLOW_MIGRATIONS = 3;
+
 /** Milliseconds a handler's deadline sits before the opportunity's, so the job can be settled. */
 export const SETTLE_MARGIN = 1000;
 
