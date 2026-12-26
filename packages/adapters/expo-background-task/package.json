@@ -1,0 +1,66 @@
+{
+  "name": "@priemskiyyy/shift-expo-background-task",
+  "version": "0.1.0",
+  "description": "Expo BackgroundTask for Shift: OS-scheduled wakes through one namespace-owned task, over the expo-background-task and expo-task-manager you pass in.",
+  "type": "module",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/priemskiyyy/shift.git",
+    "directory": "packages/adapters/expo-background-task"
+  },
+  "bugs": {
+    "url": "https://github.com/priemskiyyy/shift/issues"
+  },
+  "homepage": "https://github.com/priemskiyyy/shift/tree/main/packages/adapters/expo-background-task#readme",
+  "keywords": [
+    "shift",
+    "expo",
+    "expo-background-task",
+    "expo-task-manager",
+    "scheduler",
+    "react-native",
+    "adapter",
+    "typescript"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "sideEffects": false,
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsdown",
+    "lint:typescript": "tsc --noEmit -p .",
+    "lint:eslint": "eslint src",
+    "test:unit": "vitest run --root ../../.. --project adapters/expo-background-task"
+  },
+  "peerDependencies": {
+    "@priemskiyyy/shift": ">=0.1.0-0 <0.2.0-0",
+    "expo-background-task": ">=57.0.0 <58",
+    "expo-task-manager": ">=57.0.0 <58"
+  },
+  "devDependencies": {
+    "@priemskiyyy/shift": "workspace:*"
+  },
+  "peerDependenciesMeta": {
+    "expo-background-task": {
+      "optional": true
+    },
+    "expo-task-manager": {
+      "optional": true
+    }
+  }
+}
