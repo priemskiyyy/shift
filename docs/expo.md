@@ -1,0 +1,139 @@
+---
+description: "Wire Shift into an Expo app: the module-scope entry, Expo SQLite or op-sqlite storage, the BackgroundTask scheduler, NetInfo evidence, config plugins and the plain limits of native delivery."
+---
+
+# Expo setup
+
+```ts
+import { AppState, Platform } from "react-native";
+import * as Crypto from "expo-crypto";
+import * as SQLite from "expo-sqlite";
+import * as BackgroundTask from "expo-background-task";
+import * as TaskManager from "expo-task-manager";
+import NetInfo from "@react-native-community/netinfo";
+import { Shift, task } from "@priemskiyyy/shift";
+import { reactNativeRuntime } from "@priemskiyyy/shift-react-native";
+import { netInfo } from "@priemskiyyy/shift-netinfo";
+import { expoSqlite } from "@priemskiyyy/shift-expo-sqlite";
+import { expoBackgroundTask } from "@priemskiyyy/shift-expo-background-task";
+
+export const jobs = new Shift({
+  namespace: "workspace-v1",
+  runtime: reactNativeRuntime({
+    appState: AppState,
+    randomUUID: Crypto.randomUUID,
+  }),
+  queue: expoSqlite({ sdk: SQLite, database: { name: "shift.db" } }),
+  scheduler: expoBackgroundTask({
+    sdk: BackgroundTask,
+    taskManager: TaskManager,
+    registration: { id: "app.example.shift.workspace" },
+    platform: Platform.OS,
+    interval: { minutes: 15 },
+  }),
+  // The link state is the evidence a native wake can use: see "Network evidence" below.
+  network: netInfo({
+    sdk: NetInfo,
+    platform: Platform.OS,
+    reachability: "ignore",
+  }),
+  tasks: { sync: task({ constraints: { network: "online" }, run: () => {} }) },
+});
+
+jobs.background.define();
+```
+
+Install Shift's packages next to the SDK versions pinned in `compatibility.json`: Expo 57.0.23, React Native 0.86.3, `expo-sqlite` 57.0.3, `expo-background-task` and `expo-task-manager` 57.0.21, NetInfo 12.0.1. Each adapter declares the matching SDK range as a peer dependency. Expo SDK 58 is not supported yet: its `expo-sqlite` bundles SQLite 3.53.3, so the engine would select WAL there, a path with no device evidence on `expo-sqlite`. Use a development build or a production-like device build. Expo Go is not the acceptance environment for background execution.
+
+## The entry module
+
+Keep the module above free of screens, navigation and UI-only auth hooks, and import it from the application's entry point before registering the root component or loading `expo-router/entry`. A native callback launches the JavaScript bundle, so TaskManager must learn the task name and the registry must be rebuilt at module scope. On Android the bundle runs headless, without a mounted view. iOS launches the whole app and React may mount, so the module must not assume either case.
+
+`define()` alone neither opens SQLite nor registers a schedule. When the application owner is ready:
+
+<!-- snippet: fragment -->
+
+```ts
+await jobs.ready();
+await jobs.background.refresh();
+await jobs.start();
+```
+
+Enable background intent through an explicit application setting with `await jobs.background.enable()`. See [lifecycle](lifecycle.md#native-scheduling).
+
+## Config plugins
+
+Add `expo-background-task` and `expo-sqlite` to the plugins of your Expo config, then rebuild the native project. The pinned `expo-background-task` plugin writes `processing` into `UIBackgroundModes` and `com.expo.modules.backgroundtask.processing` into `BGTaskSchedulerPermittedIdentifiers` in `Info.plist`. Check both in a rebuilt binary.
+
+## Storage
+
+`expoSqlite` opens a new dedicated connection (`useNewConnection: true`) for every session through the `sdk` you pass. The pinned `expo-sqlite` vendors SQLite 3.50.3, which predates the WAL reset fix, so the engine runs in DELETE journal mode there. To get WAL on a device, use `@priemskiyyy/shift-op-sqlite`, whose pinned SDK vendors 3.53.4:
+
+```ts
+import * as OPSQLite from "@op-engineering/op-sqlite";
+import { opSqlite } from "@priemskiyyy/shift-op-sqlite";
+
+export const queue = opSqlite({
+  sdk: OPSQLite,
+  database: { name: "shift.db" },
+});
+```
+
+Pass `queue` to `new Shift` in place of `expoSqlite(...)`. Both adapters are described in [storage](storage.md#choosing-a-sqlite-adapter), and both pick their journal from the SQLite they load. Confirm the engine a device really loaded from `jobs.storage.facts`.
+
+## The BackgroundTask scheduler
+
+`expoBackgroundTask` installs one namespace-owned trampoline in TaskManager. Its options:
+
+| Option               | Meaning                                                                                           |
+| -------------------- | ------------------------------------------------------------------------------------------------- |
+| `sdk`, `taskManager` | The `expo-background-task` and `expo-task-manager` modules, passed structurally.                  |
+| `registration`       | `{ id }`, a stable native task name of 1 to 200 characters.                                       |
+| `platform`           | Pass `Platform.OS`. Only `"ios"` installs the native expiration listener.                         |
+| `interval`           | Minimum interval, at least 15 minutes and the default. It is a hint, rounded up to whole minutes. |
+
+An invalid value throws `INVALID_CONFIGURATION`, and so does reusing a registration name that another definition owns or that another live Shift hosts. Expo shares one worker across tasks, so intervals are inexact and other registrations can affect when a callback arrives. The adapter inspects registration after it writes. It unregisters and re-registers only its own task, and only when the saved interval differs. It never unregisters every task.
+
+Every callback has a soft budget of 20 seconds, and storage gets five seconds to open. On iOS the adapter also installs Expo's expiration listener when the SDK has one, and emits `NATIVE_EXPIRATION_UNAVAILABLE` if installing it fails. The pinned Expo SDK never delivers that event on iOS: its notification carries no payload, and the only observer ignores a notification without one. The scheduler observation's `expiration` is therefore always `"soft-only"`. The soft budget and the 60 second lease keep the queue consistent when the OS suspends the app: a job that was cut off is recovered after its lease expires.
+
+A callback returns Expo's success result when the opportunity was serviced, including when handlers failed in ways that were durably recorded. It returns the failure result for an infrastructure failure, for storage that did not open in time, for an error event from the OS (also emitting `NATIVE_EVENT_FAILED`), and when servicing throws (also emitting `NATIVE_SERVICE_FAILED`).
+
+A debug trigger such as `triggerTaskWorkerForTestingAsync` proves the transport only. Force-quit, process eviction, a background transition and a reboot are separate cases, and a naturally delivered wake is separate evidence again. A test window with no callback is a valid outcome to record. It is not a frequency guarantee in either direction. See [Expo's BackgroundTask documentation](https://docs.expo.dev/versions/latest/sdk/background-task/).
+
+## Network evidence
+
+```sh
+npx expo install @react-native-community/netinfo
+pnpm add @priemskiyyy/shift-netinfo
+```
+
+`netInfo({ sdk: NetInfo, platform: Platform.OS })` from `@priemskiyyy/shift-netinfo` returns a `NetworkProvider`. It reads `fetch()` and subscribes through `addEventListener`, and it keeps unknown evidence unknown:
+
+| NetInfo says                                                         | Evidence                                  |
+| -------------------------------------------------------------------- | ----------------------------------------- |
+| `type` is `none` and `isConnected` is `false`                        | `online: false, unmetered: false`         |
+| any other report without `isConnected: true`, such as type `unknown` | `online: "unknown", unmetered: "unknown"` |
+| connected, and `isInternetReachable` is not `true`                   | `online: "unknown", unmetered: "unknown"` |
+| connected, and `isInternetReachable` is `true`                       | `online: true`, and `unmetered` below     |
+
+The reachability row applies to the default `reachability: "probe"`. Pass `reachability: "ignore"` to trust the link state alone where NetInfo's reachability probe is blocked or still pending. Only an explicit `none` is offline: a reachability of `false` can be a validation that has not finished or a probe that failed, and Android reports `unknown` with `isConnected: false` for a transport NetInfo does not name.
+
+`unmetered` follows `details.isConnectionExpensive`, and what that flag means depends on `platform`:
+
+| `isConnectionExpensive` | Android            | iOS, web and other platforms |
+| ----------------------- | ------------------ | ---------------------------- |
+| `true`                  | `unmetered: false` | `unmetered: false`           |
+| `false`                 | `unmetered: true`  | `unmetered: "unknown"`       |
+| absent, or no `details` | `"unknown"`        | `"unknown"`                  |
+
+Android asks the system whether the active network is metered. On iOS NetInfo sets the flag for a cellular link only, so a Personal Hotspot, a metered Wi-Fi network and Low Data Mode all read as not expensive, and on the web the flag is the data-saver preference. A task with `constraints: { network: "unmetered" }` therefore stays queued on iOS Wi-Fi. If "not cellular" is enough for your app, [wrap the provider](writing-an-adapter.md#a-network-provider) and say so yourself. A task that needs `online` or `unmetered` stays queued on `"unknown"`: see [tasks](tasks.md#constraints-and-concurrency). An app that has `expo-network` and not NetInfo writes its own provider in a few lines: [writing an adapter](writing-an-adapter.md#a-network-provider) has one.
+
+Use `"ignore"` if network-gated jobs must run from a native wake. A cold iOS wake has no reachability verdict yet, because NetInfo falls back to a JavaScript probe there, so with the default `"probe"` the evidence reads `"unknown"` and the jobs stay queued until the app is in the foreground. The operating system only wakes the app with a connection, so the link state is the evidence a wake can use. NetInfo's own `configure()` drops every listener registered before it, so call it before the Shift starts.
+
+## Runtime
+
+`reactNativeRuntime({ appState, randomUUID })` supplies the clocks (`Date.now()` and `performance.now()`), timers, abort controllers and randomness that Shift's core never imports itself, and maps `AppState`. A missing, `extension` or unrecognized state, or an `AppState` that is not available, is reported as `"unknown"`, which stops foreground admission. `randomUUID` is any function that returns a unique string: the examples use `expo-crypto`, and a bare React Native app can pass `react-native-uuid` or `react-native-quick-crypto` instead. The runtime is a plain object: [writing an adapter](writing-an-adapter.md#a-runtime) shows how to override one member.
+
+## What is verified
+
+The adapters are checked against fakes that are type-checked against the real SDK modules. No device run exists yet, so no claim here is a device result: see [verification](verification.md).
