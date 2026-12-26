@@ -1,6 +1,6 @@
 import type { MockQueueState } from "src/mock/types/MockQueueState";
-import type { CandidateCursor } from "src/types/CandidateCursor";
 import type { QueueTransaction } from "src/types/QueueTransaction";
+import { compareCandidates } from "src/utils/internal/protocol/compareCandidates";
 import { isTerminal } from "src/utils/internal/protocol/isTerminal";
 import { controlLeaseSchema } from "src/utils/internal/schema/controlLeaseSchema";
 import { intentSchema } from "src/utils/internal/schema/intentSchema";
@@ -12,26 +12,6 @@ import { slotSchema } from "src/utils/internal/schema/slotSchema";
 
 const tuple = (first: string, second: string) =>
   JSON.stringify([first, second]);
-
-const compareCandidate = (
-  first: CandidateCursor,
-  second: CandidateCursor,
-  order: "priority" | "oldest",
-) => {
-  if (order === "oldest") {
-    return first.sequence - second.sequence;
-  }
-
-  if (first.priority !== second.priority) {
-    return second.priority - first.priority;
-  }
-
-  if (first.eligible !== second.eligible) {
-    return first.eligible - second.eligible;
-  }
-
-  return first.sequence - second.sequence;
-};
 
 // A record is checked once, when the protocol writes it. A read hands back the
 // record this process stored, which is already a frozen, validated copy.
@@ -127,7 +107,7 @@ export const createMockTransaction = (
 
           if (
             query.after !== null &&
-            compareCandidate(cursor, query.after, query.order) <= 0
+            compareCandidates(cursor, query.after, query.order) <= 0
           ) {
             return [];
           }
@@ -135,7 +115,7 @@ export const createMockTransaction = (
           return [{ job, cursor }];
         })
         .sort((first, second) =>
-          compareCandidate(first.cursor, second.cursor, query.order),
+          compareCandidates(first.cursor, second.cursor, query.order),
         )
         .slice(0, query.limit)
         .map(({ job }) => job);

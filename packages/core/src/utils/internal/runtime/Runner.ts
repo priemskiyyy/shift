@@ -34,6 +34,7 @@ import { migrate } from "src/utils/internal/runtime/migrate";
 import { readRefusal } from "src/utils/internal/runtime/readRefusal";
 import { Reservations } from "src/utils/internal/runtime/Reservations";
 import { reviveQuarantined } from "src/utils/internal/runtime/reviveQuarantined";
+import { ScanPosition } from "src/utils/internal/runtime/ScanPosition";
 import { ShiftError } from "src/utils/ShiftError";
 
 // A released lease cannot stop application JavaScript. Keep reservations across
@@ -80,6 +81,8 @@ export class Runner {
   #draining = new Map<Promise<void>, ExecutionOpportunity["source"]>();
 
   #revived = false;
+
+  #position = new ScanPosition();
 
   #demand = false;
 
@@ -551,7 +554,9 @@ export class Runner {
     const active = new Set<Promise<void>>();
     const flow: ScanFlow = { stop: false, rescan: false, networkFailed: false };
     let scanned = 0;
-    let scan: CandidateScan | undefined;
+    let scan: CandidateScan | null = null;
+
+    this.#position.restart();
 
     // An opportunity that ends still waits for the executions it started to settle their jobs, so disposal cannot close storage under them.
     try {
@@ -561,11 +566,11 @@ export class Runner {
         const page = await session.queryCandidates({
           at: this.#queue.runtime.now(),
           limit: 1,
-          ...(scan === undefined ? {} : { after: scan }),
+          ...(scan === null ? {} : { after: scan }),
         });
 
-        scan =
-          page.next === null ? undefined : { ...page.next, order: page.order };
+        const reached =
+          page.next === null ? null : { ...page.next, order: page.order };
 
         this.#assertOpportunity(opportunity, deadline - BUDGET_RESERVE);
         scanned += page.jobs.length + page.unreadable;
@@ -614,6 +619,7 @@ export class Runner {
         }
 
         await this.#queue.runtime.yieldToHost();
+        scan = this.#position.advance(page.order, reached);
 
         if (page.next === null) {
           await Promise.all(active);
@@ -624,7 +630,8 @@ export class Runner {
           }
 
           flow.rescan = false;
-          scan = undefined;
+          scan = null;
+          this.#position.restart();
         }
       }
     } finally {
