@@ -1,0 +1,46 @@
+name: peers-test
+
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - ".github/workflows/peers.test.yml"
+      - "packages/**/package.json"
+      - "packages/adapters/*/src/**/*.contracts.ts"
+      - "packages/adapters/*/src/types/**"
+      - "scripts/verify-peer-contracts.mjs"
+  # A new React Native or Expo release can break a structural type without a
+  # change here, so the ends of every peer range are re-checked each week.
+  schedule:
+    - cron: "17 5 * * 1"
+
+permissions:
+  contents: read
+
+env:
+  TZ: UTC
+
+concurrency:
+  group: peers-test-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  test:
+    name: peers-test
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Setup workspace
+        uses: ./.github/actions/setup
+
+      - name: Build packages
+        run: pnpm build
+
+      # Installs the lowest and highest SDK version each peer range admits and
+      # type-checks the adapters' contracts against them.
+      - name: Type-check the peer ranges
+        run: pnpm test:peers
