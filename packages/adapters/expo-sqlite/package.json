@@ -1,0 +1,64 @@
+{
+  "name": "@priemskiyyy/shift-expo-sqlite",
+  "version": "0.1.0",
+  "description": "Expo SQLite for Shift: a durable transactional queue over the expo-sqlite you pass in.",
+  "type": "module",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/priemskiyyy/shift.git",
+    "directory": "packages/adapters/expo-sqlite"
+  },
+  "bugs": {
+    "url": "https://github.com/priemskiyyy/shift/issues"
+  },
+  "homepage": "https://github.com/priemskiyyy/shift/tree/main/packages/adapters/expo-sqlite#readme",
+  "keywords": [
+    "shift",
+    "expo",
+    "expo-sqlite",
+    "sqlite",
+    "queue",
+    "react-native",
+    "adapter",
+    "typescript"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "sideEffects": false,
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsdown",
+    "lint:typescript": "tsc --noEmit -p .",
+    "lint:eslint": "eslint src",
+    "test:unit": "vitest run --root ../../.. --project adapters/expo-sqlite"
+  },
+  "peerDependencies": {
+    "@priemskiyyy/shift": ">=0.1.0-0 <0.2.0-0",
+    "@priemskiyyy/shift-sqlite": ">=0.1.0-0 <0.2.0-0",
+    "expo-sqlite": ">=57.0.0 <58"
+  },
+  "devDependencies": {
+    "@priemskiyyy/shift": "workspace:*",
+    "@priemskiyyy/shift-sqlite": "workspace:*"
+  },
+  "peerDependenciesMeta": {
+    "expo-sqlite": {
+      "optional": true
+    }
+  }
+}
