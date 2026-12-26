@@ -1,0 +1,53 @@
+{
+  "name": "@priemskiyyy/shift-react",
+  "version": "0.1.0",
+  "description": "Passive React hooks and selectors for Shift jobs.",
+  "type": "module",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/priemskiyyy/shift.git",
+    "directory": "packages/react"
+  },
+  "sideEffects": false,
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsdown",
+    "lint:typescript": "tsc --noEmit -p ."
+  },
+  "peerDependencies": {
+    "@priemskiyyy/shift": ">=0.1.0-0 <0.2.0-0",
+    "react": ">=19.1.0 <20"
+  },
+  "devDependencies": {
+    "@priemskiyyy/shift": "workspace:*",
+    "react": "19.2.3",
+    "react-dom": "19.2.3"
+  },
+  "bugs": {
+    "url": "https://github.com/priemskiyyy/shift/issues"
+  },
+  "homepage": "https://github.com/priemskiyyy/shift/tree/main/packages/react#readme",
+  "keywords": [
+    "react",
+    "react-native",
+    "hooks",
+    "shift"
+  ]
+}
