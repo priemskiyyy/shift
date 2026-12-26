@@ -1,0 +1,9 @@
+/** What one scan learns from its claims. */
+export type ScanFlow = {
+  /** A refusal that no other candidate can avoid, so scanning further only costs writes. */
+  stop: boolean;
+  /** A claim lost the fairness race, so the scan must restart from the best job. */
+  rescan: boolean;
+  /** The network provider failed or hung, so gated jobs wait for the next opportunity instead of each paying for another read. */
+  networkFailed: boolean;
+};
