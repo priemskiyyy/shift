@@ -1,0 +1,61 @@
+{
+  "schema": 1,
+  "status": "implementation-tested-native-certification-pending",
+  "toolchain": {
+    "node": "24.16.0",
+    "typescript": "6.0.3",
+    "pnpm": "11.13.1"
+  },
+  "contracts": {
+    "expo": "57.0.23",
+    "reactNative": "0.86.3",
+    "expoSqlite": "57.0.3",
+    "backgroundTask": "57.0.21",
+    "taskManager": "57.0.21",
+    "netInfo": "12.0.1",
+    "react": "19.2.3",
+    "opSqlite": "18.2.5"
+  },
+  "native": [
+    {
+      "id": "ios-cold-start",
+      "status": "not-run"
+    },
+    {
+      "id": "ios-expiration",
+      "status": "not-run"
+    },
+    {
+      "id": "ios-natural-wake",
+      "status": "not-run"
+    },
+    {
+      "id": "android-cold-start",
+      "status": "not-run"
+    },
+    {
+      "id": "android-process-death",
+      "status": "not-run"
+    },
+    {
+      "id": "android-natural-wake",
+      "status": "not-run"
+    },
+    {
+      "id": "device-owner-isolation",
+      "status": "not-run"
+    },
+    {
+      "id": "device-sqlite-engine",
+      "status": "not-run"
+    },
+    {
+      "id": "device-op-sqlite-engine",
+      "status": "not-run"
+    },
+    {
+      "id": "restore-binding",
+      "status": "not-run"
+    }
+  ]
+}
