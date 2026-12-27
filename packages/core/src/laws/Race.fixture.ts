@@ -581,13 +581,13 @@ export class Race {
       return lifecycle.lease.expires > this.clock.now() + this.#skew;
     });
 
-    // After the clock was set back an old lease is good again for a while.
-    if (running.length > 1 && this.#skew >= 0 && !this.labels.has("set back")) {
-      this.#blame("limits.concurrency holds over two processes");
+    if (this.#skew < this.#furthest) {
+      this.labels.add("set back");
     }
 
-    if (this.#skew < 0) {
-      this.labels.add("set back");
+    // After the clock was set back, also to where it was, an old lease is good again for a while.
+    if (running.length > 1 && !this.labels.has("set back")) {
+      this.#blame("limits.concurrency holds over two processes");
     }
   };
 
