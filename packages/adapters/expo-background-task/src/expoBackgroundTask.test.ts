@@ -1,5 +1,6 @@
 import type { SchedulerHost, RunReport } from "@priemskiyyy/shift";
-import { createMockRuntime } from "@priemskiyyy/shift/mock";
+import { Shift } from "@priemskiyyy/shift";
+import { createMockQueue, createMockRuntime } from "@priemskiyyy/shift/mock";
 import { expect, test } from "vitest";
 
 import { expoBackgroundTask } from "src/expoBackgroundTask";
@@ -466,4 +467,47 @@ test("a configured interval is registered in minutes and a stale scheduler inten
   });
   expect(fake.counts().registrations).toBe(1);
   definition.dispose();
+});
+
+test("an update with another interval registers it on the next refresh, without another enable()", async () => {
+  const queue = createMockQueue();
+
+  const launch = async (minutes: number, stored: number | null) => {
+    const fake = createFakeExpoBackgroundTask();
+
+    // What the operating system kept from the version before.
+    if (stored !== null) {
+      await fake.sdk.registerTaskAsync("updated", { minimumInterval: stored });
+    }
+
+    const jobs = new Shift({
+      namespace: "updated-interval",
+      runtime: createMockRuntime(),
+      queue,
+      scheduler: expoBackgroundTask({
+        ...fake,
+        registration: { id: "updated" },
+        platform: "android",
+        interval: { minutes },
+      }),
+      tasks: {},
+    });
+
+    jobs.background.define();
+
+    return jobs;
+  };
+
+  const before = await launch(15, null);
+
+  await before.background.enable();
+  await before.dispose();
+
+  const after = await launch(30, 15);
+
+  expect(await after.background.refresh()).toMatchObject({
+    desired: { enabled: true },
+    observed: { registered: true, interval: 1_800_000, issues: [] },
+  });
+  await after.dispose();
 });

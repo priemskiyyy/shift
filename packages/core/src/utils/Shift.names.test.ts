@@ -21,6 +21,15 @@ test("a task name with a lone surrogate is refused at construction", () => {
   );
 });
 
+test("a namespace or a task name with a NUL character is refused at construction", () => {
+  expect(configured("account\0one", "work")).toThrowError(
+    expect.objectContaining({ code: "INVALID_CONFIGURATION" }),
+  );
+  expect(configured("names", "sync\0")).toThrowError(
+    expect.objectContaining({ code: "INVALID_CONFIGURATION" }),
+  );
+});
+
 test("names of 200 characters including astral pairs are still accepted", () => {
   expect(configured("😀".repeat(100), "work")).not.toThrow();
 });

@@ -99,6 +99,14 @@ export const createMockTransaction = (
             return [];
           }
 
+          if (
+            job.owner !== null &&
+            state.owners.get(tuple(job.owner.key, job.owner.generation))
+              ?.state === "paused"
+          ) {
+            return [];
+          }
+
           const cursor = {
             sequence: job.sequence,
             eligible: job.timestamps.eligible,

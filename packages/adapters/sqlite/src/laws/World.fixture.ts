@@ -149,7 +149,7 @@ export class World {
       input,
       checkpoint,
       retry: {
-        maxRetries: RETRY.maxRetries,
+        maxRetries: this.table.maxRetries,
         backoff: {
           initial: { milliseconds: RETRY.initial },
           max: { milliseconds: RETRY.max },
@@ -495,6 +495,32 @@ export class World {
     }
   };
 
+  #giveBack = async () => {
+    if (this.#dead === null) {
+      return;
+    }
+
+    const { lease, turn } = this.#dead;
+
+    const answer = await (
+      await this.#other
+    ).settle({
+      lease,
+      at: this.table.now,
+      outcome: { status: "interrupted", stalled: false },
+    });
+
+    const could = this.table.giveBack(turn);
+
+    if (could && lease.expires <= this.table.now) {
+      this.reached.add("gave back late");
+    }
+
+    if ((answer.status === "applied") !== could) {
+      this.#blame("a process that slept gives its job back", answer.status);
+    }
+  };
+
   #wake = async () => {
     if (this.#dead === null) {
       return;
@@ -598,7 +624,11 @@ export class World {
       return undefined;
     }
 
-    if (act.act === "restart") {
+    if (act.act === "restart" || act.act === "update") {
+      if (act.act === "update") {
+        this.table.maxRetries = act.maxRetries;
+      }
+
       await this.#jobs.dispose();
       this.#jobs = this.open();
 
@@ -611,6 +641,10 @@ export class World {
 
     if (act.act === "wake") {
       return this.#wake();
+    }
+
+    if (act.act === "give-back") {
+      return this.#giveBack();
     }
 
     return this.#change(act.person, act.act);

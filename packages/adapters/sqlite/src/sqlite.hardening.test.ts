@@ -220,6 +220,8 @@ test("a command waits for a competing writer instead of failing at once", async 
     });
 
     try {
+      // In a rollback journal a COMMIT waits for every reader, and the waiting command reads for a moment at each try.
+      await writer.execAsync("PRAGMA busy_timeout = 5000");
       await writer.execAsync("BEGIN IMMEDIATE");
 
       let settled = false;

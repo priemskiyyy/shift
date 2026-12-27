@@ -16,6 +16,16 @@ const send = (message) => process.send(message);
 const hang = () => new Promise(() => {});
 let commits = 0;
 let armed = false;
+const waits = [];
+
+// SQLite's lock is not fair, so one of several processes may wait in vain, but never for less than the busy timeout.
+const hasWaitedInVain = () => {
+  const recent = waits.splice(0);
+
+  return (
+    recent.length > 0 && recent.every((wait) => wait >= options.busyTimeout)
+  );
+};
 
 const open = async () => {
   const database = new DatabaseSync(path);
@@ -40,7 +50,17 @@ const open = async () => {
         return;
       }
 
-      database.exec(sql);
+      const since = performance.now();
+
+      try {
+        database.exec(sql);
+      } catch (error) {
+        if (error.message.includes("locked")) {
+          waits.push(performance.now() - since);
+        }
+
+        throw error;
+      }
     },
     runAsync: async (sql, parameters) => ({
       changes: Number(database.prepare(sql).run(...parameters).changes),
@@ -169,7 +189,7 @@ if (mode === "worker") {
       started += report.started;
       idle = report.started === 0 ? idle + 1 : 0;
 
-      if (report.infrastructure > 0) {
+      if (report.infrastructure > 0 && !hasWaitedInVain()) {
         failures.push(`infrastructure:${report.infrastructure}`);
       }
 
@@ -177,9 +197,12 @@ if (mode === "worker") {
         await sleep(20);
       }
     } catch (error) {
-      failures.push(
-        `${error.code ?? "?"}:${error.cause?.message ?? error.message}`,
-      );
+      if (!hasWaitedInVain()) {
+        failures.push(
+          `${error.code ?? "?"}:${error.cause?.message ?? error.message}`,
+        );
+      }
+
       await sleep(20);
     }
   }

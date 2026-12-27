@@ -233,6 +233,27 @@ export const mutants = [
     tests: ["packages/adapters/sqlite/src/conformance.test.ts"],
   },
   {
+    describes: "a pass tries every job of a paused owner",
+    file: "packages/adapters/sqlite/src/utils/createTransaction.ts",
+    find: "AND shift_owners.state = 'paused')",
+    replace: "AND shift_owners.state = 'nobody')",
+    tests: ["packages/adapters/sqlite/src/conformance.test.ts"],
+  },
+  {
+    describes: "a job of a revoked owner is never found",
+    file: "packages/adapters/sqlite/src/utils/createTransaction.ts",
+    find: "AND shift_owners.state = 'paused')",
+    replace: "AND shift_owners.state <> 'active')",
+    tests: ["packages/adapters/sqlite/src/conformance.test.ts"],
+  },
+  {
+    describes: "a paused backlog uses up the pass of the others",
+    file: "packages/core/src/mock/utils/createMockTransaction.ts",
+    find: '?.state === "paused"',
+    replace: '?.state === "revoked"',
+    tests: ["packages/core/src/utils/Shift.scan.test.ts"],
+  },
+  {
     describes: "a dedupe slot cannot be written twice",
     file: "packages/adapters/sqlite/src/utils/createTransaction.ts",
     find: " ON CONFLICT(namespace,scope,key) DO UPDATE SET job=excluded.job,record=excluded.record",
@@ -361,11 +382,22 @@ export const mutants = [
     tests: ["packages/core/src/utils/Shift.admission.test.ts"],
   },
   {
-    describes: "a changed policy is the same request",
+    describes: "a changed priority is the same request",
     file: "packages/core/src/utils/internal/handles/prepareSubmission.ts",
-    find: "    policy,\n    timing: submission.timing,\n    dedupe: dedupeInput,\n  });",
+    find: "    priority,\n    timing: submission.timing,\n    dedupe: dedupeInput,\n  });",
     replace: "    timing: submission.timing,\n    dedupe: dedupeInput,\n  });",
     tests: ["packages/core/src/utils/Shift.admission.test.ts"],
+  },
+  {
+    describes: "a request is another one once its task retries more often",
+    file: "packages/core/src/utils/internal/handles/prepareSubmission.ts",
+    find: "    priority,\n    timing: submission.timing,\n    dedupe: dedupeInput,\n  });",
+    replace:
+      "    policy: { ...implementation.policy, priority },\n    timing: submission.timing,\n    dedupe: dedupeInput,\n  });",
+    tests: [
+      "packages/core/src/utils/Shift.admission.test.ts",
+      "packages/adapters/sqlite/src/laws/orders.test.ts",
+    ],
   },
   {
     describes: "a changed timing is the same request",
@@ -436,6 +468,37 @@ export const mutants = [
     tests: [
       "packages/adapters/expo-background-task/src/expoBackgroundTask.test.ts",
     ],
+  },
+  {
+    describes: "an update enables a scheduler that the user had disabled",
+    file: "packages/core/src/utils/internal/protocol/isOutdatedIntent.ts",
+    find: "intent.enabled &&",
+    replace: "",
+    tests: [
+      "packages/core/src/utils/Shift.scheduling.test.ts",
+      "packages/core/src/mock/createMockQueue.test.ts",
+    ],
+  },
+  {
+    describes: "an update takes over the intent of another adapter",
+    file: "packages/core/src/utils/internal/protocol/isOutdatedIntent.ts",
+    find: "intent.adapter === current.adapter &&",
+    replace: "",
+    tests: ["packages/core/src/mock/createMockQueue.test.ts"],
+  },
+  {
+    describes: "every launch stores the registration options again",
+    file: "packages/core/src/utils/internal/protocol/isOutdatedIntent.ts",
+    find: "intent.signature !== current.signature",
+    replace: "true",
+    tests: ["packages/core/src/utils/Shift.scheduling.test.ts"],
+  },
+  {
+    describes: "new registration options write over a disable that was faster",
+    file: "packages/core/src/utils/internal/commands/adoptRegistrationOptions.ts",
+    find: "if (!isOutdatedIntent(stored, request)) {",
+    replace: "if (false) {",
+    tests: ["packages/core/src/mock/createMockQueue.test.ts"],
   },
   {
     describes: "a changed interval is not registered",
@@ -959,16 +1022,65 @@ export const mutants = [
   {
     describes: "a job is taken from a process whose lease is good",
     file: "packages/core/src/utils/internal/commands/recover.ts",
-    find: "if (job.lifecycle.lease.expires > at) {",
+    find: "if (lease.expires > at) {",
     replace: "if (false) {",
     tests: ["packages/core/src/laws/orders.test.ts"],
   },
   {
+    describes: "a dead process holds its job until the old time comes again",
+    file: "packages/core/src/utils/internal/commands/recover.ts",
+    find: "if (lease.expires > longest) {",
+    replace: "if (false) {",
+    tests: [
+      "packages/core/src/mock/createMockQueue.test.ts",
+      "packages/adapters/sqlite/src/laws/orders.test.ts",
+    ],
+  },
+  {
+    describes: "a clock that was set back ends every lease at once",
+    file: "packages/core/src/utils/internal/commands/recover.ts",
+    find: "lease: { ...lease, expires: longest },",
+    replace: "lease: { ...lease, expires: at },",
+    tests: [
+      "packages/core/src/mock/createMockQueue.test.ts",
+      "packages/core/src/laws/orders.test.ts",
+      "packages/adapters/sqlite/src/laws/orders.test.ts",
+    ],
+  },
+  {
+    describes: "every recovery writes each lease again",
+    file: "packages/core/src/utils/internal/commands/recover.ts",
+    find: "if (lease.expires > longest) {",
+    replace: "if (lease.expires >= longest) {",
+    tests: ["packages/core/src/mock/createMockQueue.test.ts"],
+  },
+  {
     describes: "a run whose lease has ended still saves",
     file: "packages/core/src/utils/internal/protocol/checkLease.ts",
-    find: "if (current.expires <= at) {",
+    find: "if (at !== null && current.expires <= at) {",
     replace: "if (false) {",
     tests: ["packages/adapters/sqlite/src/laws/orders.test.ts"],
+  },
+  {
+    describes: "a job that slept with the application is blamed for it",
+    file: "packages/core/src/utils/internal/commands/settle.ts",
+    find: "isGivenBack ? null : command.at",
+    replace: "command.at",
+    tests: [
+      "packages/core/src/utils/Shift.suspension.test.ts",
+      "packages/core/src/laws/orders.test.ts",
+      "packages/adapters/sqlite/src/laws/orders.test.ts",
+    ],
+  },
+  {
+    describes: "every late run settles as if its lease had not ended",
+    file: "packages/core/src/utils/internal/commands/settle.ts",
+    find: "isGivenBack ? null : command.at",
+    replace: "null",
+    tests: [
+      "packages/core/src/mock/createMockQueue.test.ts",
+      "packages/adapters/sqlite/src/laws/orders.test.ts",
+    ],
   },
   {
     describes: "a run whose job was cancelled still saves",
@@ -1086,6 +1198,16 @@ export const mutants = [
     find: 'typeof value === "string" ||',
     replace: 'typeof value === "string" || typeof value === "object" ||',
     tests: ["packages/adapters/op-sqlite/src/opSqlite.test.ts"],
+  },
+  {
+    describes: "an id with a NUL character is stored",
+    file: "packages/core/src/utils/internal/schema/identitySchema.ts",
+    find: 'if (value.includes("\\0")) {',
+    replace: "if (false) {",
+    tests: [
+      "packages/core/src/utils/Shift.names.test.ts",
+      "packages/core/src/utils/Shift.robustness.test.ts",
+    ],
   },
   {
     describes: "op-sqlite does not say how many rows changed",

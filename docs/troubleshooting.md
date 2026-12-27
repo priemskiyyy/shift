@@ -96,7 +96,7 @@ Check these in order:
 4. The build is a development build or a production-like device build, not Expo Go.
 5. The job passes its gates. A task with `constraints.network` stays queued on `"unknown"` evidence, and a cold iOS wake has none unless `netInfo` uses `reachability: "ignore"`: see [Expo setup](expo.md#network-evidence).
 
-`registered: true` is a fact about the task registration, never a delivery promise. The operating system decides when to wake the app, and it may not. Android does not run the task while the app is in the foreground. A debug trigger proves the transport only. See [native scheduling](lifecycle.md#native-scheduling).
+`registered: true` is a fact about the task registration, never a delivery promise. The operating system decides when to wake the app, and it may not. Android does not run the task while the app is in the foreground. On iOS the wait begins again at every launch, so an app that is opened more often than its `interval` may never be woken: see [the scheduler](expo.md#the-backgroundtask-scheduler). A debug trigger proves the transport only. See [native scheduling](lifecycle.md#native-scheduling).
 
 ## Storage will not open
 

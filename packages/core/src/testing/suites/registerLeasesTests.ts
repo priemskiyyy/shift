@@ -211,6 +211,49 @@ export const registerLeasesTests = (register: Register) => {
   );
 
   register(
+    "new registration options are adopted only for an enabled intent of the same adapter",
+    async ({ first, second }) => {
+      const update = { adapter: "test", signature: "v2" };
+
+      const adopted = async (stored: { enabled: boolean; adapter: string }) => {
+        const before = await first.changeSchedulerIntent({
+          ...stored,
+          signature: "v1",
+        });
+
+        const intent = await second.adoptRegistrationOptions(update);
+
+        return intent.revision > before.revision;
+      };
+
+      assert(
+        !(await adopted({ enabled: false, adapter: "test" })),
+        "An update enabled a scheduler that the user had disabled.",
+      );
+      assert(
+        !(await adopted({ enabled: true, adapter: "other" })),
+        "An intent of another adapter was adopted.",
+      );
+      assert(
+        await adopted({ enabled: true, adapter: "test" }),
+        "New registration options were not adopted.",
+      );
+
+      const [, disabled] = await Promise.all([
+        second.adoptRegistrationOptions({ ...update, signature: "v3" }),
+        first.changeSchedulerIntent({ ...update, enabled: false }),
+      ]);
+
+      const stored = await second.readSchedulerIntent();
+
+      assert(
+        !stored.enabled && stored.revision === disabled.revision,
+        "Adopting new registration options overwrote a disabled intent.",
+      );
+    },
+  );
+
+  register(
     "expired control lease owners cannot release a newer reconciliation",
     async ({ first, second }) => {
       const older = await first.acquireControlLease({
@@ -256,6 +299,112 @@ export const registerLeasesTests = (register: Register) => {
           duration: 1000,
         })) !== null,
         "Current release failed.",
+      );
+    },
+  );
+
+  register(
+    "an interrupted run gives its job back after its lease ended, and every other outcome stays refused",
+    async ({ first, second }) => {
+      await first.submit(createSubmission("slept"));
+
+      const { lease } = await claimed(first, "slept", "sleeper", 1000);
+      const late = await first.settle({ lease, at: 61_000, outcome: success });
+
+      assert(
+        late.status === "stale" && late.reason === "expired",
+        "An expired execution settled with a success.",
+      );
+
+      const returned = await first.settle({
+        lease,
+        at: 61_000,
+        outcome: { status: "interrupted", stalled: false },
+      });
+
+      assert(
+        returned.status === "applied" &&
+          returned.job.lifecycle.state === "queued" &&
+          returned.job.counts.interruption === 1 &&
+          returned.job.counts.noProgress === 0,
+        "A run that slept past its lease was blamed for it.",
+      );
+
+      const next = await claimed(second, "slept", "next", 62_000);
+
+      const twice = await first.settle({
+        lease,
+        at: 62_001,
+        outcome: { status: "interrupted", stalled: false },
+      });
+
+      assert(
+        twice.status === "stale" && twice.reason === "replaced",
+        "An interrupted run took the job from its next one.",
+      );
+      assert(
+        (
+          await second.settle({
+            lease: next.lease,
+            at: 62_002,
+            outcome: success,
+          })
+        ).status === "applied",
+        "The next run lost its job.",
+      );
+    },
+  );
+
+  register(
+    "after the clock was set back a dead lease ends one lease later, and a living run keeps its job",
+    async ({ first, second }) => {
+      const before = 1_000_000_000;
+
+      await first.submit(createSubmission("dead"));
+      await first.submit(createSubmission("alive"));
+      await claimed(first, "dead", "dead", before);
+
+      const { lease } = await claimed(first, "alive", "alive", before);
+
+      assert(
+        (await second.recover({ at: 1000, limit: 32 })) === 0,
+        "A lease was taken away because the clock was set back.",
+      );
+
+      const renewed = await first.renew({
+        lease,
+        at: 16_000,
+        duration: 60_000,
+      });
+
+      assert(
+        renewed.status === "applied",
+        "A living run lost its job because the clock was set back.",
+      );
+      assert(
+        (await second.recover({ at: 60_999, limit: 32 })) === 0,
+        "A lease ended early after the clock was set back.",
+      );
+      assert(
+        (await second.recover({ at: 61_000, limit: 32 })) === 1 &&
+          (await second.readJob("dead"))?.lifecycle.state === "queued" &&
+          (await second.readJob("alive"))?.lifecycle.state === "running",
+        "A dead lease from before the clock was set back holds its job.",
+      );
+    },
+  );
+
+  register(
+    "a recovery leaves a lease alone that no clock has lengthened",
+    async ({ first, second }) => {
+      await first.submit(createSubmission("one"));
+
+      const { job } = await claimed(first, "one", "a", 1000);
+
+      await second.recover({ at: 1000, limit: 32 });
+      assert(
+        (await second.readJob("one"))?.revision === job.revision,
+        "A recovery wrote a lease that is as long as it may be.",
       );
     },
   );

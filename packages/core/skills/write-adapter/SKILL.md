@@ -97,6 +97,7 @@ export const driverSqlite = (options: {
 
 - `transaction(operation)` runs `operation` once, alone, and takes everything back when it throws. `read(operation)` sees one consistent moment.
 - `namespace.write` and `slots.write` create a record or replace it.
+- Leave the jobs of a `paused` owner out of `jobs.candidates`, and only those. The jobs of a revoked owner must be found, or they are never cancelled.
 - Skip a row that cannot be parsed and count it in `candidates().unreadable`. Never delete it, and never fail the scan.
 - Say `coordination: "database"` only if other processes see the same lock.
 - A commit whose outcome you cannot learn throws `new ShiftError({ code: "SUBMISSION_UNKNOWN", message })`. A failure that certainly stored nothing is `QUEUE_IO`. When in doubt it is unknown: a wrong `QUEUE_IO` makes the user do it twice.
@@ -139,7 +140,7 @@ A gated job runs only on exactly `true`, and `read` has one second before each c
 
 ## A scheduler
 
-`define(host)` installs the callback and registers nothing. The callback gives `host.handle({ id, source: "native", signal, budget })` the opportunity and answers the system in its own terms. `reconcile(intent)` registers or unregisters, then looks again. `signature` names every registration option, because Shift refuses a wake whose stored intent has another one.
+`define(host)` installs the callback and registers nothing. The callback gives `host.handle({ id, source: "native", signal, budget })` the opportunity and answers the system in its own terms. `reconcile(intent)` registers or unregisters, then looks again. `signature` names every registration option, because Shift refuses a wake whose stored intent has another one until `refresh()` stores the new one.
 
 ## Prove it
 

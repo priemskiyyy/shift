@@ -121,7 +121,8 @@ export class BackgroundController {
   disable = () => this.#change(false);
 
   /**
-   * Reconciles the native registration with the stored intent. Call it on
+   * Reconciles the native registration with the stored intent, and takes over
+   * registration options that an update changed, such as the interval. Call it on
    * startup after `define()`, when settings change and when the user returns from
    * system settings.
    *
@@ -134,8 +135,17 @@ export class BackgroundController {
     this.#assertOpen();
 
     const session = await this.#queue.ready();
+    const adapter = this.#adapter;
 
-    return this.#observe(await session.readSchedulerIntent(), "reconcile");
+    const intent =
+      adapter === null
+        ? await session.readSchedulerIntent()
+        : await session.adoptRegistrationOptions({
+            adapter: adapter.kind,
+            signature: adapter.signature,
+          });
+
+    return this.#observe(intent, "reconcile");
   };
 
   /**

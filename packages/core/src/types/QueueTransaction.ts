@@ -32,6 +32,7 @@ export type QueueTransaction = {
     read: (id: string) => Promise<StoredJob | null>;
     write: (job: StoredJob) => Promise<void>;
     query: (query: JobQuery) => Promise<StoredJob[]>;
+    /** Runnable jobs in claim order, without the ones of a paused owner. */
     candidates: (query: CandidateQuery) => Promise<CandidatePage>;
     countLeases: (at: number) => Promise<number>;
     countPending: () => Promise<number>;

@@ -50,7 +50,7 @@
   "peerDependencies": {
     "@priemskiyyy/shift": ">=0.1.0-0 <0.2.0-0",
     "expo-background-task": ">=57.0.0 <58",
-    "expo-task-manager": ">=57.0.0 <58"
+    "expo-task-manager": ">=57.0.23 <58"
   },
   "devDependencies": {
     "@priemskiyyy/shift": "workspace:*"

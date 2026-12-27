@@ -144,7 +144,13 @@ export const createTransaction = (
       candidates: async (query) => {
         // One ordered index walk per state. `state IN (...)` with ORDER BY forces
         // SQLite to sort every runnable row, which is O(pending) per page.
-        const where = ["namespace = ?", "state = ?", "eligible <= ?"];
+        const where = [
+          "namespace = ?",
+          "state = ?",
+          "eligible <= ?",
+          "NOT EXISTS (SELECT 1 FROM shift_owners WHERE shift_owners.namespace = shift_jobs.namespace AND shift_owners.owner_key = shift_jobs.owner_key AND shift_owners.generation = shift_jobs.owner_generation AND shift_owners.state = 'paused')",
+        ];
+
         const keyset: SqliteValue[] = [];
 
         if (query.after !== null) {

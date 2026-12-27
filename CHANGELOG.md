@@ -1,5 +1,17 @@
 # Changelog
 
+## Unreleased
+
+- `@priemskiyyy/shift-expo-background-task` needs `expo-task-manager` 57.0.23 or later within 57. In earlier versions JavaScript timers stand still during an Android wake on React Native 0.86, and Shift's budget is a timer. Read in the source, not run on a device.
+- The docs say that iOS begins the wait for a wake again at every launch, so an app that is opened more often than its `interval` may never be woken.
+- A request id, an effect key, an owner's generation and a name with a NUL character are refused, with the errors that other wrong ones get. `expo-sqlite` cuts a text there on iOS, so two ids that begin alike would become one job. Read in the source, not run on a device.
+- A task's `retry`, `timeout` and `constraints` are no part of a request any more, so an update that changes them does not turn the same `request.id` into a `SUBMISSION_CONFLICT`. A stored job keeps the ones it was enqueued with until a new `version` migrates it. `priority` is an enqueue option and still counts.
+- A job that ran while the phone slept for longer than its lease is no longer blamed for it. An interrupted run may give its job back after the lease ended as long as nobody else took it, so leaving the foreground never counts as a stall.
+- A clock that was set back far no longer lets a dead process hold the queue until the old time comes again. Its lease ends 60 seconds after the next opportunity, and a living process keeps its job.
+- An opportunity passes over the jobs of a paused owner instead of trying each one. A backlog of 1,000 or more of them no longer uses up a pass before it reaches the work of others. `QueueTransaction.jobs.candidates` leaves these jobs out, and the shared conformance tests check it.
+- `background.refresh()` takes over registration options that an application update changed, such as `interval`. Before, wakes serviced nothing until `enable()` was called again. It never enables what `disable()` turned off.
+- The docs name more limits: how few jobs an opportunity reaches behind a long backlog that cannot run, what a report leaves out when an opportunity is cut short, that storage which hangs looks like time that ran out, that a job which yields past its `expires` ends as `expired`, that a namespace created with `installation.identity: null` claims nothing before `verify()`, and that NetInfo can answer with an old state.
+
 ## @priemskiyyy/shift 0.1.0 - 2026-10-03
 
 - First release. `Shift` stores typed jobs in a queue, runs their handlers when the host grants an opportunity, and survives restarts with a durable queue adapter.

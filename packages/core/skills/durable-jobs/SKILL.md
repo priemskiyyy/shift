@@ -272,3 +272,4 @@ A restart is a second Shift over the same queue and namespace after `dispose()` 
 - **A task of an account without `owned: true`.** Its jobs run after the sign-out, with the credentials of whoever is signed in by then.
 - **Swallowing the error in a handler.** The job has then succeeded. Log it and throw it again, because Shift stores no message of its own.
 - **Changing a schema under the same version.** Jobs that wait are quarantined as `INVALID_INPUT`. Raise `version` and add the step to `migrations`.
+- **Changing `retry`, `timeout` or `constraints` under the same version.** Only new jobs get them. Raise `version` with a step that returns the same `input` and `checkpoint` to move the jobs that wait.

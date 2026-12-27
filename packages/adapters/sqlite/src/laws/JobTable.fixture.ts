@@ -26,6 +26,8 @@ type Lease = { turn: number; expires: number; revision: number | null };
 
 type Row = {
   order: Order;
+  /** What its task asked for when it was enqueued. */
+  maxRetries: number;
   owner: Owner | null;
   state: State;
   /** Why it waits, why it was cancelled, or the code of its error. */
@@ -65,6 +67,8 @@ export class JobTable {
   rows: Row[] = [];
 
   now = START;
+
+  maxRetries = RETRY.maxRetries;
 
   #owners: Record<Person, { generation: number; state: string }> = {
     ada: { generation: 0, state: "none" },
@@ -176,6 +180,7 @@ export class JobTable {
 
     this.rows.push({
       order,
+      maxRetries: this.maxRetries,
       owner,
       state: "queued",
       reason: "new",
@@ -207,8 +212,10 @@ export class JobTable {
   run = (): { ran: number[]; reached: number[] } => {
     this.#recover();
 
+    // docs/ownership.md, "Generations": a pass does not come to a job of a paused owner.
     const reached = this.rows.filter(
-      (row) => isWaiting(row) && row.eligible <= this.now,
+      (row) =>
+        isWaiting(row) && row.eligible <= this.now && !this.#isPaused(row),
     );
 
     // limits.concurrency is 1, and a job of another process has the place. How far the scan came is up to its order.
@@ -219,7 +226,7 @@ export class JobTable {
     const ran: number[] = [];
 
     for (const row of reached) {
-      if (this.#turnAway(row) || this.#isHeldBack(row)) {
+      if (this.#turnAway(row)) {
         continue;
       }
 
@@ -248,7 +255,7 @@ export class JobTable {
       return null;
     }
 
-    if (this.#turnAway(row) || this.#isHeldBack(row) || this.#hasLiveLease()) {
+    if (this.#turnAway(row) || this.#isPaused(row) || this.#hasLiveLease()) {
       return null;
     }
 
@@ -275,6 +282,21 @@ export class JobTable {
 
     if (!this.#lostAuthority(row)) {
       this.#finish(row, "succeed");
+    }
+
+    return true;
+  };
+
+  /** docs/tasks.md, "Interruptions": leaving the foreground never counts, however long the process slept. Answers whether it still had the job. */
+  giveBack = (turn: number): boolean => {
+    const row = this.rows.find(({ lease }) => lease?.turn === turn);
+
+    if (row === undefined) {
+      return false;
+    }
+
+    if (!this.#lostAuthority(row)) {
+      this.#interrupt(row, false);
     }
 
     return true;
@@ -343,8 +365,10 @@ export class JobTable {
     owner.generation !== this.#owners[owner.person].generation;
 
   /** The owner is paused, so the job waits. */
-  #isHeldBack = ({ owner }: Row) =>
-    owner !== null && this.#owners[owner.person].state !== "active";
+  #isPaused = (row: Row) =>
+    row.owner !== null &&
+    !this.#isRevoked(row) &&
+    this.#owners[row.owner.person].state === "paused";
 
   #hasLiveLease = () =>
     this.rows.some(({ lease }) => lease !== null && lease.expires > this.now);
@@ -477,7 +501,11 @@ export class JobTable {
 
       if (row.lease.expires <= this.now) {
         this.#interrupt(row, true);
+        continue;
       }
+
+      // docs/storage.md: no lease is longer than this, so the clock was set back since.
+      row.lease.expires = Math.min(row.lease.expires, this.now + LEASE);
     }
   };
 
@@ -516,7 +544,7 @@ export class JobTable {
 
     row.failures += 1;
 
-    if (step === "fail-for-good" || row.failures > RETRY.maxRetries) {
+    if (step === "fail-for-good" || row.failures > row.maxRetries) {
       this.#end(row, "failed", "TASK_FAILED");
 
       return;

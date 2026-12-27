@@ -9,10 +9,11 @@ type LeaseCheck =
       reason: "identity" | "settled" | "replaced" | "expired" | "payload";
     };
 
+/** Whether an execution still has its job. An `at` of `null` does not ask whether its lease has ended. */
 export const checkLease = (
   job: StoredJob,
   token: LeaseToken,
-  at: number,
+  at: number | null,
 ): LeaseCheck => {
   if (job.namespace !== token.namespace || job.id !== token.job.id) {
     return { status: "stale", reason: "identity" };
@@ -36,7 +37,7 @@ export const checkLease = (
     return { status: "stale", reason: "replaced" };
   }
 
-  if (current.expires <= at) {
+  if (at !== null && current.expires <= at) {
     return { status: "stale", reason: "expired" };
   }
 

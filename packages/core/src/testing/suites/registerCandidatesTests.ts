@@ -283,6 +283,51 @@ export const registerCandidatesTests = (register: Register) => {
     },
   );
 
+  register(
+    "a scan passes over the jobs of a paused owner and still finds those of a revoked one",
+    async ({ first, second }) => {
+      const paused = { key: "account", generation: "paused" };
+      const revoked = { key: "account-two", generation: "revoked" };
+
+      for (const owner of [paused, revoked]) {
+        await first.changeOwner({ owner, action: "activate", at: 1000 });
+      }
+
+      await first.submit(createSubmission("held", { owner: paused }));
+      await first.submit(createSubmission("over", { owner: revoked }));
+      await first.submit(createSubmission("free"));
+      await first.changeOwner({ owner: paused, action: "pause", at: 1001 });
+      await first.changeOwner({ owner: revoked, action: "revoke", at: 1001 });
+
+      const scan = async () => {
+        const ids: string[] = [];
+        let page = await second.queryCandidates({ at: 2000, limit: 1 });
+
+        while (page.next !== null) {
+          ids.push(...page.jobs.map((job) => job.id));
+          page = await second.queryCandidates({
+            at: 2000,
+            limit: 1,
+            after: { ...page.next, order: page.order },
+          });
+        }
+
+        return ids.join();
+      };
+
+      assert(
+        (await scan()) === "over,free",
+        "A scan returned a job of a paused owner, or missed one of a revoked owner.",
+      );
+
+      await first.changeOwner({ owner: paused, action: "resume", at: 1002 });
+      assert(
+        (await scan()) === "held,over,free",
+        "A scan missed a job of an owner who came back.",
+      );
+    },
+  );
+
   register("pending counts quarantined work", async ({ first }) => {
     await first.submit(createSubmission("bad"));
     await first.submit(createSubmission("good"));
