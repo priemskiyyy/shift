@@ -89,7 +89,7 @@ Rules the shared tests check:
 
 - `namespace.read()` resolves `null` when the namespace has no record yet, and `namespace.write(record)` creates the record or replaces it. The rules about what to store live in `QueueSession.open`, not in the adapter. The session reads the record at most once per transaction and writes it once, just before the commit, so an adapter sees one read and one write of it per command.
 - `slots.write(slot)` creates the dedupe slot or replaces it: a migration rewrites the fingerprint of a slot that exists, so an insert that fails on a duplicate key breaks every deduplicated job across a version bump.
-- `jobs.countLeases(at)` counts the running jobs whose lease outlives `at`. `jobs.candidates({ at, order, after, limit })` pages through claimable jobs, and `after` is a cursor the caller keeps in memory, so nothing about a scan is stored.
+- `jobs.countLeases(at)` counts the running jobs whose lease outlives `at`. `jobs.candidates({ at, order, after, limit })` pages through claimable jobs, and `after` is a cursor the caller keeps in memory, so nothing about a scan is stored. It leaves out the jobs of an owner that is `paused`, and only those: a pass has to reach the jobs of a revoked owner to cancel them.
 - Stored JSON comes back exactly as it went in, a repeated owner state changes nothing, and capacity and deduplication decisions hold when two sessions race.
 - Declare capabilities accurately. `coordination: "database"` means separate processes coordinate through the storage, and `"process"` means they do not.
 

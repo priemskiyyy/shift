@@ -233,6 +233,27 @@ export const mutants = [
     tests: ["packages/adapters/sqlite/src/conformance.test.ts"],
   },
   {
+    describes: "a pass tries every job of a paused owner",
+    file: "packages/adapters/sqlite/src/utils/createTransaction.ts",
+    find: "AND shift_owners.state = 'paused')",
+    replace: "AND shift_owners.state = 'nobody')",
+    tests: ["packages/adapters/sqlite/src/conformance.test.ts"],
+  },
+  {
+    describes: "a job of a revoked owner is never found",
+    file: "packages/adapters/sqlite/src/utils/createTransaction.ts",
+    find: "AND shift_owners.state = 'paused')",
+    replace: "AND shift_owners.state <> 'active')",
+    tests: ["packages/adapters/sqlite/src/conformance.test.ts"],
+  },
+  {
+    describes: "a paused backlog uses up the pass of the others",
+    file: "packages/core/src/mock/utils/createMockTransaction.ts",
+    find: '?.state === "paused"',
+    replace: '?.state === "revoked"',
+    tests: ["packages/core/src/utils/Shift.scan.test.ts"],
+  },
+  {
     describes: "a dedupe slot cannot be written twice",
     file: "packages/adapters/sqlite/src/utils/createTransaction.ts",
     find: " ON CONFLICT(namespace,scope,key) DO UPDATE SET job=excluded.job,record=excluded.record",

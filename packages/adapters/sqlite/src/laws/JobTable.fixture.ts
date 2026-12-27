@@ -212,8 +212,10 @@ export class JobTable {
   run = (): { ran: number[]; reached: number[] } => {
     this.#recover();
 
+    // docs/ownership.md, "Generations": a pass does not come to a job of a paused owner.
     const reached = this.rows.filter(
-      (row) => isWaiting(row) && row.eligible <= this.now,
+      (row) =>
+        isWaiting(row) && row.eligible <= this.now && !this.#isPaused(row),
     );
 
     // limits.concurrency is 1, and a job of another process has the place. How far the scan came is up to its order.
@@ -224,7 +226,7 @@ export class JobTable {
     const ran: number[] = [];
 
     for (const row of reached) {
-      if (this.#turnAway(row) || this.#isHeldBack(row)) {
+      if (this.#turnAway(row)) {
         continue;
       }
 
@@ -253,7 +255,7 @@ export class JobTable {
       return null;
     }
 
-    if (this.#turnAway(row) || this.#isHeldBack(row) || this.#hasLiveLease()) {
+    if (this.#turnAway(row) || this.#isPaused(row) || this.#hasLiveLease()) {
       return null;
     }
 
@@ -363,8 +365,10 @@ export class JobTable {
     owner.generation !== this.#owners[owner.person].generation;
 
   /** The owner is paused, so the job waits. */
-  #isHeldBack = ({ owner }: Row) =>
-    owner !== null && this.#owners[owner.person].state !== "active";
+  #isPaused = (row: Row) =>
+    row.owner !== null &&
+    !this.#isRevoked(row) &&
+    this.#owners[row.owner.person].state === "paused";
 
   #hasLiveLease = () =>
     this.rows.some(({ lease }) => lease !== null && lease.expires > this.now);

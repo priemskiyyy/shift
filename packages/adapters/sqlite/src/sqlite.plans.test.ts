@@ -153,6 +153,19 @@ test("retention reads the unpruned jobs through their own index", async () =>
     expect(plan).toContain("shift_jobs_unpruned");
   }));
 
+test("a scan walks the ready index and looks its owner up by key", async () =>
+  database(async (_open, _log, path) => {
+    const plan = await planOf(path, (queue) =>
+      queue.queryCandidates({ at: 10, limit: 1 }),
+    );
+
+    expect(plan).toContain("SEARCH shift_jobs USING INDEX shift_jobs_ready");
+    expect(plan).toMatch(
+      /SEARCH shift_owners USING .*INDEX sqlite_autoindex_shift_owners_1 \(namespace=\? AND owner_key=\? AND generation=\?\)/,
+    );
+    expect(plan).not.toContain("SCAN shift_");
+  }));
+
 test("counting the pending jobs reads the state index alone", async () =>
   database(async (_open, _log, path) => {
     const plan = await planOf(path, async (queue) => ({

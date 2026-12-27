@@ -50,6 +50,40 @@ test("a job behind more waiting jobs than one pass reads still runs", async () =
   await jobs.dispose();
 });
 
+test("the backlog of a paused owner takes nothing of a pass from the others", async () => {
+  const ran: string[] = [];
+
+  const jobs = createShift({
+    namespace: "paused-backlog",
+    runtime: createMockRuntime(),
+    queue: createMockQueue(),
+    tasks: {
+      held: task({ owned: true, run: () => {} }),
+      free: task({
+        run: () => {
+          ran.push("free");
+        },
+      }),
+    },
+  });
+
+  const owner = await jobs.owners.activate({
+    key: ["account", "ada"],
+    generation: "one",
+  });
+
+  for (let index = 0; index < SCAN_LIMIT + 10; index += 1) {
+    accepted(await jobs.task("held").enqueue({ owner }));
+  }
+
+  accepted(await jobs.task("free").enqueue());
+  await owner.pause();
+  await jobs.run();
+
+  expect(ran).toEqual(["free"]);
+  await jobs.dispose();
+});
+
 test("every pass still looks at the best jobs first", async () => {
   const runtime = createMockRuntime();
   const ran: string[] = [];

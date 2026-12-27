@@ -97,6 +97,7 @@ export const driverSqlite = (options: {
 
 - `transaction(operation)` runs `operation` once, alone, and takes everything back when it throws. `read(operation)` sees one consistent moment.
 - `namespace.write` and `slots.write` create a record or replace it.
+- Leave the jobs of a `paused` owner out of `jobs.candidates`, and only those. The jobs of a revoked owner must be found, or they are never cancelled.
 - Skip a row that cannot be parsed and count it in `candidates().unreadable`. Never delete it, and never fail the scan.
 - Say `coordination: "database"` only if other processes see the same lock.
 - A commit whose outcome you cannot learn throws `new ShiftError({ code: "SUBMISSION_UNKNOWN", message })`. A failure that certainly stored nothing is `QUEUE_IO`. When in doubt it is unknown: a wrong `QUEUE_IO` makes the user do it twice.
