@@ -10,6 +10,7 @@
 - A clock that was set back far no longer lets a dead process hold the queue until the old time comes again. Its lease ends 60 seconds after the next opportunity, and a living process keeps its job.
 - An opportunity passes over the jobs of a paused owner instead of trying each one. A backlog of 1,000 or more of them no longer uses up a pass before it reaches the work of others. `QueueTransaction.jobs.candidates` leaves these jobs out, and the shared conformance tests check it.
 - `background.refresh()` takes over registration options that an application update changed, such as `interval`. Before, wakes serviced nothing until `enable()` was called again. It never enables what `disable()` turned off.
+- The docs name more limits: how few jobs an opportunity reaches behind a long backlog that cannot run, what a report leaves out when an opportunity is cut short, that storage which hangs looks like time that ran out, that a job which yields past its `expires` ends as `expired`, that a namespace created with `installation.identity: null` claims nothing before `verify()`, and that NetInfo can answer with an old state.
 
 ## @priemskiyyy/shift 0.1.0 - 2026-10-03
 

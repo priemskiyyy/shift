@@ -96,7 +96,7 @@ An invalid value throws `INVALID_CONFIGURATION`, and so does reusing a registrat
 
 Every callback has a soft budget of 20 seconds, and storage gets five seconds to open. On iOS the adapter also installs Expo's expiration listener when the SDK has one, and emits `NATIVE_EXPIRATION_UNAVAILABLE` if installing it fails. The pinned Expo SDK never delivers that event on iOS: its notification carries no payload, and the only observer ignores a notification without one. The scheduler observation's `expiration` is therefore always `"soft-only"`. The soft budget and the 60 second lease keep the queue consistent when the OS suspends the app: a job that was cut off is recovered after its lease expires.
 
-A callback returns Expo's success result when the opportunity was serviced, including when handlers failed in ways that were durably recorded. It returns the failure result for an infrastructure failure, for storage that did not open in time, for an error event from the OS (also emitting `NATIVE_EVENT_FAILED`), and when servicing throws (also emitting `NATIVE_SERVICE_FAILED`).
+A callback returns Expo's success result when the opportunity was serviced, including when handlers failed in ways that were durably recorded. It returns the failure result for an infrastructure failure, for storage that did not open in time, for an error event from the OS (also emitting `NATIVE_EVENT_FAILED`), and when servicing throws (also emitting `NATIVE_SERVICE_FAILED`). An opportunity that ran out of time is a success, also when it was a storage read that never answered. The operating system hears of neither: Expo completes its task in the same way for both results on iOS and on Android (read in the source of 57.0.21, not run on a device).
 
 The adapter needs `expo-task-manager` 57.0.23 or later, because in earlier versions JavaScript timers stand still during an Android wake on React Native 0.86, and Shift's budget, heartbeat and pauses are timers (read in the source and in Expo's changelog, not run on a device).
 
@@ -111,7 +111,7 @@ npx expo install @react-native-community/netinfo
 pnpm add @priemskiyyy/shift-netinfo
 ```
 
-`netInfo({ sdk: NetInfo, platform: Platform.OS })` from `@priemskiyyy/shift-netinfo` returns a `NetworkProvider`. It reads `fetch()` and subscribes through `addEventListener`, and it keeps unknown evidence unknown:
+`netInfo({ sdk: NetInfo, platform: Platform.OS })` from `@priemskiyyy/shift-netinfo` returns a `NetworkProvider`. It reads `fetch()` and subscribes through `addEventListener`, and it keeps unknown evidence unknown. `fetch()` asks the system only until NetInfo knows a first state, and answers with the last one that it heard of after that, so evidence can be old when a change was not reported, for example while the phone slept (read in the source of NetInfo 12.0.1). A gated handler still has to expect a request that fails.
 
 | NetInfo says                                                         | Evidence                                  |
 | -------------------------------------------------------------------- | ----------------------------------------- |

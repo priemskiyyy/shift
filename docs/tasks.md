@@ -178,14 +178,14 @@ const queued = await jobs.task("syncPages").enqueue(
 );
 ```
 
-| Option     | Meaning                                                                                                                                                                                      |
-| ---------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `request`  | `{ id }`. The submission identity, scoped to the namespace, task and owner generation. Reusing an id with the same arguments recovers the original job.                                      |
-| `effect`   | `{ key }`. The idempotency identity handlers see as `context.effect.key`. A string of 1 to 1,024 characters that defaults to the job's id.                                                   |
-| `dedupe`   | `{ key, mode }`. A second job with the same key and the same input joins the first instead of being created. The key is an array of parts, and its encoded form is at most 1,024 characters. |
-| `timing`   | `{ delay }` or `{ notBefore }`, never both, plus `expires: { at }`. `expires` is the last admissible start, not a completion deadline.                                                       |
-| `priority` | An integer from -5 to 5, default 0. Higher runs first. Every eighth claim takes the oldest eligible job so low priorities are not starved.                                                   |
-| `owner`    | An [owner handle](ownership.md), required exactly when the task declares `owned: true`.                                                                                                      |
+| Option     | Meaning                                                                                                                                                                                                                 |
+| ---------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `request`  | `{ id }`. The submission identity, scoped to the namespace, task and owner generation. Reusing an id with the same arguments recovers the original job.                                                                 |
+| `effect`   | `{ key }`. The idempotency identity handlers see as `context.effect.key`. A string of 1 to 1,024 characters that defaults to the job's id.                                                                              |
+| `dedupe`   | `{ key, mode }`. A second job with the same key and the same input joins the first instead of being created. The key is an array of parts, and its encoded form is at most 1,024 characters.                            |
+| `timing`   | `{ delay }` or `{ notBefore }`, never both, plus `expires: { at }`. `expires` is the last admissible start, not a completion deadline. It holds for every start: a job that yields or defers past it ends as `expired`. |
+| `priority` | An integer from -5 to 5, default 0. Higher runs first. Every eighth claim takes the oldest eligible job so low priorities are not starved.                                                                              |
+| `owner`    | An [owner handle](ownership.md), required exactly when the task declares `owned: true`.                                                                                                                                 |
 
 ### Time
 
