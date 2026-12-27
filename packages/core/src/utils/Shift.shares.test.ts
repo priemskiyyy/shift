@@ -359,6 +359,36 @@ test.each(EVERY_PLACE_OF_THE_EIGHTH_CLAIM)(
   },
 );
 
+test("a job that was cut short begins in the slot of another one that ended early", async () => {
+  const { jobs, enqueue, enqueueOne, move, pass } = await openPasses(0, 2);
+
+  await enqueue(2, 4000, 5);
+
+  // Cut short at nineteen seconds, and it holds its slot into the next opportunity.
+  const first = await enqueueOne(17_000, 0);
+
+  await pass(20_000);
+  await enqueue(1, 15_000, 5);
+  await enqueue(1, 5000, 0);
+
+  const third = await enqueueOne(5000, 0);
+
+  await pass(20_000);
+  await move(10_000);
+
+  const run = jobs.run();
+
+  // Three wait for two slots now, and the second one needs five seconds.
+  await move(12_000);
+  expect(await third.read()).toMatchObject({
+    value: { state: "succeeded", counts: { execution: 2 } },
+  });
+  await move(10_000);
+  await run;
+  expect(await first.read()).toMatchObject({ value: { state: "succeeded" } });
+  await jobs.dispose();
+});
+
 test.each(
   DRIVERS.flatMap((driver) =>
     [1, 2].flatMap((concurrency) =>
@@ -553,6 +583,60 @@ test("a job that began late because others were slow to prepare is not stalled w
   expect(await run).toMatchObject({ quarantined: 1, interrupted: 1 });
   expect(await endless.read()).toMatchObject({
     value: { counts: { execution: 1, noProgress: 0 } },
+  });
+  await jobs.dispose();
+});
+
+test("a handler that never ends is stalled although old jobs got their second chance for seconds before it", async () => {
+  const runtime = createMockRuntime();
+  const queue = createMockQueue();
+
+  const open = (migrate: () => Promise<never>) =>
+    createShift({
+      namespace: "revived-first",
+      runtime,
+      queue,
+      tasks: {
+        old: task({
+          version: 2,
+          input: z.number(),
+          migrations: { 1: migrate },
+          run: () => {},
+        }),
+        endless: task({ run: () => new Promise<void>(() => {}) }),
+      },
+    });
+
+  const first = createShift({
+    namespace: "revived-first",
+    runtime,
+    queue,
+    tasks: { old: task({ version: 1, input: z.number(), run: () => {} }) },
+  });
+
+  for (let index = 0; index < 3; index += 1) {
+    accepted(await first.task("old").enqueue(index));
+  }
+
+  await first.dispose();
+
+  const broken = open(() => Promise.reject(new Error("broken")));
+
+  await Promise.all([broken.run(), runtime.advance(1000)]);
+  await broken.dispose();
+
+  // An application that lives for one opportunity at a time remembers nothing, so this run has to count.
+  const jobs = open(() => new Promise(() => {}));
+  const endless = accepted(await jobs.task("endless").enqueue());
+  const run = jobs.run();
+
+  for (let time = 0; time < 21_000; time += TICK) {
+    await runtime.advance(TICK);
+  }
+
+  await run;
+  expect(await endless.read()).toMatchObject({
+    value: { counts: { execution: 1, noProgress: 1 } },
   });
   await jobs.dispose();
 });

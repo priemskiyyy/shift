@@ -774,6 +774,21 @@ export const mutants = [
     tests: ["packages/core/src/utils/Shift.shares.test.ts"],
   },
   {
+    describes: "the second chance of old jobs is a share that others took",
+    file: "packages/core/src/utils/internal/runtime/Runner.ts",
+    find: "flow.began = this.#queue.runtime.monotonic();",
+    replace: "",
+    tests: ["packages/core/src/utils/Shift.shares.test.ts"],
+  },
+  {
+    describes:
+      "a second job that was cut short does not wait for the slot of the first",
+    file: "packages/core/src/utils/internal/runtime/Runner.ts",
+    find: "this.#assertBeforeReserve(opportunity, deadline);\n      await this.#awaitSlot(active);",
+    replace: "this.#assertBeforeReserve(opportunity, deadline);",
+    tests: ["packages/core/src/utils/Shift.shares.test.ts"],
+  },
+  {
     describes: "a run that got the rest of an opportunity is a stall",
     file: "packages/core/src/utils/internal/runtime/Runner.ts",
     find: "flow.shared = true;",
