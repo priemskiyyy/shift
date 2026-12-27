@@ -57,3 +57,38 @@ test("stop() withdraws foreground demand without waiting for a native callback t
   await stopping;
   await jobs.dispose();
 });
+
+test("stop() during a handler leaves the job behind it untouched", async () => {
+  const runtime = createMockRuntime();
+
+  const jobs = createShift({
+    namespace: "stop-leaves-the-next",
+    runtime,
+    tasks: {
+      work: task({
+        run: (_input, context) =>
+          new Promise<void>((resolve) => {
+            context.signal.addEventListener("abort", () => resolve());
+          }),
+      }),
+    },
+  });
+
+  accepted(await jobs.task("work").enqueue());
+
+  const next = accepted(await jobs.task("work").enqueue());
+
+  await jobs.start();
+  await runtime.flush();
+  await jobs.stop();
+  await runtime.advance(5000);
+  expect(await next.read()).toMatchObject({
+    value: {
+      state: "queued",
+      reason: "new",
+      counts: { execution: 0 },
+      effect: { outcome: "not-started" },
+    },
+  });
+  await jobs.dispose();
+});
