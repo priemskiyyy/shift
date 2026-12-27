@@ -36,6 +36,7 @@ import { pruneJobs } from "src/utils/internal/commands/pruneJobs";
 import { verifyInstallation } from "src/utils/internal/commands/verifyInstallation";
 import { changeSchedulerIntent } from "src/utils/internal/commands/changeSchedulerIntent";
 import { acquireControlLease } from "src/utils/internal/commands/acquireControlLease";
+import { adoptRegistrationOptions } from "src/utils/internal/commands/adoptRegistrationOptions";
 import { releaseControlLease } from "src/utils/internal/commands/releaseControlLease";
 import { openNamespace } from "src/utils/internal/commands/openNamespace";
 import { recover } from "src/utils/internal/commands/recover";
@@ -47,6 +48,7 @@ import { assertTask } from "src/utils/internal/protocol/assertTask";
 import { cacheNamespace } from "src/utils/internal/protocol/cacheNamespace";
 import { checkAuthority } from "src/utils/internal/protocol/checkAuthority";
 import { isFairnessClaim } from "src/utils/internal/protocol/isFairnessClaim";
+import { isOutdatedIntent } from "src/utils/internal/protocol/isOutdatedIntent";
 import { persistJob } from "src/utils/internal/protocol/persistJob";
 import { requireNamespace } from "src/utils/internal/protocol/requireNamespace";
 import { trackWrites } from "src/utils/internal/protocol/trackWrites";
@@ -326,6 +328,21 @@ export class QueueSession {
     this.#transaction((transaction) =>
       changeSchedulerIntent(transaction, request),
     );
+
+  adoptRegistrationOptions = async (
+    request: Omit<SchedulerIntentChange, "enabled">,
+  ) => {
+    // A transaction takes the write lock even when it writes nothing, and most starts find nothing new.
+    const intent = await this.readSchedulerIntent();
+
+    if (!isOutdatedIntent(intent, request)) {
+      return intent;
+    }
+
+    return this.#transaction((transaction) =>
+      adoptRegistrationOptions(transaction, request),
+    );
+  };
 
   acquireControlLease = (request: ControlLeaseRequest) =>
     this.#transaction((transaction) =>

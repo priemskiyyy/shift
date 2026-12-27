@@ -9,6 +9,7 @@
 - A job that ran while the phone slept for longer than its lease is no longer blamed for it. An interrupted run may give its job back after the lease ended as long as nobody else took it, so leaving the foreground never counts as a stall.
 - A clock that was set back far no longer lets a dead process hold the queue until the old time comes again. Its lease ends 60 seconds after the next opportunity, and a living process keeps its job.
 - An opportunity passes over the jobs of a paused owner instead of trying each one. A backlog of 1,000 or more of them no longer uses up a pass before it reaches the work of others. `QueueTransaction.jobs.candidates` leaves these jobs out, and the shared conformance tests check it.
+- `background.refresh()` takes over registration options that an application update changed, such as `interval`. Before, wakes serviced nothing until `enable()` was called again. It never enables what `disable()` turned off.
 
 ## @priemskiyyy/shift 0.1.0 - 2026-10-03
 

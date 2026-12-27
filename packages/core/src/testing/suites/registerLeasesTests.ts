@@ -211,6 +211,49 @@ export const registerLeasesTests = (register: Register) => {
   );
 
   register(
+    "new registration options are adopted only for an enabled intent of the same adapter",
+    async ({ first, second }) => {
+      const update = { adapter: "test", signature: "v2" };
+
+      const adopted = async (stored: { enabled: boolean; adapter: string }) => {
+        const before = await first.changeSchedulerIntent({
+          ...stored,
+          signature: "v1",
+        });
+
+        const intent = await second.adoptRegistrationOptions(update);
+
+        return intent.revision > before.revision;
+      };
+
+      assert(
+        !(await adopted({ enabled: false, adapter: "test" })),
+        "An update enabled a scheduler that the user had disabled.",
+      );
+      assert(
+        !(await adopted({ enabled: true, adapter: "other" })),
+        "An intent of another adapter was adopted.",
+      );
+      assert(
+        await adopted({ enabled: true, adapter: "test" }),
+        "New registration options were not adopted.",
+      );
+
+      const [, disabled] = await Promise.all([
+        second.adoptRegistrationOptions({ ...update, signature: "v3" }),
+        first.changeSchedulerIntent({ ...update, enabled: false }),
+      ]);
+
+      const stored = await second.readSchedulerIntent();
+
+      assert(
+        !stored.enabled && stored.revision === disabled.revision,
+        "Adopting new registration options overwrote a disabled intent.",
+      );
+    },
+  );
+
+  register(
     "expired control lease owners cannot release a newer reconciliation",
     async ({ first, second }) => {
       const older = await first.acquireControlLease({

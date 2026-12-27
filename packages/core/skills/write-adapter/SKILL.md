@@ -140,7 +140,7 @@ A gated job runs only on exactly `true`, and `read` has one second before each c
 
 ## A scheduler
 
-`define(host)` installs the callback and registers nothing. The callback gives `host.handle({ id, source: "native", signal, budget })` the opportunity and answers the system in its own terms. `reconcile(intent)` registers or unregisters, then looks again. `signature` names every registration option, because Shift refuses a wake whose stored intent has another one.
+`define(host)` installs the callback and registers nothing. The callback gives `host.handle({ id, source: "native", signal, budget })` the opportunity and answers the system in its own terms. `reconcile(intent)` registers or unregisters, then looks again. `signature` names every registration option, because Shift refuses a wake whose stored intent has another one until `refresh()` stores the new one.
 
 ## Prove it
 

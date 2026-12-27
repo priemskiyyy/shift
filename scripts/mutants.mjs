@@ -470,6 +470,37 @@ export const mutants = [
     ],
   },
   {
+    describes: "an update enables a scheduler that the user had disabled",
+    file: "packages/core/src/utils/internal/protocol/isOutdatedIntent.ts",
+    find: "intent.enabled &&",
+    replace: "",
+    tests: [
+      "packages/core/src/utils/Shift.scheduling.test.ts",
+      "packages/core/src/mock/createMockQueue.test.ts",
+    ],
+  },
+  {
+    describes: "an update takes over the intent of another adapter",
+    file: "packages/core/src/utils/internal/protocol/isOutdatedIntent.ts",
+    find: "intent.adapter === current.adapter &&",
+    replace: "",
+    tests: ["packages/core/src/mock/createMockQueue.test.ts"],
+  },
+  {
+    describes: "every launch stores the registration options again",
+    file: "packages/core/src/utils/internal/protocol/isOutdatedIntent.ts",
+    find: "intent.signature !== current.signature",
+    replace: "true",
+    tests: ["packages/core/src/utils/Shift.scheduling.test.ts"],
+  },
+  {
+    describes: "new registration options write over a disable that was faster",
+    file: "packages/core/src/utils/internal/commands/adoptRegistrationOptions.ts",
+    find: "if (!isOutdatedIntent(stored, request)) {",
+    replace: "if (false) {",
+    tests: ["packages/core/src/mock/createMockQueue.test.ts"],
+  },
+  {
     describes: "a changed interval is not registered",
     file: "packages/adapters/expo-background-task/src/utils/reconcileTask.ts",
     find: "if (observed.registered && observed.interval !== interval) {",

@@ -124,7 +124,7 @@ A `SchedulerAdapter` has a `kind`, a `signature` string and `define(host)`. `def
 - `define` never registers anything and never delivers work.
 - The callback hands the opportunity to `host.handle({ id, source: "native", signal, budget })` and returns its `RunReport` to the OS in the provider's own terms. Report failures through `host.diagnostic(code)`.
 - `inspect()` observes the provider and writes nothing. `reconcile(intent)` registers or unregisters so the provider matches the stored `SchedulerIntent`, then inspects again.
-- `signature` identifies the registration options. Shift refuses to service a callback whose stored intent was made with a different signature.
+- `signature` identifies the registration options. Shift refuses to service a callback whose stored intent was made with a different signature, until `refresh()` has taken over the new one.
 - Observations are accurate: `registered: "unknown"` when the provider cannot say, `interval: null` when it does not report one, and `expiration: "native"` only when the provider really reports expiry.
 
 `createMockScheduler` is the reference implementation. [`expoBackgroundTask`](https://github.com/priemskiyyy/shift/blob/main/packages/adapters/expo-background-task/src/expoBackgroundTask.ts) shows an SDK-backed one, including how it keeps one live host per native registration.
