@@ -10,4 +10,8 @@ export type ScanFlow = {
   slowMigrations: number;
   /** A run ended in this opportunity, so a later one only gets the rest of its budget. */
   shared: boolean;
+  /** The monotonic time at which this opportunity could start its first job. */
+  began: number;
+  /** Shortened jobs that begin the next opportunity and not this one. */
+  passedOver: Set<string>;
 };

@@ -43,6 +43,10 @@ Only `start()` and `run()` can invoke a handler, and a native callback can when 
 
 An opportunity is a bounded chance to execute. Each one recovers jobs whose lease expired, then claims eligible jobs in priority order until its budget is nearly spent. Every eighth claim picks the oldest eligible job instead, so low priorities are not starved.
 
+A job that others left too little time begins the next opportunity, ahead of the priority order. An urgent job can therefore wait for such a run although its own priority is higher, up to the budget of one opportunity, 20 seconds by default, or longer when several jobs were cut short at once. When such a job and the oldest one are both due, they take turns. Shift remembers these jobs in memory only, so a new process starts with the priority order.
+
+When handlers that ignored their `signal` still hold every slot, an opportunity ends at once and does not wait for them.
+
 `run({ budget, signal })` grants one foreground opportunity and resolves with a `RunReport`: how many jobs `started`, `succeeded`, `failed`, `yielded`, `deferred`, `interrupted`, `quarantined` or went `stale`, how many `infrastructure` failures occurred, and how many non-terminal jobs `remaining`. `failed` counts every failed attempt, including one that will be retried. `quarantined` leaves out jobs a migration quarantined. `remaining` counts queued, blocked, running and quarantined jobs, and is `null` when the opportunity ended before it could count. The budget is 3 to 60 seconds and defaults to 20, and anything else throws `INVALID_CONFIGURATION`. A disposed Shift throws `DISPOSED`.
 
 `run()` is a foreground opportunity, so it needs the application to be active: while the runtime reports `background`, `inactive` or `unknown`, it starts nothing and answers with zeros and a `remaining` of `null`. If storage fails while recovering or scanning, `run()` rejects with the `ShiftError`. A native callback answers with zeros in the same way until `background.enable()` has stored an intent made with the same registration options, so zeros from a callback mean "refused", not "nothing to do": read `jobs.background.status` to tell them apart.

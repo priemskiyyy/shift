@@ -63,7 +63,7 @@ test("a handler that never ends is quarantined although a short job runs before 
 
   const endless = accepted(await jobs.task("endless").enqueue());
 
-  for (let pass = 0; pass < 3; pass += 1) {
+  for (let pass = 0; pass < 6; pass += 1) {
     accepted(await jobs.task("short").enqueue({ priority: 5 }));
 
     const run = jobs.run();

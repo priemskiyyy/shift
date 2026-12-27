@@ -45,6 +45,8 @@ type ScopeOptions = {
   deadline: number;
   /** Other runs used up part of this opportunity first, so outlasting the rest of it says nothing about the handler. */
   isShortened: boolean;
+  /** The handler ran out of a shortened opportunity. */
+  shortened: () => void;
   physicalSettled: () => void;
   diagnostic: (code: DiagnosticCode) => void;
 };
@@ -115,12 +117,21 @@ export class ExecutionScope {
         return { status: "stale", reason: "persistence" };
       }
 
+      const isShortened =
+        this.#options.isShortened &&
+        !opportunity.signal.aborted &&
+        error instanceof ShiftError &&
+        error.code === "TIMEOUT";
+
+      if (isShortened) {
+        this.#options.shortened();
+      }
+
       const ended =
+        isShortened ||
         opportunity.signal.aborted ||
         (error instanceof ShiftError &&
-          (error.code === "INTERRUPTED" ||
-            error.code === "DISPOSED" ||
-            (error.code === "TIMEOUT" && this.#options.isShortened)));
+          (error.code === "INTERRUPTED" || error.code === "DISPOSED"));
 
       outcome = this.#getFailureOutcome(ended);
     } finally {
