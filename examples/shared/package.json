@@ -7,7 +7,7 @@
     ".": "./src/index.ts"
   },
   "scripts": {
-    "lint:typescript": "tsc --noEmit -p ."
+    "lint:typescript": "tsc --noEmit -p . && ../../tools/typescript-7/node_modules/.bin/tsc --noEmit -p ."
   },
   "dependencies": {
     "@priemskiyyy/shift": "workspace:*",

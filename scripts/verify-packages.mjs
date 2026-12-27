@@ -1,4 +1,4 @@
-import { execFileSync } from "node:child_process";
+import { execFile, execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import {
   copyFile,
@@ -9,10 +9,13 @@ import {
   rm,
   writeFile,
 } from "node:fs/promises";
-import { tmpdir } from "node:os";
+import { availableParallelism, tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { promisify } from "node:util";
 import ts from "typescript";
+
+const execute = promisify(execFile);
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 
@@ -31,8 +34,23 @@ const directories = [
 const temporary = await mkdtemp(join(tmpdir(), "shift-packed-"));
 const artifacts = join(root, ".artifacts", "packages");
 
+// The oldest TypeScript that docs/getting-started.md promises, the one before 6, and the two that are maintained.
+const COMPILERS = {
+  "typescript-5.4": "5.4.5",
+  "typescript-5.8": "5.8.3",
+  "typescript-6": "6.0.3",
+  "typescript-7": "7.1.2",
+};
+
+const OLDEST = "typescript-5.4";
+
 const dependencies = {
-  typescript: "5.8.3",
+  ...Object.fromEntries(
+    Object.entries(COMPILERS).map(([alias, version]) => [
+      alias,
+      `npm:typescript@${version}`,
+    ]),
+  ),
   react: "19.2.3",
   "@types/react": "19.2.17",
   zod: "4.1.12",
@@ -173,6 +191,8 @@ import { z } from "zod";
 import { devtools } from "@priemskiyyy/shift-devtools";
 import { useJob, useShift, ShiftProvider } from "@priemskiyyy/shift-react";
 import { expoSqlite } from "@priemskiyyy/shift-expo-sqlite";
+import { opSqlite } from "@priemskiyyy/shift-op-sqlite";
+import { sqlite } from "@priemskiyyy/shift-sqlite";
 import { expoBackgroundTask } from "@priemskiyyy/shift-expo-background-task";
 import { reactNativeRuntime } from "@priemskiyyy/shift-react-native";
 import { netInfo } from "@priemskiyyy/shift-netinfo";
@@ -198,7 +218,7 @@ if (false) {
 }
 inspector.dispose();
 await jobs.dispose();
-for (const factory of [useJob, useShift, ShiftProvider, expoSqlite, expoBackgroundTask, reactNativeRuntime, netInfo]) {
+for (const factory of [useJob, useShift, ShiftProvider, sqlite, expoSqlite, opSqlite, expoBackgroundTask, reactNativeRuntime, netInfo]) {
   if (typeof factory !== "function") throw new Error("Missing package export.");
 }
 console.log("Packed consumer: success");
@@ -249,104 +269,120 @@ export const Component = () => useShift().task("anything").id;
 `,
   );
 
-  for (const resolution of ["Bundler", "NodeNext"]) {
-    const configuration = {
-      compilerOptions: {
-        target: "ES2022",
-        module: resolution === "Bundler" ? "ESNext" : "NodeNext",
-        moduleResolution: resolution,
-        strict: true,
-        exactOptionalPropertyTypes: true,
-        noUncheckedIndexedAccess: true,
-        skipLibCheck: false,
-        lib: ["ES2022", "DOM", "DOM.Iterable"],
-        outDir: `output-${resolution}`,
-      },
-      include: ["consumer.ts", "large-registry.ts"],
-    };
+  const SHARED_OPTIONS = {
+    target: "ES2022",
+    strict: true,
+    skipLibCheck: false,
+    lib: ["ES2022", "DOM", "DOM.Iterable"],
+  };
 
-    const config = `tsconfig-${resolution}.json`;
+  const compile = async ({ compiler, name, compilerOptions, include }) => {
+    const config = `tsconfig-${name}.json`;
 
     await writeFile(
       join(consumer, config),
-      JSON.stringify(configuration, null, 2),
-    );
-
-    const output = execFileSync(
-      process.execPath,
-      [
-        join(consumer, "node_modules/typescript/bin/tsc"),
-        "-p",
-        config,
-        "--extendedDiagnostics",
-      ],
-      { cwd: consumer, encoding: "utf8" },
-    );
-
-    await writeFile(join(artifacts, `types-${resolution}.txt`), output);
-
-    const unregistered = `tsconfig-${resolution}-unregistered.json`;
-
-    await writeFile(
-      join(consumer, unregistered),
       JSON.stringify(
-        {
-          compilerOptions: {
-            ...configuration.compilerOptions,
-            jsx: "react-jsx",
-            noEmit: true,
-          },
-          include: ["react-unregistered.tsx"],
-        },
+        { compilerOptions: { ...SHARED_OPTIONS, ...compilerOptions }, include },
         null,
         2,
       ),
     );
+
+    try {
+      const { stdout } = await execute(
+        process.execPath,
+        [
+          join(consumer, "node_modules", compiler, "bin/tsc"),
+          "-p",
+          config,
+          "--extendedDiagnostics",
+        ],
+        { cwd: consumer },
+      );
+
+      return stdout;
+    } catch (error) {
+      throw new Error(`${name} does not compile:\n${error.stdout}`, {
+        cause: error,
+      });
+    }
+  };
+
+  const programs = Object.keys(COMPILERS).flatMap((compiler) =>
+    ["Bundler", "NodeNext"].flatMap((resolution) =>
+      // Most applications have it off, and it changes what a type accepts.
+      [true, false].flatMap((exactOptionalPropertyTypes) => {
+        const name = `${compiler}-${resolution}-${exactOptionalPropertyTypes ? "exact" : "loose"}`;
+
+        const compilerOptions = {
+          module: resolution === "Bundler" ? "ESNext" : "NodeNext",
+          moduleResolution: resolution,
+          exactOptionalPropertyTypes,
+          noUncheckedIndexedAccess: true,
+        };
+
+        return [
+          {
+            compiler,
+            name,
+            compilerOptions: {
+              ...compilerOptions,
+              outDir: `output-${name}`,
+            },
+            include: ["consumer.ts", "large-registry.ts"],
+          },
+          {
+            compiler,
+            name: `${name}-unregistered`,
+            compilerOptions: {
+              ...compilerOptions,
+              jsx: "react-jsx",
+              noEmit: true,
+            },
+            include: ["react-unregistered.tsx"],
+          },
+        ];
+      }),
+    ),
+  );
+
+  // Older React Native templates still use classic resolution, which TypeScript 6 gave up. typesVersions keeps the subpath entries reachable.
+  programs.push(
+    ...[OLDEST, "typescript-5.8"].map((compiler) => ({
+      compiler,
+      name: `${compiler}-Node10`,
+      compilerOptions: {
+        module: "ES2022",
+        moduleResolution: "Node10",
+        esModuleInterop: true,
+        noEmit: true,
+      },
+      include: ["consumer.ts"],
+    })),
+  );
+
+  const count = programs.length;
+
+  const work = async () => {
+    for (let next = programs.shift(); next; next = programs.shift()) {
+      const output = await compile(next);
+
+      await writeFile(join(artifacts, `types-${next.name}.txt`), output);
+    }
+  };
+
+  await Promise.all(Array.from({ length: availableParallelism() }, work));
+
+  for (const resolution of ["Bundler", "NodeNext"]) {
     execFileSync(
       process.execPath,
-      [join(consumer, "node_modules/typescript/bin/tsc"), "-p", unregistered],
-      { cwd: consumer, encoding: "utf8" },
-    );
-    execFileSync(
-      process.execPath,
-      [join(consumer, `output-${resolution}/consumer.js`)],
+      [join(consumer, `output-${OLDEST}-${resolution}-exact/consumer.js`)],
       { cwd: consumer, stdio: "pipe" },
     );
   }
 
-  // Older React Native templates still use classic resolution; typesVersions keeps the subpath entries reachable.
-  await writeFile(
-    join(consumer, "tsconfig-Node10.json"),
-    JSON.stringify(
-      {
-        compilerOptions: {
-          target: "ES2022",
-          module: "ES2022",
-          moduleResolution: "Node10",
-          esModuleInterop: true,
-          strict: true,
-          skipLibCheck: false,
-          lib: ["ES2022", "DOM", "DOM.Iterable"],
-          noEmit: true,
-        },
-        include: ["consumer.ts"],
-      },
-      null,
-      2,
-    ),
-  );
-  execFileSync(
-    process.execPath,
-    [
-      join(consumer, "node_modules/typescript/bin/tsc"),
-      "-p",
-      "tsconfig-Node10.json",
-    ],
-    { cwd: consumer, encoding: "utf8" },
-  );
-
   console.log(
-    "Nine tarballs passed publint, declaration bans, isolated Bundler/NodeNext/Node10 consumers and provider-free imports.",
+    `Nine tarballs passed publint, declaration bans and ${count} isolated consumers on TypeScript ${Object.values(COMPILERS).join(", ")}.`,
   );
 } finally {
   await rm(temporary, { recursive: true, force: true });

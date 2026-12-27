@@ -1,6 +1,10 @@
 import type { MockQueueState } from "src/mock/types/MockQueueState";
+import type { DedupeSlot } from "src/types/DedupeSlot";
 import type { QueueAdapter } from "src/types/QueueAdapter";
 import type { QueueTransaction } from "src/types/QueueTransaction";
+import type { StoredJob } from "src/types/StoredJob";
+import type { StoredOwner } from "src/types/StoredOwner";
+import type { SubmissionReceipt } from "src/types/SubmissionReceipt";
 import { MOCK_QUEUE_CAPABILITIES } from "src/mock/utils/constants/mockQueueCapabilities";
 import { createMockTransaction } from "src/mock/utils/createMockTransaction";
 import { SerialQueue } from "src/utils/common/SerialQueue";
@@ -8,10 +12,10 @@ import { QueueSession } from "src/utils/QueueSession";
 
 const createState = (): MockQueueState => ({
   namespace: null,
-  jobs: new Map(),
-  owners: new Map(),
-  receipts: new Map(),
-  slots: new Map(),
+  jobs: new Map<string, StoredJob>(),
+  owners: new Map<string, StoredOwner>(),
+  receipts: new Map<string, SubmissionReceipt>(),
+  slots: new Map<string, DedupeSlot>(),
   scheduler: { enabled: false, adapter: "none", revision: 0, signature: "" },
   control: null,
 });

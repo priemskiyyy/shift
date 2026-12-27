@@ -100,7 +100,7 @@ Execution slots live in module state keyed by namespace, so they outlive a dispo
 | Snapshots are stable and listeners are isolated                     | `ObservedRecord.test.ts`: "stale hydration cannot overwrite a newer snapshot and identical revisions keep reference identity" and "publication isolates throwing listeners and duplicate subscriptions remain independent"                                                         |
 | Diagnostics are bounded and isolated                                | `Diagnostics.test.ts`: "diagnostic listeners are isolated, independently removable and bounded to the latest hundred events"                                                                                                                                                       |
 
-The mutation probes in `scripts/mutate.mjs` remove guards such as the fence check, the receipt fingerprint comparison and the owner revision check, and the behavioral suites above must catch each.
+The mistakes in `scripts/mutants.mjs` remove guards such as the fence check, the receipt fingerprint comparison and the owner revision check, and the behavioral suites above must catch each.
 
 ## Provider facts
 

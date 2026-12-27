@@ -10,7 +10,7 @@
     "android": "expo run:android",
     "build": "expo export --platform web --output-dir dist",
     "build:native": "expo export --platform ios --platform android --output-dir ../../.artifacts/expo-native --max-workers 2",
-    "lint:typescript": "tsc --noEmit -p .",
+    "lint:typescript": "tsc --noEmit -p . && ../../tools/typescript-7/node_modules/.bin/tsc --noEmit -p .",
     "check:dependencies": "expo install --check"
   },
   "dependencies": {
