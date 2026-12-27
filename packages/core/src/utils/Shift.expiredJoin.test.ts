@@ -8,9 +8,9 @@ import { task } from "src/utils/task";
 test("an enqueue does not join a job whose start deadline has passed", async () => {
   const runtime = createMockRuntime();
 
-  for (const mode of ["join-pending", "join-active"] satisfies Array<
+  for (const mode of ["join-pending", "join-active"] satisfies (
     "join-pending" | "join-active"
-  >) {
+  )[]) {
     let ran = 0;
 
     const jobs = createShift({

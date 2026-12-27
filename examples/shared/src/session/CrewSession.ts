@@ -25,11 +25,11 @@ export type CrewSessionValue = Descriptor & { owner: OwnerHandle };
 type CrewSessionOptions = {
   owners: {
     get: (options: {
-      key: Array<string | number | boolean | null>;
+      key: (string | number | boolean | null)[];
       generation: string;
     }) => OwnerHandle;
     activate: (options: {
-      key: Array<string | number | boolean | null>;
+      key: (string | number | boolean | null)[];
       generation: string;
     }) => Promise<OwnerHandle>;
   };

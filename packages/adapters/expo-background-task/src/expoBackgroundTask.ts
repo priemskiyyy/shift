@@ -59,7 +59,7 @@ export const expoBackgroundTask = (
 
   return {
     kind: EXPO_BACKGROUND_TASK.kind,
-    signature: signature,
+    signature,
     define: (host) => {
       const hosts = getOwnedHosts(taskManager);
       const previous = hosts.get(registration.id);

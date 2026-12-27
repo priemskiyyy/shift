@@ -12,11 +12,11 @@ const closedDatabase: SqliteDatabase = {
 };
 
 test("every session asks the SDK for its own dedicated connection under the configured name", async () => {
-  const opened: Array<{
+  const opened: {
     name: string;
     dedicated: boolean;
     directory: string | undefined;
-  }> = [];
+  }[] = [];
 
   const database = { name: "shift.db", directory: "/group/shared" };
 

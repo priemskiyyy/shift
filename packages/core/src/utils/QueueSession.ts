@@ -91,7 +91,9 @@ export class QueueSession {
         openNamespace(transaction, request),
       );
     } catch (error) {
-      await session.close().catch(() => {});
+      await session.close().catch(() => {
+        // What kept it from opening is the answer.
+      });
 
       throw error;
     }

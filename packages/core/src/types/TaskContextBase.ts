@@ -18,7 +18,7 @@ export type TaskContextBase = {
   /** A stable idempotency identity: `key` is the job's effect key, and `derive(parts)` makes a stable key for one step of the work. */
   effect: {
     key: string;
-    derive: (parts: Array<string | number | boolean | null>) => string;
+    derive: (parts: (string | number | boolean | null)[]) => string;
   };
   /** Re-reads the durable lease, owner and cancellation. Rejects with `INTERRUPTED` or `STALE_LEASE` when the execution is no longer current. */
   assertCurrent: () => Promise<void>;

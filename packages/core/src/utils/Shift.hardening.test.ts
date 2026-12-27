@@ -274,7 +274,7 @@ test("a report counts the work that remains", async () => {
 });
 
 test("a task sees only the context members its declaration earns, and the context is frozen", async () => {
-  const seen: Array<{ keys: string[]; frozen: boolean }> = [];
+  const seen: { keys: string[]; frozen: boolean }[] = [];
 
   const jobs = createShift({
     namespace: "context-shape",
@@ -541,7 +541,7 @@ test("changing limits on reopen keeps the stored installation binding", async ()
 });
 
 const diagnosticCodes = (jobs: {
-  diagnostics: { get: () => Array<{ code: string }> };
+  diagnostics: { get: () => { code: string }[] };
 }) => jobs.diagnostics.get().map((event) => event.code);
 
 test("a progress write that fails is reported as PROGRESS_UNCONFIRMED and never fails the job", async () => {

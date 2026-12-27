@@ -6,7 +6,7 @@ import { ownerDescriptorSchema } from "src/utils/internal/schema/ownerDescriptor
 import { parseOption } from "src/utils/internal/schema/parseOption";
 
 type OwnerOptions = {
-  key: Array<string | number | boolean | null>;
+  key: (string | number | boolean | null)[];
   generation: string;
 };
 

@@ -137,9 +137,13 @@ export class ObservedRecord<TValue> {
 
     if (this.#unwatch === null) {
       this.#unwatch = this.#watch(() => {
-        this.refresh().catch(() => {});
+        this.refresh().catch(() => {
+          // A read never rejects: its failure is the snapshot.
+        });
       });
-      this.refresh().catch(() => {});
+      this.refresh().catch(() => {
+        // A read never rejects: its failure is the snapshot.
+      });
     }
 
     let active = true;

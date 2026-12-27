@@ -17,7 +17,7 @@ import { getOwnerId } from "src/utils/internal/protocol/getOwnerId";
 export class OwnerHandle {
   #descriptor: OwnerDescriptor;
 
-  #key: Array<string | number | boolean | null>;
+  #key: (string | number | boolean | null)[];
 
   #queue: QueueClient;
 

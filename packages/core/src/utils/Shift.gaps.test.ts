@@ -44,7 +44,7 @@ test("a stored checkpoint reaches the migration, and the migrated checkpoint rea
   await previous.dispose();
   await runtime.advance(1000);
 
-  const seen: Array<string | number | undefined> = [];
+  const seen: (string | number | undefined)[] = [];
 
   const current = createShift({
     namespace: "checkpointed",

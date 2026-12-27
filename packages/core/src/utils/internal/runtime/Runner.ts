@@ -114,7 +114,7 @@ export class Runner {
 
   #timer: { cancel: () => void } | null = null;
 
-  #listeners: Array<() => void> = [];
+  #listeners: (() => void)[] = [];
 
   constructor(options: {
     queue: QueueClient;
@@ -287,7 +287,9 @@ export class Runner {
       this.#queue.runtime,
       Promise.allSettled(owned(this.#draining)),
       CLOSE_GRACE,
-    ).catch(() => {});
+    ).catch(() => {
+      // What still runs after the grace settles by itself.
+    });
   };
 
   #hasEnded = (opportunity: ExecutionOpportunity, deadline: number) =>

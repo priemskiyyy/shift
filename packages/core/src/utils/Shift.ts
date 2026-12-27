@@ -294,7 +294,9 @@ export class Shift<in out TRegistry extends Record<string, TaskDefinition>> {
     }
 
     this.#runner.start();
-    this.#sweep().catch(() => {});
+    this.#sweep().catch(() => {
+      // The sweep reports its own failure as RETENTION_FAILED.
+    });
   };
 
   /**

@@ -6,7 +6,7 @@ import { parseOption } from "src/utils/internal/schema/parseOption";
 import { ShiftError } from "src/utils/ShiftError";
 
 export const encodeKey = (
-  parts: Array<string | number | boolean | null>,
+  parts: (string | number | boolean | null)[],
 ): string => {
   // The types allow scalars only; a caller without them gets an answer here, not a failure when the key is read back.
   const scalars = parseOption(keyPartsSchema, parts, {

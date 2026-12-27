@@ -1,11 +1,11 @@
 import type { FieldApiLab } from "../types/FieldApi";
 import { RETRY } from "./RETRY";
 
-export const LAB_CONTROLS: Array<{
+export const LAB_CONTROLS: {
   id: keyof FieldApiLab;
   label: string;
   description: string;
-}> = [
+}[] = [
   {
     id: "offline",
     label: "Go offline",

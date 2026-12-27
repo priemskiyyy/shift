@@ -73,7 +73,9 @@ export class SqliteConnection {
             rolledBack = true;
           } catch {
             this.#connection = null;
-            await connection.closeAsync().catch(() => {});
+            await connection.closeAsync().catch(() => {
+              // The connection is given up, and nobody can use what its close says.
+            });
           }
         }
 
@@ -81,7 +83,9 @@ export class SqliteConnection {
         if (committing && !rolledBack && connection !== null) {
           if (this.#connection !== null) {
             this.#connection = null;
-            await connection.closeAsync().catch(() => {});
+            await connection.closeAsync().catch(() => {
+              // The connection is given up, and nobody can use what its close says.
+            });
           }
 
           throw new ShiftError({
@@ -118,8 +122,10 @@ export class SqliteConnection {
     try {
       await connection.execAsync("BEGIN IMMEDIATE");
     } catch (error) {
-      // It may have begun although its answer was lost, and would keep the write lock. After an ordinary refusal there is nothing to roll back.
-      await connection.execAsync("ROLLBACK").catch(() => {});
+      // It may have begun although its answer was lost, and would keep the write lock.
+      await connection.execAsync("ROLLBACK").catch(() => {
+        // There is nothing to roll back after an ordinary refusal.
+      });
 
       throw error;
     }
@@ -164,7 +170,9 @@ export class SqliteConnection {
 
           await connection.execAsync("COMMIT");
         } catch (error) {
-          await connection.execAsync("ROLLBACK").catch(() => {});
+          await connection.execAsync("ROLLBACK").catch(() => {
+            // SQLite may have rolled back by itself.
+          });
 
           throw error;
         }
@@ -174,7 +182,9 @@ export class SqliteConnection {
 
       return { connection, facts };
     } catch (error) {
-      await connection.closeAsync().catch(() => {});
+      await connection.closeAsync().catch(() => {
+        // The connection is given up, and nobody can use what its close says.
+      });
 
       throw error;
     }

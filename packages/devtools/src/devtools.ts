@@ -102,7 +102,7 @@ export const devtools = (source: DevtoolsSource) => {
 
   let subscribers = 0;
   let closed = false;
-  let cleanup: Array<() => void> = [];
+  let cleanup: (() => void)[] = [];
 
   const update = () => {
     if (closed) {

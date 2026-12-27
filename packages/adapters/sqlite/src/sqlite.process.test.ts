@@ -34,7 +34,7 @@ const journals = { wal: walSqlite, delete: deleteSqlite } satisfies Record<
   NodeSqliteSdk
 >;
 
-const JOURNALS: Array<"wal" | "delete"> = ["wal", "delete"];
+const JOURNALS: ("wal" | "delete")[] = ["wal", "delete"];
 
 const directory = async (operation: (path: string) => Promise<void>) => {
   const root = await mkdtemp(join(tmpdir(), "shift-process-"));
@@ -66,8 +66,7 @@ const start = (
 
   const messages: Message[] = [];
 
-  const waiters: Array<{ type: string; resolve: (message: Message) => void }> =
-    [];
+  const waiters: { type: string; resolve: (message: Message) => void }[] = [];
 
   process.on("message", (message: Message) => {
     messages.push(message);
