@@ -46,9 +46,10 @@ type Handler = {
   refuse: (error: Error) => void;
   /** Whose turn it was when it began. A pause, a sign-out, a cancellation and a later handler each begin another one. */
   epoch: string;
-  /** When it began, on the clock that nobody sets, and how that clock and the one of the phone differed. */
+  /** When it began, on the clock that nobody sets. */
   began: number;
-  skew: number;
+  /** How often the clock of the phone had been set forward by then. Each time ends the leases before it. */
+  forwards: number;
 };
 
 type Seen = {
@@ -86,6 +87,8 @@ export class Race {
   clock = createMockRuntime({ now: 1_000 * HOUR });
 
   #skew = 0;
+
+  #forwards = 0;
 
   /** The furthest that the clock of the phone ever was. A clock that went back delays work, which storage.md says. */
   #furthest = 0;
@@ -165,6 +168,7 @@ export class Race {
     this.#gate?.open();
     this.#gate = null;
     this.#inside = null;
+    this.#forwards += this.#skew < this.#furthest ? 1 : 0;
     this.#skew = this.#furthest;
     this.clock.setAppState("active");
 
@@ -329,7 +333,7 @@ export class Race {
         other.job === id &&
         !other.context.signal.aborted &&
         !this.#isLate(other) &&
-        other.skew === this.#skew
+        other.forwards === this.#forwards
       ) {
         this.#blame("a job has one owner at a time");
       }
@@ -342,7 +346,7 @@ export class Race {
         generation,
         epoch: this.#getEpoch(id, generation !== null),
         began: this.clock.monotonic(),
-        skew: this.#skew,
+        forwards: this.#forwards,
         job: id,
         which,
         context,
@@ -514,6 +518,7 @@ export class Race {
       this.#time = act.milliseconds;
     } else if (act.op === "jump") {
       this.#skew += act.milliseconds;
+      this.#forwards += act.milliseconds > 0 ? 1 : 0;
       this.#furthest = Math.max(this.#furthest, this.#skew);
     } else if (act.op === "inside") {
       this.#inside = act.act;

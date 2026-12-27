@@ -1,4 +1,6 @@
 import type { QueueTransaction } from "src/types/QueueTransaction";
+import { LEASE_DURATION } from "src/utils/constants/defaults";
+import { advanceCounter } from "src/utils/internal/protocol/advanceCounter";
 import { interruptJob } from "src/utils/internal/protocol/interruptJob";
 import { persistJob } from "src/utils/internal/protocol/persistJob";
 
@@ -58,7 +60,27 @@ export const recover = async (
       continue;
     }
 
-    if (job.lifecycle.lease.expires > at) {
+    const { lease } = job.lifecycle;
+    const longest = advanceCounter(at, LEASE_DURATION);
+
+    // No lease is longer than this, so the clock was set back since. A living process renews in time, and a dead one holds the job for one lease instead of until that day comes.
+    if (lease.expires > longest) {
+      await persistJob(
+        transaction,
+        {
+          ...job,
+          lifecycle: {
+            ...job.lifecycle,
+            lease: { ...lease, expires: longest },
+          },
+        },
+        at,
+      );
+
+      continue;
+    }
+
+    if (lease.expires > at) {
       continue;
     }
 

@@ -313,6 +313,60 @@ export const registerLeasesTests = (register: Register) => {
   );
 
   register(
+    "after the clock was set back a dead lease ends one lease later, and a living run keeps its job",
+    async ({ first, second }) => {
+      const before = 1_000_000_000;
+
+      await first.submit(createSubmission("dead"));
+      await first.submit(createSubmission("alive"));
+      await claimed(first, "dead", "dead", before);
+
+      const { lease } = await claimed(first, "alive", "alive", before);
+
+      assert(
+        (await second.recover({ at: 1000, limit: 32 })) === 0,
+        "A lease was taken away because the clock was set back.",
+      );
+
+      const renewed = await first.renew({
+        lease,
+        at: 16_000,
+        duration: 60_000,
+      });
+
+      assert(
+        renewed.status === "applied",
+        "A living run lost its job because the clock was set back.",
+      );
+      assert(
+        (await second.recover({ at: 60_999, limit: 32 })) === 0,
+        "A lease ended early after the clock was set back.",
+      );
+      assert(
+        (await second.recover({ at: 61_000, limit: 32 })) === 1 &&
+          (await second.readJob("dead"))?.lifecycle.state === "queued" &&
+          (await second.readJob("alive"))?.lifecycle.state === "running",
+        "A dead lease from before the clock was set back holds its job.",
+      );
+    },
+  );
+
+  register(
+    "a recovery leaves a lease alone that no clock has lengthened",
+    async ({ first, second }) => {
+      await first.submit(createSubmission("one"));
+
+      const { job } = await claimed(first, "one", "a", 1000);
+
+      await second.recover({ at: 1000, limit: 32 });
+      assert(
+        (await second.readJob("one"))?.revision === job.revision,
+        "A recovery wrote a lease that is as long as it may be.",
+      );
+    },
+  );
+
+  register(
     "renewal extends the lease and recovery waits for the extended expiry",
     async ({ first, second }) => {
       await first.submit(createSubmission("one"));

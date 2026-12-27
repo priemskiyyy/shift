@@ -497,7 +497,11 @@ export class JobTable {
 
       if (row.lease.expires <= this.now) {
         this.#interrupt(row, true);
+        continue;
       }
+
+      // docs/storage.md: no lease is longer than this, so the clock was set back since.
+      row.lease.expires = Math.min(row.lease.expires, this.now + LEASE);
     }
   };
 

@@ -970,9 +970,37 @@ export const mutants = [
   {
     describes: "a job is taken from a process whose lease is good",
     file: "packages/core/src/utils/internal/commands/recover.ts",
-    find: "if (job.lifecycle.lease.expires > at) {",
+    find: "if (lease.expires > at) {",
     replace: "if (false) {",
     tests: ["packages/core/src/laws/orders.test.ts"],
+  },
+  {
+    describes: "a dead process holds its job until the old time comes again",
+    file: "packages/core/src/utils/internal/commands/recover.ts",
+    find: "if (lease.expires > longest) {",
+    replace: "if (false) {",
+    tests: [
+      "packages/core/src/mock/createMockQueue.test.ts",
+      "packages/adapters/sqlite/src/laws/orders.test.ts",
+    ],
+  },
+  {
+    describes: "a clock that was set back ends every lease at once",
+    file: "packages/core/src/utils/internal/commands/recover.ts",
+    find: "lease: { ...lease, expires: longest },",
+    replace: "lease: { ...lease, expires: at },",
+    tests: [
+      "packages/core/src/mock/createMockQueue.test.ts",
+      "packages/core/src/laws/orders.test.ts",
+      "packages/adapters/sqlite/src/laws/orders.test.ts",
+    ],
+  },
+  {
+    describes: "every recovery writes each lease again",
+    file: "packages/core/src/utils/internal/commands/recover.ts",
+    find: "if (lease.expires > longest) {",
+    replace: "if (lease.expires >= longest) {",
+    tests: ["packages/core/src/mock/createMockQueue.test.ts"],
   },
   {
     describes: "a run whose lease has ended still saves",

@@ -7,6 +7,7 @@
 - A request id, an effect key, an owner's generation and a name with a NUL character are refused, with the errors that other wrong ones get. `expo-sqlite` cuts a text there on iOS, so two ids that begin alike would become one job. Read in the source, not run on a device.
 - A task's `retry`, `timeout` and `constraints` are no part of a request any more, so an update that changes them does not turn the same `request.id` into a `SUBMISSION_CONFLICT`. A stored job keeps the ones it was enqueued with until a new `version` migrates it. `priority` is an enqueue option and still counts.
 - A job that ran while the phone slept for longer than its lease is no longer blamed for it. An interrupted run may give its job back after the lease ended as long as nobody else took it, so leaving the foreground never counts as a stall.
+- A clock that was set back far no longer lets a dead process hold the queue until the old time comes again. Its lease ends 60 seconds after the next opportunity, and a living process keeps its job.
 
 ## @priemskiyyy/shift 0.1.0 - 2026-10-03
 
