@@ -40,7 +40,8 @@ type Handler = {
   job: string;
   which: Which;
   context: TaskContext<typeof checkpoint>;
-  isOwned: boolean;
+  /** The session of ada that it works for, or null. */
+  generation: string | null;
   answer: (does: "return" | "yield") => void;
   refuse: (error: Error) => void;
   /** Whose turn it was when it began. A pause, a sign-out, a cancellation and a later handler each begin another one. */
@@ -318,12 +319,10 @@ export class Race {
 
     this.#turns.set(id, (this.#turns.get(id) ?? 0) + 1);
 
-    const isOwned = generation !== null;
-
     const work = new Promise<"return" | "yield">((resolve, reject) => {
       this.#handlers.push({
-        isOwned,
-        epoch: this.#getEpoch(id, isOwned),
+        generation,
+        epoch: this.#getEpoch(id, generation !== null),
         began: this.clock.monotonic(),
         skew: this.#skew,
         job: id,
@@ -361,7 +360,8 @@ export class Race {
 
   /** Somebody else decides about its job by now, and everybody could know that. */
   #isLate = (handler: Handler) =>
-    handler.epoch !== this.#getEpoch(handler.job, handler.isOwned) ||
+    handler.epoch !==
+      this.#getEpoch(handler.job, handler.generation !== null) ||
     this.clock.monotonic() - handler.began >= LEASE_DURATION;
 
   #answer = (
@@ -505,7 +505,7 @@ export class Race {
 
       for (const handler of this.#handlers) {
         // docs/ownership.md: a handler in the same instance learns of it through its signal.
-        if (handler.isOwned && handler.which === via) {
+        if (handler.generation === generation && handler.which === via) {
           this.#told.add(handler);
         }
       }
