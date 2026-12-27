@@ -70,6 +70,9 @@ export const NETWORK_READ_TIMEOUT = 1000;
 /** Milliseconds a task migration step may take. */
 export const MIGRATION_TIMEOUT = 1000;
 
+/** Migrations one pass lets run out of time before it leaves the rest for a later one. */
+export const SLOW_MIGRATIONS = 3;
+
 /** Milliseconds a handler's deadline sits before the opportunity's, so the job can be settled. */
 export const SETTLE_MARGIN = 1000;
 
@@ -79,8 +82,11 @@ export const RECOVERY_BATCH = 100;
 /** Quarantined jobs read per page when a start looks for jobs a newer task version can rescue. */
 export const REVIVAL_BATCH = 50;
 
-/** Rows one scan may read before it gives up on the queue's head. */
+/** Rows one pass may read. */
 export const SCAN_LIMIT = 1000;
+
+/** Rows a pass reads from the queue's head before it goes on where the last one stopped. */
+export const SCAN_HEAD = 500;
 
 /** Milliseconds the control lease that serializes scheduler reconciliation lasts. */
 export const CONTROL_LEASE_DURATION = 10_000;

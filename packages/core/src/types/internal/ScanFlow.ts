@@ -6,4 +6,12 @@ export type ScanFlow = {
   rescan: boolean;
   /** The network provider failed or hung, so gated jobs wait for the next opportunity instead of each paying for another read. */
   networkFailed: boolean;
+  /** Migrations that ran out of time in this opportunity. */
+  slowMigrations: number;
+  /** A run ended in this opportunity, so a later one only gets the rest of its budget. */
+  shared: boolean;
+  /** The monotonic time at which this opportunity could start its first job. */
+  began: number;
+  /** Shortened jobs that begin the next opportunity and not this one. */
+  passedOver: Set<string>;
 };

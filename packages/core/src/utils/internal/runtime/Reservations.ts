@@ -7,7 +7,11 @@ export class Reservations {
   isFull = (namespace: string, concurrency: number) =>
     (this.#slots.get(namespace)?.size ?? 0) >= concurrency;
 
-  hasCapacity = (namespace: string, job: StoredJob, concurrency: number) => {
+  hasCapacity = (
+    namespace: string,
+    job: Pick<StoredJob, "id">,
+    concurrency: number,
+  ) => {
     const occupied = this.#slots.get(namespace);
 
     if (occupied === undefined) {

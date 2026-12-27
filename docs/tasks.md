@@ -69,7 +69,7 @@ export const syncPagesV2 = task({
 });
 ```
 
-A migration runs outside any database transaction, and each step has one second. One that takes longer leaves the job queued for a later opportunity. A missing step in the chain, a migration that throws, or a result the new schema rejects quarantines the job with the code `MIGRATION_FAILED`. A migration never changes a job's owner. A migrated job runs under the new version's retry, timeout and network policy and keeps the priority it was enqueued with. `task()` refuses a `migrations` key that is not an older version number, from 1 up to the version before this one, with `INVALID_CONFIGURATION`.
+A migration runs outside any database transaction, and each step has one second. One that takes longer leaves the job queued for a later opportunity. After three of them in one opportunity the other jobs go first, so a migration that never ends cannot hold up the queue. A missing step in the chain, a migration that throws, or a result the new schema rejects quarantines the job with the code `MIGRATION_FAILED`. A migration never changes a job's owner. A migrated job runs under the new version's retry, timeout and network policy and keeps the priority it was enqueued with. `task()` refuses a `migrations` key that is not an older version number, from 1 up to the version before this one, with `INVALID_CONFIGURATION`.
 
 ### Changing a task that has jobs queued
 
@@ -150,7 +150,7 @@ Shift keeps no message from a handler's error: a failed job reports only its cod
 
 An opportunity can end while a handler runs: the application leaves the foreground, a native callback expires, or the process dies. A known end is recorded as an interruption and the job is queued again after one second. It does not count as a failure.
 
-A run that ends without settling is a stall when the process died (the lease expired unobserved), the handler outlasted its budget or an unexpected error stopped the run from settling, and the job saved no new checkpoint during that run. After three consecutive stalls the job is quarantined with `NO_PROGRESS`. A new checkpoint, a yield, a deferral or a failure resets the count, and an interruption that is not a stall, such as the application leaving the foreground, never counts toward it. A quarantined job is never retried automatically, and it still counts toward `limits.capacity`: call `job.cancel()` to clear it, and enqueue a new job if the work should run again. See [troubleshooting](troubleshooting.md#a-job-is-quarantined).
+A run that ends without settling is a stall when the process died (the lease expired unobserved), the handler outlasted its budget or an unexpected error stopped the run from settling, and the job saved no new checkpoint during that run. A handler that started after others in the same opportunity and ran out of the rest is not stalled: its job is queued again, nothing is counted, and it begins the next opportunity of this process, so it gets a whole one. A handler that needs less than about 17 of the 20 seconds is therefore never taken for a crash loop, however full the queue is, and one that never ends is quarantined after three to nine runs, depending on what else is due. Shift remembers that order in memory, so this holds while one process lives. What was cut short is done again, so a handler that can take longer than a few seconds is better off with checkpoints. After three consecutive stalls the job is quarantined with `NO_PROGRESS`. A new checkpoint, a yield, a deferral or a failure resets the count, and an interruption that is not a stall, such as the application leaving the foreground, never counts toward it. A quarantined job is never retried automatically, and it still counts toward `limits.capacity`: call `job.cancel()` to clear it, and enqueue a new job if the work should run again. See [troubleshooting](troubleshooting.md#a-job-is-quarantined).
 
 ## Constraints and concurrency
 
@@ -192,7 +192,7 @@ A relative time is a `Duration`: `timing.delay`, `timeout`, `backoff`, `retryAft
 
 A `Duration` is an object of units that add up: `{ milliseconds }`, `{ seconds }`, `{ minutes }`, `{ hours }` and `{ days }`, each finite and not negative, so `{ minutes: 1, seconds: 30 }` is 90 seconds and `{}` is zero. The total must be a whole number of milliseconds.
 
-`join-pending` releases its slot when the first job is claimed, so a later enqueue creates a new job. `join-active` holds it until the job is terminal, including while it retries or is quarantined. A dedupe key that already refers to a different input is `DEDUPE_CONFLICT`.
+`join-pending` releases its slot when the first job is claimed, so a later enqueue creates a new job. `join-active` holds it until the job is terminal, including while it retries or is quarantined. A dedupe key that already refers to a different input is `DEDUPE_CONFLICT`. A job that waits past its `expires` time can no longer start, so it holds its key only until the next enqueue with that key, which settles it as `expired` and creates a new job.
 
 ### The three answers
 

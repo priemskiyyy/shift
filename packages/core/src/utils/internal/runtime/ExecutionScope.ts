@@ -43,6 +43,10 @@ type ScopeOptions = {
   runtime: ShiftRuntime;
   opportunity: ExecutionOpportunity;
   deadline: number;
+  /** Other runs used up part of this opportunity first, so outlasting the rest of it says nothing about the handler. */
+  isShortened: boolean;
+  /** The handler ran out of a shortened opportunity. */
+  shortened: () => void;
   physicalSettled: () => void;
   diagnostic: (code: DiagnosticCode) => void;
 };
@@ -113,7 +117,18 @@ export class ExecutionScope {
         return { status: "stale", reason: "persistence" };
       }
 
+      const isShortened =
+        this.#options.isShortened &&
+        !opportunity.signal.aborted &&
+        error instanceof ShiftError &&
+        error.code === "TIMEOUT";
+
+      if (isShortened) {
+        this.#options.shortened();
+      }
+
       const ended =
+        isShortened ||
         opportunity.signal.aborted ||
         (error instanceof ShiftError &&
           (error.code === "INTERRUPTED" || error.code === "DISPOSED"));
@@ -482,8 +497,9 @@ export class ExecutionScope {
     return this.#resolveResult(result);
   };
 
-  // Only a known end of the opportunity is a clean interruption. Anything else,
-  // such as a budget overrun or an unexpected error, counts toward crash-loop quarantine.
+  // Only a known end of the opportunity is a clean interruption, and running out of what other
+  // jobs left of it is one. Anything else, such as outlasting a whole budget or an unexpected
+  // error, counts toward crash-loop quarantine.
   #getFailureOutcome = (ended: boolean): Settlement => {
     const { job, runtime, opportunity } = this.#options;
 

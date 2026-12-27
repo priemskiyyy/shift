@@ -38,6 +38,30 @@ test("every session opens its own connection with the configured name and locati
   expect(opened).toEqual([{ name: "shift.db", location: "/data" }]);
 });
 
+test("a location that is not set is not handed over", async () => {
+  const opened: string[][] = [];
+
+  // What an application without exactOptionalPropertyTypes writes: `location: isIos ? directory : undefined`.
+  const database: { name: string } = Object.assign(
+    { name: "shift.db" },
+    { location: undefined },
+  );
+
+  const queue = opSqlite({
+    database,
+    sdk: {
+      open: (options) => {
+        opened.push(Object.keys(options));
+
+        throw new Error("closed");
+      },
+    },
+  });
+
+  await expect(queue.open(request)).rejects.toThrow("closed");
+  expect(opened).toEqual([["name"]]);
+});
+
 test("rows keep text, numbers and null and reject values the queue never stores", async () => {
   const database: OpSqliteDatabase = {
     execute: async (query) => {

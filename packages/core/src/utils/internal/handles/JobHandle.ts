@@ -285,6 +285,15 @@ export class JobHandle<TDefinition extends TaskDefinition> {
         return;
       }
 
+      const { status } = this.get();
+
+      // Both are answers from before the wait, and storage may say something else by now.
+      if (status === "error" || status === "missing") {
+        this.read().then(update);
+
+        return;
+      }
+
       update();
     });
   };

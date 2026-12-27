@@ -200,6 +200,7 @@ const plant = async ([number, { tests }]) => {
 };
 
 const survivors = [];
+const endless = [];
 const slow = [];
 
 await runAll(chosen, async (mutant) => {
@@ -219,7 +220,7 @@ await runAll(chosen, async (mutant) => {
   console.log(`${answer.padEnd(8)} ${describes}`);
 });
 
-// Alone on the machine, what is still too slow does not end because of the mistake.
+// Alone on the machine, what is still too slow does not end because of the mistake. No assertion has seen it, so it is listed by itself.
 for (const mutant of slow) {
   const [, { describes }] = mutant;
   const answer = await plant(mutant);
@@ -228,14 +229,25 @@ for (const mutant of slow) {
     survivors.push(describes);
   }
 
+  if (answer === "SLOW") {
+    endless.push(describes);
+  }
+
   console.log(
-    `${answer === "SLOW" ? "CAUGHT  " : answer.padEnd(8)} ${describes} (${answer === "SLOW" ? "a test never ends, also alone" : "alone, after it was too slow beside others"})`,
+    `${(answer === "SLOW" ? "ENDLESS" : answer).padEnd(8)} ${describes}`,
   );
 }
 
 console.log(
-  `\n${chosen.length - survivors.length} of ${chosen.length} mistakes noticed.`,
+  `\n${chosen.length - survivors.length - endless.length} of ${chosen.length} mistakes noticed by an assertion.`,
 );
+
+if (endless.length > 0) {
+  console.error(
+    `\nOnly a test that never ends has noticed these, and no assertion. Each needs a test that fails:\n  ${endless.join("\n  ")}`,
+  );
+  process.exitCode = 1;
+}
 
 if (survivors.length > 0) {
   console.error(

@@ -76,6 +76,8 @@ export class QueueClient {
 
   closeAdmission = () => {
     this.#accepting = false;
+    // A handle that its cache dropped is still watched here, and reads that the Shift is gone.
+    this.#notify();
   };
 
   describe = () => ({

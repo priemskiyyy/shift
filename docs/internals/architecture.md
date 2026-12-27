@@ -54,7 +54,7 @@ Execution slots live in module state keyed by namespace, so they outlive a dispo
 ## The path of an execution
 
 1. An opportunity begins with recovery: running jobs whose lease expired are requeued as interruptions.
-2. The Runner scans candidates one at a time, by priority, and by age on every eighth claim. It keeps the scan cursor in memory, so a scan stores nothing.
+2. The Runner scans candidates one at a time, by priority, and by age on every eighth claim. It keeps the scan cursor in memory, so a scan stores nothing. Jobs that ran out of what others left of the last opportunity go first, so that each of them gets a whole one: a healthy job then ends, and one that never ends is counted.
 3. A job stored by an older task version is migrated outside a transaction and committed only if its revision and owner revision still match.
 4. Capacity and network evidence are checked. Nothing here is a claim yet.
 5. `claim` writes a lease with an advancing fence, checking owner state, the namespace limit, scheduling intent and the installation binding in one transaction.

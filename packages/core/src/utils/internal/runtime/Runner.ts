@@ -20,11 +20,13 @@ import {
   CLOSE_GRACE,
   EXECUTION_BUDGET,
   LEASE_DURATION,
+  MINIMUM_REQUEUE_DELAY,
   NETWORK_READ_TIMEOUT,
   NUDGE_INTERVAL,
   RECOVERY_BATCH,
   SCAN_LIMIT,
   SETTLE_MARGIN,
+  SLOW_MIGRATIONS,
   VALIDATION_TIMEOUT,
 } from "src/utils/constants/defaults";
 import { countResult } from "src/utils/internal/runtime/countResult";
@@ -34,6 +36,7 @@ import { migrate } from "src/utils/internal/runtime/migrate";
 import { readRefusal } from "src/utils/internal/runtime/readRefusal";
 import { Reservations } from "src/utils/internal/runtime/Reservations";
 import { reviveQuarantined } from "src/utils/internal/runtime/reviveQuarantined";
+import { ScanPosition } from "src/utils/internal/runtime/ScanPosition";
 import { ShiftError } from "src/utils/ShiftError";
 
 // A released lease cannot stop application JavaScript. Keep reservations across
@@ -47,8 +50,18 @@ type ExecuteOptions = {
   report: RunReport;
   intent: SchedulerIntent | null;
   order: "priority" | "oldest";
+  /** The turn of a job that a shortened run left behind, or `null` for one that the scan found. */
+  turn: number | null;
+  /** Others had a part of the opportunity first, so running out of the rest says nothing about the handler. */
+  isShortened: boolean;
   flow: ScanFlow;
 };
+
+type LaunchOptions = Omit<ExecuteOptions, "isShortened"> & {
+  active: Set<Promise<void>>;
+};
+
+type ResumeOptions = Omit<LaunchOptions, "candidate" | "order" | "turn">;
 
 type RunClaimOptions = Omit<ExecuteOptions, "candidate"> & {
   job: StoredJob;
@@ -79,7 +92,21 @@ export class Runner {
 
   #draining = new Map<Promise<void>, ExecutionOpportunity["source"]>();
 
-  #revived = false;
+  /** The sequence of the last quarantined job that got its second chance, or `null` once all of them did. */
+  #revival: number | null = 0;
+
+  /** Jobs whose migration ran out of time. They let the others go first until a pass came to all of them. */
+  #postponed = new Set<string>();
+
+  /** The turns of jobs that ran out of what others left of an opportunity. They begin the next one, so a healthy job ends and an endless one is counted. */
+  #shortened = new Map<string, number>();
+
+  #turns = 0;
+
+  /** A resumed job took the claim that belonged to the oldest one, so the next such claim is not taken away. */
+  #hasOldestWaited = false;
+
+  #position = new ScanPosition();
 
   #demand = false;
 
@@ -281,7 +308,7 @@ export class Runner {
     }
   };
 
-  #hasCapacity = (job: StoredJob) =>
+  #hasCapacity = (job: Pick<StoredJob, "id">) =>
     reservations.hasCapacity(this.#queue.namespace, job, this.#concurrency);
 
   #networkSatisfied = async (
@@ -349,7 +376,16 @@ export class Runner {
         return;
       }
 
-      const job = await migrate({
+      if (candidate.task.version < definition.implementation.identity.version) {
+        if (
+          flow.slowMigrations >= SLOW_MIGRATIONS ||
+          this.#postponed.has(candidate.id)
+        ) {
+          return;
+        }
+      }
+
+      const migrated = await migrate({
         job: candidate,
         definition: definition.implementation,
         session,
@@ -357,12 +393,20 @@ export class Runner {
         signal: opportunity.signal,
       });
 
+      if (migrated.status === "slow") {
+        flow.slowMigrations += 1;
+        this.#postponed.add(candidate.id);
+      }
+
       this.#assertBeforeReserve(opportunity, deadline);
 
-      if (
-        job === null ||
-        !(await this.#networkSatisfied(job, opportunity, flow))
-      ) {
+      if (migrated.status !== "ready") {
+        return;
+      }
+
+      const { job } = migrated;
+
+      if (!(await this.#networkSatisfied(job, opportunity, flow))) {
         return;
       }
 
@@ -434,26 +478,60 @@ export class Runner {
     }
   };
 
-  #runClaim = async (options: RunClaimOptions) => {
-    const { job, definition, session, reservation, opportunity, deadline } =
-      options;
+  /** A job that is cut short again keeps its turn, or it could fall behind the others each time. */
+  #remember = (id: string, turn: number | null) => {
+    this.#turns += 1;
+    this.#shortened.set(id, turn ?? this.#turns);
+  };
 
-    const { report, intent, order, flow } = options;
+  #claim = async (options: RunClaimOptions) => {
+    const { job, session, opportunity, intent, order, turn } = options;
     const runtime = this.#queue.runtime;
 
-    const claimed = await session.claim({
+    const request = {
       job,
       task: job.task,
       runner: { id: opportunity.id },
       execution: { id: runtime.randomUUID() },
       at: runtime.now(),
       duration: LEASE_DURATION,
-      order,
       ...(intent === null ? {} : { scheduler: intent }),
       ...(this.#queue.binding === null
         ? {}
         : { installation: { identity: this.#queue.binding } }),
-    });
+    };
+
+    const claimed = await session.claim({ ...request, order });
+
+    if (
+      turn === null ||
+      claimed.status !== "blocked" ||
+      claimed.reason !== "fairness-refresh"
+    ) {
+      return claimed;
+    }
+
+    // Both rules hold against any load only when they take turns.
+    if (this.#hasOldestWaited) {
+      this.#hasOldestWaited = false;
+      this.#remember(job.id, turn);
+      options.flow.passedOver.add(job.id);
+
+      return claimed;
+    }
+
+    this.#hasOldestWaited = true;
+
+    return session.claim({ ...request, order: "oldest" });
+  };
+
+  #runClaim = async (options: RunClaimOptions) => {
+    const { job, definition, session, reservation, opportunity, deadline } =
+      options;
+
+    const { report, intent, isShortened, flow } = options;
+    const runtime = this.#queue.runtime;
+    const claimed = await this.#claim(options);
 
     if (claimed.status !== "applied") {
       readRefusal(claimed, flow);
@@ -505,6 +583,9 @@ export class Runner {
     reservation.physical = true;
     report.started += 1;
 
+    // It starts now, so what an earlier run left behind is settled by this one.
+    this.#shortened.delete(job.id);
+
     const scope = new ExecutionScope({
       job: authorized.job,
       session,
@@ -512,6 +593,10 @@ export class Runner {
       runtime,
       opportunity,
       deadline: deadline - SETTLE_MARGIN,
+      isShortened,
+      shortened: () => {
+        this.#remember(job.id, options.turn);
+      },
       physicalSettled: () => {
         reservation.physical = false;
         reservation.release();
@@ -520,6 +605,88 @@ export class Runner {
     });
 
     countResult(await scope.run(prepared), report);
+    flow.shared = true;
+  };
+
+  #launch = ({ active, ...options }: LaunchOptions) => {
+    const { flow } = options;
+
+    const isShortened =
+      flow.shared ||
+      this.#queue.runtime.monotonic() - flow.began > BUDGET_RESERVE;
+
+    const pending = this.#execute({ ...options, isShortened }).catch(
+      (error: Error) => {
+        if (!(error instanceof ShiftError) || error.code !== "INTERRUPTED") {
+          this.#diagnostic("EXECUTION_UNCONFIRMED");
+          options.report.infrastructure += 1;
+        }
+      },
+    );
+
+    active.add(pending);
+    pending.then(() => {
+      active.delete(pending);
+    });
+  };
+
+  // A claim in flight holds its slot until the job settles or the claim is refused, so wait for it instead of skipping a candidate for the rest of the scan.
+  #awaitSlot = async (active: Set<Promise<void>>) => {
+    while (
+      active.size > 0 &&
+      reservations.isFull(this.#queue.namespace, this.#concurrency)
+    ) {
+      await Promise.race(active);
+    }
+  };
+
+  #resume = async (options: ResumeOptions) => {
+    const { opportunity, deadline, flow, active } = options;
+    const runtime = this.#queue.runtime;
+    const session = await this.#queue.ready();
+
+    const waiting = [...this.#shortened].sort(
+      ([, first], [, second]) => first - second,
+    );
+
+    for (const [id, turn] of waiting) {
+      this.#assertBeforeReserve(opportunity, deadline);
+      await this.#awaitSlot(active);
+
+      if (flow.stop) {
+        return;
+      }
+
+      // Its last run may still hold a slot. It keeps its turn for an opportunity that it can begin.
+      if (!this.#hasCapacity({ id })) {
+        flow.passedOver.add(id);
+        continue;
+      }
+
+      const job = await session.readJob(id);
+      const wait = (job?.timestamps.eligible ?? 0) - runtime.now();
+
+      // Something else happened to the job since. If it may still run, the scan finds it.
+      if (job?.lifecycle.state !== "queued" || wait > MINIMUM_REQUEUE_DELAY) {
+        this.#shortened.delete(id);
+        continue;
+      }
+
+      if (wait > 0) {
+        await withinBudget(
+          runtime,
+          new Promise<void>((resolve) => {
+            runtime.setTimer(resolve, wait);
+          }),
+          deadline - runtime.monotonic(),
+          opportunity.signal,
+        );
+      }
+
+      this.#assertBeforeReserve(opportunity, deadline);
+      this.#shortened.delete(id);
+      this.#launch({ ...options, candidate: job, order: "priority", turn });
+    }
   };
 
   #drain = async (
@@ -536,36 +703,55 @@ export class Runner {
       limit: RECOVERY_BATCH,
     });
 
+    const active = new Set<Promise<void>>();
+
+    const flow: ScanFlow = {
+      stop: false,
+      rescan: false,
+      networkFailed: false,
+      slowMigrations: 0,
+      shared: false,
+      began: this.#queue.runtime.monotonic(),
+      passedOver: new Set(),
+    };
+
     // New code may carry the migration a quarantined job was waiting for, and the code only changes when the process restarts.
-    if (!this.#revived) {
-      await reviveQuarantined({
+    if (this.#revival !== null) {
+      this.#revival = await reviveQuarantined({
         session,
         definitions: this.#definitions,
         runtime: this.#queue.runtime,
         signal: opportunity.signal,
+        flow,
+        after: this.#revival,
       });
-
-      this.#revived = !opportunity.signal.aborted;
     }
 
-    const active = new Set<Promise<void>>();
-    const flow: ScanFlow = { stop: false, rescan: false, networkFailed: false };
+    const options = { opportunity, deadline, report, intent, flow, active };
+
+    // Opening and reviving are not a share that another job took.
+    flow.began = this.#queue.runtime.monotonic();
+
     let scanned = 0;
-    let scan: CandidateScan | undefined;
+    let scan: CandidateScan | null = null;
+
+    this.#position.restart();
 
     // An opportunity that ends still waits for the executions it started to settle their jobs, so disposal cannot close storage under them.
     try {
+      await this.#resume(options);
+
       while (scanned < SCAN_LIMIT && !flow.stop) {
-        this.#assertOpportunity(opportunity, deadline - BUDGET_RESERVE);
+        this.#assertBeforeReserve(opportunity, deadline);
 
         const page = await session.queryCandidates({
           at: this.#queue.runtime.now(),
           limit: 1,
-          ...(scan === undefined ? {} : { after: scan }),
+          ...(scan === null ? {} : { after: scan }),
         });
 
-        scan =
-          page.next === null ? undefined : { ...page.next, order: page.order };
+        const reached =
+          page.next === null ? null : { ...page.next, order: page.order };
 
         this.#assertOpportunity(opportunity, deadline - BUDGET_RESERVE);
         scanned += page.jobs.length + page.unreadable;
@@ -577,46 +763,38 @@ export class Runner {
         for (const candidate of page.jobs) {
           this.#assertOpportunity(opportunity, deadline - BUDGET_RESERVE);
 
-          // A claim in flight holds its slot until the job settles or the claim is refused, so wait for it instead of skipping this candidate for the rest of the scan.
-          while (
-            active.size > 0 &&
-            reservations.isFull(this.#queue.namespace, this.#concurrency)
-          ) {
-            await Promise.race(active);
+          await this.#awaitSlot(active);
+
+          // What holds the slots now is left from earlier and may take any time.
+          if (reservations.isFull(this.#queue.namespace, this.#concurrency)) {
+            flow.stop = true;
           }
 
           if (flow.stop) {
             break;
           }
 
-          const pending = this.#execute({
-            candidate,
-            opportunity,
-            deadline,
-            report,
-            intent,
-            order: page.order,
-            flow,
-          }).catch((error: Error) => {
-            if (
-              !(error instanceof ShiftError) ||
-              error.code !== "INTERRUPTED"
-            ) {
-              this.#diagnostic("EXECUTION_UNCONFIRMED");
-              report.infrastructure += 1;
-            }
-          });
+          if (flow.passedOver.has(candidate.id)) {
+            continue;
+          }
 
-          active.add(pending);
-          pending.then(() => {
-            active.delete(pending);
+          this.#launch({
+            ...options,
+            candidate,
+            order: page.order,
+            turn: null,
           });
         }
 
         await this.#queue.runtime.yieldToHost();
+        scan = this.#position.advance(page.order, reached);
 
         if (page.next === null) {
           await Promise.all(active);
+
+          if (flow.slowMigrations < SLOW_MIGRATIONS) {
+            this.#postponed.clear();
+          }
 
           // A claim refused for fairness raced with another claim: start over from the best job.
           if (!flow.rescan || flow.stop) {
@@ -624,7 +802,8 @@ export class Runner {
           }
 
           flow.rescan = false;
-          scan = undefined;
+          scan = null;
+          this.#position.restart();
         }
       }
     } finally {

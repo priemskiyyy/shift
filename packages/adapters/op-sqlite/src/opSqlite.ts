@@ -17,7 +17,10 @@ import { createSqliteDatabase } from "src/utils/createSqliteDatabase";
  */
 export const opSqlite = (options: OpSqliteOptions): QueueAdapter => {
   const { sdk } = options;
-  const database = { ...options.database };
+  const { name, location } = options.database;
+
+  // op-sqlite reads a location that is present but undefined as a string, and refuses to open.
+  const database = { name, ...(location === undefined ? {} : { location }) };
 
   return sqlite({
     kind: "op-sqlite",
