@@ -55,7 +55,7 @@ An invalid value throws `INVALID_CONFIGURATION`.
 
 - **Defining delivers nothing.** `define()` installs the callback and registers no schedule. Registration follows durable intent after `enable()` or `refresh()`, and the adapter reads the registration back afterwards.
 - **It touches only its own task.** It unregisters and re-registers its own name when the saved interval differs, and never unregisters every TaskManager task. A name owned by another definition, or a second live host, is refused.
-- **Delivery time is the operating system's.** Expo shares one worker and treats the interval as a hint. A debug trigger proves the transport only, and a window with no callback is not a failure of the adapter.
+- **Delivery time is the operating system's.** Expo shares one worker and treats the interval as a hint. A debug trigger proves the transport only, and a window with no callback is not a failure of the adapter. On iOS the wait begins again at every launch, so an app that is opened more often than the interval may never be woken (read in the source, not run on a device).
 - **The 20 second budget is soft.** Storage gets five seconds to open. On iOS the adapter installs Expo's expiration listener, but the pinned SDK (57.0.21) never delivers that event, so the observation always reports `expiration: "soft-only"`. The lease recovers a job that was cut off.
 - **The result reflects infrastructure, not handler outcomes.** A callback returns success when the opportunity was serviced, even if handlers failed durably. It returns failure for an infrastructure failure, for storage that did not open in time, or for an OS error event.
 

@@ -100,6 +100,8 @@ A callback returns Expo's success result when the opportunity was serviced, incl
 
 The adapter needs `expo-task-manager` 57.0.23 or later, because in earlier versions JavaScript timers stand still during an Android wake on React Native 0.86, and Shift's budget, heartbeat and pauses are timers (read in the source and in Expo's changelog, not run on a device).
 
+On iOS the wait for a wake begins again at every launch. Expo restores its saved tasks when the app starts, and the first of them replaces the pending request with a new one that may not begin before a whole interval has passed. An app that is opened more often than its `interval` may therefore never be woken, so let `start()` do the work at launch and keep the interval short. Android keeps a wake that is already planned. This is read from the sources of `expo-task-manager` 57.0.23 and `expo-background-task` 57.0.21, not run on a device.
+
 A debug trigger such as `triggerTaskWorkerForTestingAsync` proves the transport only. Force-quit, process eviction, a background transition and a reboot are separate cases, and a naturally delivered wake is separate evidence again. A test window with no callback is a valid outcome to record. It is not a frequency guarantee in either direction. See [Expo's BackgroundTask documentation](https://docs.expo.dev/versions/latest/sdk/background-task/).
 
 ## Network evidence
