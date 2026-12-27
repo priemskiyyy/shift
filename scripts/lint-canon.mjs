@@ -43,6 +43,8 @@ const eslint = new ESLint({
         "**/node_modules/**",
         ".artifacts/**",
         "coverage/**",
+        // Apps of their own, as an agent finds them.
+        "evals/*/**",
         "docs/.vitepress/**",
         // Generated or read by the tools of Expo.
         "**/.expo/**",
@@ -66,7 +68,7 @@ const eslint = new ESLint({
         "packages/adapters/sqlite/src/testing.ts",
       ],
     }),
-    ...node({ files: ["scripts/**/*.mjs", "*.config.js"] }),
+    ...node({ files: ["scripts/**/*.mjs", "evals/run.mjs", "*.config.js"] }),
     formatting,
     {
       // The ESLint of the repository allows no inline comment to switch a rule off, so there is none to look at.
@@ -98,7 +100,7 @@ const eslint = new ESLint({
     },
     {
       // They print what they found, and read files of this repository, which nobody else writes.
-      files: ["scripts/**/*.mjs"],
+      files: ["scripts/**/*.mjs", "evals/run.mjs"],
       rules: {
         "no-console": "off",
         "regexp/no-contradiction-with-assertion": "off",

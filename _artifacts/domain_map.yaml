@@ -1,0 +1,80 @@
+library:
+  name: shift-workspace
+  version: 0.1.0
+  repository: https://github.com/priemskiyyy/shift
+  description: Durable, typed jobs for React Native, with adapters for SQLite, background scheduling, network evidence and the host runtime.
+  primary_framework: react-native
+domains:
+  - name: Work that survives
+    slug: jobs
+    description: Declaring tasks, enqueueing jobs, writing handlers that can run again, accounts and tests.
+  - name: Adapters
+    slug: adapters
+    description: Storage, scheduling, network evidence and host runtimes that the shipped packages do not cover.
+skills:
+  - name: durable-jobs
+    slug: durable-jobs
+    domain: jobs
+    description: "Use when an app has work that must survive a restart with @priemskiyyy/shift: declaring tasks, enqueueing jobs and handling all three answers, retries, checkpoints for long work, sending an effect that must not happen twice, one account's jobs and signing out, starting on launch, background wakes, reading a job in the UI, and testing all of it without sleeping. Not for writing a storage, scheduler or network adapter (write-adapter)."
+    packages:
+      - "@priemskiyyy/shift"
+    tasks:
+      - "Create one Shift, declare its tasks and start it on every launch"
+      - "Enqueue a job and handle accepted, rejected and unknown"
+      - "Write a handler that can be cut off and called again"
+      - "Scope jobs to an account and revoke them at sign-out"
+      - "Read and test jobs without polling and sleeping"
+    covers: []
+    failure_modes:
+      - mistake: "Telling the user that unknown failed"
+        mechanism: "The commit may have happened. The user sends it again, under a new request id, and it is done twice. Enqueue again with the same request id and the same arguments."
+        source: "docs/tasks.md#the-three-answers"
+        priority: CRITICAL
+        status: active
+      - mistake: "Leaving the jobs of an account behind at sign-out"
+        mechanism: "A task without `owned: true` knows no account, so its jobs run with the credentials of whoever is signed in by then. Declare it `owned` and revoke the owner before the session is cleared."
+        source: "docs/ownership.md#login-and-logout"
+        priority: CRITICAL
+        status: active
+      - mistake: "Believing that a job runs once"
+        mechanism: "A lease protects the queue and not the server. A handler that was cut off after its request runs again. Send `context.effect.key` as an idempotency key."
+        source: "docs/tasks.md#effects-and-idempotency"
+        priority: HIGH
+        status: active
+      - mistake: "Catching the error of a handler"
+        mechanism: "A handler that swallows its error has succeeded, and nothing is retried. Log, then rethrow."
+        source: "docs/troubleshooting.md#a-job-failed"
+        priority: HIGH
+        status: active
+      - mistake: "Changing a schema under the same version"
+        mechanism: "Stored jobs fail the new schema and are quarantined as INVALID_INPUT. Raise `version` and add a migration."
+        source: "docs/tasks.md#changing-a-task-that-has-jobs-queued"
+        priority: MEDIUM
+        status: active
+  - name: write-adapter
+    slug: write-adapter
+    domain: adapters
+    description: "Use when connecting something that the shipped packages of @priemskiyyy/shift do not cover: another SQLite driver, another storage, a source of network evidence, another background scheduler or another host runtime. Covers which contract to take, what each one has to guarantee, a commit whose answer is lost, keeping unknown unknown, and proving it with the conformance suites. Not for declaring tasks or enqueueing jobs (durable-jobs)."
+    packages:
+      - "@priemskiyyy/shift"
+    tasks:
+      - "Map a SQLite driver onto the engine"
+      - "Write a queue, a network provider, a scheduler or a runtime"
+      - "Prove an adapter with the conformance suites"
+    covers: []
+    failure_modes:
+      - mistake: "Calling a lost commit a failure"
+        mechanism: "QUEUE_IO after a COMMIT that may have worked says that nothing was stored, so the application does it twice. Throw SUBMISSION_UNKNOWN."
+        source: "docs/writing-an-adapter.md#a-queue-adapter"
+        priority: CRITICAL
+        status: active
+      - mistake: "Handing an option over that is not set"
+        mechanism: "Native code asks whether the key is there, so `location: undefined` is read as a value. Leave the key out."
+        source: "packages/adapters/op-sqlite/src/opSqlite.ts"
+        priority: HIGH
+        status: active
+      - mistake: "Reading a missing answer as no"
+        mechanism: "A reachability that was not measured is no `false`. Answer `unknown`, or a job waits for a network that is there."
+        source: "docs/writing-an-adapter.md#a-network-provider"
+        priority: HIGH
+        status: active

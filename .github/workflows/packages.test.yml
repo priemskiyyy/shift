@@ -70,6 +70,9 @@ jobs:
       - name: Inferred any
         run: pnpm test:any
 
+      - name: Agent skills
+        run: pnpm lint:skills
+
       # Every SDK and backend is faked in process, so the whole suite runs here
       # with no device and no credentials. Device evidence is a separate gate.
       - name: Unit tests

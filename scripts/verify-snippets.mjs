@@ -80,7 +80,9 @@ const listMarkdown = (directory) =>
 const files = [
   "README.md",
   ...listMarkdown("docs"),
-  ...listMarkdown("packages").filter((file) => file.endsWith("README.md")),
+  ...listMarkdown("packages").filter((file) =>
+    /README\.md$|\/skills\//.test(file),
+  ),
   ...listMarkdown("examples"),
 ];
 
@@ -135,12 +137,17 @@ for (const snippet of snippets) {
   const slug = snippet.file.replace(/[^a-zA-Z0-9]+/g, "_");
   const name = `${slug}__L${snippet.line}.${snippet.extension}`;
 
-  const pragma = "";
+  const code = `// ${snippet.file}:${snippet.line}\n${snippet.body.join("\n")}\nexport {};\n`;
 
-  writeFileSync(
-    path.join(output, name),
-    `${pragma}// ${snippet.file}:${snippet.line}\n${snippet.body.join("\n")}\nexport {};\n`,
-  );
+  writeFileSync(path.join(output, name), code);
+
+  // A fence that begins with `// src/jobs.ts` is that file for the fences that import it.
+  const [, module] = snippet.body[0]?.match(/^\/\/ (src\/[\w/]+\.tsx?)$/) ?? [];
+
+  if (module !== undefined) {
+    mkdirSync(path.dirname(path.join(output, module)), { recursive: true });
+    writeFileSync(path.join(output, module), code);
+  }
 }
 
 // Names an example may use without declaring them: the application's own objects.
@@ -169,9 +176,12 @@ writeFileSync(
         skipLibCheck: true,
         noEmit: true,
         types: ["node"],
-        paths: Object.fromEntries(
-          Object.entries(entries).map(([name, file]) => [name, [file]]),
-        ),
+        paths: {
+          ...Object.fromEntries(
+            Object.entries(entries).map(([name, file]) => [name, [file]]),
+          ),
+          "src/*": [path.join(output, "src/*")],
+        },
       },
       include: ["*.ts", "*.tsx"],
     },
