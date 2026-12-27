@@ -72,6 +72,7 @@ await jobs.background.enable(); // from an explicit user setting
 - `refresh()` reconciles registration with the stored intent. Call it on startup after `define()`, when settings change and when the user returns from system settings. `inspect()` reads facts and never repairs registration.
 - Reconciliation runs under a short control lease, outside database transactions, and checks for changed intent afterwards. It retries up to three times within five seconds. Later refreshes repair remaining drift, and the queue's own admission checks stay authoritative.
 - A callback reads the stored intent first. If scheduling is disabled, or the intent names another adapter or a different signature, the callback services nothing and returns an empty report.
+- An application update that changes a registration option, such as `interval`, changes the signature. `refresh()` leaves the stored intent and the old registration alone and reports `REGISTRATION_NOT_APPLIED` in `observed.issues`, and wakes service nothing until `enable()` is called again. After such an update call `enable()` when `desired.enabled` is `true`.
 - A callback gives storage five seconds to open. A slower open fails the callback with `QUEUE_IO` instead of reporting finished work, so the operating system may try again.
 - Without a scheduler adapter, `define()` throws `UNAVAILABLE` and `enable()` and `disable()` reject with it. `refresh()` and `inspect()` open storage and resolve with the `unconfigured` status.
 
