@@ -977,9 +977,30 @@ export const mutants = [
   {
     describes: "a run whose lease has ended still saves",
     file: "packages/core/src/utils/internal/protocol/checkLease.ts",
-    find: "if (current.expires <= at) {",
+    find: "if (at !== null && current.expires <= at) {",
     replace: "if (false) {",
     tests: ["packages/adapters/sqlite/src/laws/orders.test.ts"],
+  },
+  {
+    describes: "a job that slept with the application is blamed for it",
+    file: "packages/core/src/utils/internal/commands/settle.ts",
+    find: "isGivenBack ? null : command.at",
+    replace: "command.at",
+    tests: [
+      "packages/core/src/utils/Shift.suspension.test.ts",
+      "packages/core/src/laws/orders.test.ts",
+      "packages/adapters/sqlite/src/laws/orders.test.ts",
+    ],
+  },
+  {
+    describes: "every late run settles as if its lease had not ended",
+    file: "packages/core/src/utils/internal/commands/settle.ts",
+    find: "isGivenBack ? null : command.at",
+    replace: "null",
+    tests: [
+      "packages/core/src/mock/createMockQueue.test.ts",
+      "packages/adapters/sqlite/src/laws/orders.test.ts",
+    ],
   },
   {
     describes: "a run whose job was cancelled still saves",

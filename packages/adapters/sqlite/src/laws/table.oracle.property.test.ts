@@ -27,6 +27,7 @@ const STATES = {
   "a process that came back in time": "woke in time",
   "a process that came back too late": "woke too late",
   "a start deadline passed": "expired null",
+  "a process that slept and gave its job back": "gave back late",
   "the queue was full": "CAPACITY",
 };
 
@@ -83,6 +84,14 @@ for (const [name, runs] of Object.entries(RUNS)) {
           enters: [STATES["a start deadline passed"]],
           build: () =>
             STORIES["an application is dead longer than a start deadline"],
+        },
+        {
+          name: "a phone sleeps longer than a lease in each run",
+          enters: [STATES["a process that slept and gave its job back"]],
+          build: () =>
+            STORIES[
+              "a phone sleeps longer than a lease in each run, and the job is never blamed"
+            ],
         },
         {
           name: "six jobs for five places",

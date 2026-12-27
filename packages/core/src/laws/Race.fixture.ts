@@ -137,9 +137,27 @@ export class Race {
   }
 
   act = async (act: RaceAct) => {
+    const cut = act.op === "active" && !act.active ? this.#listWorking() : [];
+
     this.#perform(act);
     await this.#settle();
     await this.#check(act.op);
+
+    if (cut.length === 0) {
+      return;
+    }
+
+    const stored = await this.#read();
+
+    // However long the phone slept before.
+    if (
+      stored.some(
+        ({ id, lifecycle }) =>
+          cut.includes(id) && lifecycle.state === "running",
+      )
+    ) {
+      this.#blame("a run that the background cuts short gives its job back");
+    }
   };
 
   /** Everything is let go, the clock is as far as it ever was, and time enough passes. Then nothing that was accepted may still wait. */
@@ -350,6 +368,16 @@ export class Race {
       return undefined;
     });
   };
+
+  /** The jobs of the handlers that nobody has stopped yet. */
+  #listWorking = () =>
+    this.#handlers.flatMap(({ job, context }) => {
+      if (context.signal.aborted) {
+        return [];
+      }
+
+      return [job];
+    });
 
   #getEpoch = (job: string, isOwned: boolean) =>
     [

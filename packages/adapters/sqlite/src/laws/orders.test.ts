@@ -35,6 +35,7 @@ const ACTS: Act[] = [
   { act: "die", job: 0, saves: false },
   { act: "die", job: 0, saves: true },
   { act: "wake" },
+  { act: "give-back" },
 ];
 
 const ada = { act: "activate", person: "ada" } satisfies Act;

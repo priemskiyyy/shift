@@ -285,6 +285,21 @@ export class JobTable {
     return true;
   };
 
+  /** docs/tasks.md, "Interruptions": leaving the foreground never counts, however long the process slept. Answers whether it still had the job. */
+  giveBack = (turn: number): boolean => {
+    const row = this.rows.find(({ lease }) => lease?.turn === turn);
+
+    if (row === undefined) {
+      return false;
+    }
+
+    if (!this.#lostAuthority(row)) {
+      this.#interrupt(row, false);
+    }
+
+    return true;
+  };
+
   /** docs/lifecycle.md, "Jobs". */
   cancel = (job: number): string => {
     const row = this.rows[job];

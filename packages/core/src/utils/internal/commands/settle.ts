@@ -109,7 +109,14 @@ export const settle = async (
     return { status: "stale", reason: "missing" };
   }
 
-  const checked = checkLease(stored, command.lease, command.at);
+  // A phone can sleep for longer than a lease. While the fence matches nobody took the job, so the run may still give it back.
+  const isGivenBack = command.outcome.status === "interrupted";
+
+  const checked = checkLease(
+    stored,
+    command.lease,
+    isGivenBack ? null : command.at,
+  );
 
   if (checked.status === "stale") {
     return checked;

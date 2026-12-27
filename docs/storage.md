@@ -95,7 +95,7 @@ A failure after `COMMIT` was sent whose rollback cannot be confirmed is ambiguou
 
 ## Leases and recovery
 
-Claiming a job writes a lease: job, runner, execution, namespace and a fence that only advances. Every write an execution makes re-reads the lease, the cancellation intent and the owner revision in one transaction, so a replaced or expired execution cannot checkpoint or settle. A claim alone does not count as an execution. Authorization immediately before the handler is entered does, and it marks the effect `unknown`: a crash after authorization leaves an uncertain effect even if no handler instruction ran.
+Claiming a job writes a lease: job, runner, execution, namespace and a fence that only advances. Every write an execution makes re-reads the lease, the cancellation intent and the owner revision in one transaction, so a replaced or expired execution cannot checkpoint or settle. Giving the job back is the one exception: an interrupted run may do it after its lease ended while the fence is still its own, because nothing it did is recorded by that. A claim alone does not count as an execution. Authorization immediately before the handler is entered does, and it marks the effect `unknown`: a crash after authorization leaves an uncertain effect even if no handler instruction ran.
 
 Each opportunity first recovers running jobs whose lease expired and requeues them as `interruption-recovery`. Lease expiry and eligibility use wall-clock time, and local budgets use monotonic time. A clock jump can delay work or cause a conservative interruption, and no exact cross-process timing is promised.
 

@@ -261,6 +261,58 @@ export const registerLeasesTests = (register: Register) => {
   );
 
   register(
+    "an interrupted run gives its job back after its lease ended, and every other outcome stays refused",
+    async ({ first, second }) => {
+      await first.submit(createSubmission("slept"));
+
+      const { lease } = await claimed(first, "slept", "sleeper", 1000);
+      const late = await first.settle({ lease, at: 61_000, outcome: success });
+
+      assert(
+        late.status === "stale" && late.reason === "expired",
+        "An expired execution settled with a success.",
+      );
+
+      const returned = await first.settle({
+        lease,
+        at: 61_000,
+        outcome: { status: "interrupted", stalled: false },
+      });
+
+      assert(
+        returned.status === "applied" &&
+          returned.job.lifecycle.state === "queued" &&
+          returned.job.counts.interruption === 1 &&
+          returned.job.counts.noProgress === 0,
+        "A run that slept past its lease was blamed for it.",
+      );
+
+      const next = await claimed(second, "slept", "next", 62_000);
+
+      const twice = await first.settle({
+        lease,
+        at: 62_001,
+        outcome: { status: "interrupted", stalled: false },
+      });
+
+      assert(
+        twice.status === "stale" && twice.reason === "replaced",
+        "An interrupted run took the job from its next one.",
+      );
+      assert(
+        (
+          await second.settle({
+            lease: next.lease,
+            at: 62_002,
+            outcome: success,
+          })
+        ).status === "applied",
+        "The next run lost its job.",
+      );
+    },
+  );
+
+  register(
     "renewal extends the lease and recovery waits for the extended expiry",
     async ({ first, second }) => {
       await first.submit(createSubmission("one"));

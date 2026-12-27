@@ -105,4 +105,5 @@ export const anyAct: fc.Arbitrary<Act> = fc.oneof(
     }),
   },
   { weight: 2, arbitrary: fc.record({ act: fc.constant("wake") }) },
+  { weight: 1, arbitrary: fc.record({ act: fc.constant("give-back") }) },
 );

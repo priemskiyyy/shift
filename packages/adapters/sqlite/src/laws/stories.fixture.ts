@@ -67,6 +67,24 @@ export const STORIES = {
     second,
     run,
   ],
+  "a phone sleeps longer than a lease in each run, and the job is never blamed":
+    [
+      enqueue(),
+      ...[1, 2, 3, 4].flatMap((): Act[] => [
+        die,
+        waitForLease,
+        { act: "give-back" },
+        second,
+      ]),
+      run,
+    ],
+  "a phone sleeps while its job is cancelled": [
+    enqueue(),
+    die,
+    { act: "cancel", job: 0 },
+    waitForLease,
+    { act: "give-back" },
+  ],
   "a person signs out during an effect": [
     { act: "activate", person: "ada" },
     enqueue({ person: "ada" }),

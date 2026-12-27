@@ -68,6 +68,11 @@ const BEGINNINGS: Record<string, RaceAct[]> = {
     { op: "start", which: "first" },
     { op: "stop", which: "first" },
   ],
+  "the phone slept while a handler worked": [
+    ...ada,
+    { op: "start", which: "first" },
+    { op: "jump", milliseconds: 3_600_000 },
+  ],
   "the application is in the background and comes back": [
     ...ada,
     { op: "start", which: "first" },
