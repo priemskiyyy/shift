@@ -61,4 +61,8 @@ A README follows the order Installation, Create a queue (or scheduler), Options,
 
 ## Testing
 
-Tests live beside their implementation, use flat `test()` calls named as invariants, held promises or the manual runtime instead of sleeps, and exercise public behavior. Run a new test against a deliberately broken implementation and watch it fail before trusting it. Queue adapters pass `testQueueAdapter`, over real SQLite connections where the engine is SQLite. Native delivery has separate evidence: see [verification](docs/verification.md).
+Tests live beside their implementation, use flat `test()` calls named as invariants, held promises or the manual runtime instead of sleeps, and exercise public behavior. Run a new test against a deliberately broken implementation and watch it fail before trusting it. Queue adapters pass `testQueueAdapter`, over real SQLite connections where the engine is SQLite.
+
+The laws say what stays true in every story, and are written from the docs and never from the code. `packages/adapters/sqlite/src/laws` compares the storage with a table of jobs in memory after every act, over the mock queue and over real SQLite in both journals. `packages/core/src/laws` lets two processes race over one storage. When a law fails, look at its shortest story by hand first, because a wrong model fails the same way as a wrong library. `pnpm attack` plays them longest, kills real processes and plants every mistake. It takes minutes, needs [Bun](https://bun.sh) for the random races, and runs every night. `pnpm attack races` runs one of them.
+
+A mistake that a test has to notice goes into `scripts/mutants.mjs`, one for each branch of new code. One that only makes a test hang is not noticed: give the test an assertion. Native delivery has separate evidence: see [verification](docs/verification.md).

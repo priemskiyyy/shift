@@ -173,6 +173,7 @@ const clockReads = toRestrictions([
 const testFiles = [
   "**/*.test.{ts,tsx}",
   "**/*.fixture.ts",
+  "**/*.tear.ts",
   "**/*.contracts.ts",
   "packages/adapters/sqlite/src/testing/**/*.ts",
 ];

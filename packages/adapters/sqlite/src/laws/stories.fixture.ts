@@ -1,0 +1,130 @@
+import type { Act, Order } from "src/laws/Act.fixture";
+import { LEASE } from "src/laws/constants.fixture";
+
+export const createOrder = (order: Partial<Order> = {}): Order => ({
+  steps: [],
+  person: null,
+  priority: 0,
+  delay: 0,
+  expires: null,
+  request: null,
+  dedupe: null,
+  ...order,
+});
+
+const enqueue = (order: Partial<Order> = {}): Act => ({
+  act: "enqueue",
+  order: createOrder(order),
+});
+
+const die: Act = { act: "die", job: 0, saves: false };
+const waitForLease: Act = { act: "pass", milliseconds: LEASE };
+const second: Act = { act: "pass", milliseconds: 1000 };
+const run: Act = { act: "run" };
+const wake: Act = { act: "wake" };
+
+/** The stories that luck hardly ever tells, each to its end. */
+export const STORIES = {
+  "a job crashes the application at each start": [
+    enqueue(),
+    ...[1, 2, 3].flatMap(() => [die, waitForLease, run, second]),
+    run,
+  ],
+  "a job saves a checkpoint before each crash": [
+    enqueue(),
+    ...[1, 2, 3, 4].flatMap((): Act[] => [
+      { act: "die", job: 0, saves: true },
+      waitForLease,
+      run,
+      second,
+    ]),
+  ],
+  "a process wakes after its job was done by another": [
+    enqueue(),
+    die,
+    waitForLease,
+    run,
+    second,
+    run,
+    wake,
+  ],
+  "a process wakes while its job waits again": [
+    enqueue(),
+    die,
+    waitForLease,
+    run,
+    wake,
+    second,
+    run,
+  ],
+  "a person signs out during an effect": [
+    { act: "activate", person: "ada" },
+    enqueue({ person: "ada" }),
+    die,
+    { act: "revoke", person: "ada" },
+    { act: "activate", person: "ada" },
+    enqueue({ person: "ada" }),
+    wake,
+    run,
+  ],
+  "a person is paused and comes back during an effect": [
+    { act: "activate", person: "ada" },
+    enqueue({ person: "ada" }),
+    die,
+    { act: "pause", person: "ada" },
+    { act: "resume", person: "ada" },
+    wake,
+    second,
+    run,
+  ],
+  "a person is paused and comes back, and the next pass finds the job": [
+    { act: "activate", person: "ada" },
+    enqueue({ person: "ada" }),
+    die,
+    { act: "pause", person: "ada" },
+    { act: "resume", person: "ada" },
+    run,
+    second,
+    run,
+    wake,
+  ],
+  "a job is cancelled during its effect": [
+    enqueue({ dedupe: "join-active" }),
+    die,
+    { act: "cancel", job: 0 },
+    wake,
+    enqueue({ dedupe: "join-active" }),
+    run,
+  ],
+  "a job is cancelled during its effect, and its process is gone": [
+    enqueue(),
+    die,
+    { act: "cancel", job: 0 },
+    run,
+  ],
+  "an application is dead longer than a start deadline": [
+    enqueue({ expires: 30_000, dedupe: "join-pending", request: "one" }),
+    { act: "pass", milliseconds: 60_000 },
+    { act: "restart" },
+    enqueue({ dedupe: "join-pending" }),
+    run,
+  ],
+  "the clock goes back while a job waits for its retry": [
+    enqueue({ steps: ["fail"] }),
+    run,
+    { act: "jump", milliseconds: -3_600_000 },
+    { act: "pass", milliseconds: 5000 },
+    run,
+    { act: "jump", milliseconds: 3_600_000 },
+    run,
+  ],
+  "the clock goes forward while a job runs": [
+    enqueue(),
+    die,
+    { act: "jump", milliseconds: 3_600_000 },
+    wake,
+    run,
+    second,
+    run,
+  ],
+} satisfies Record<string, Act[]>;

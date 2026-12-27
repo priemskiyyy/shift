@@ -89,6 +89,7 @@ export default defineConfig({
       exclude: [
         "**/*.fixture.ts",
         "**/*.contracts.ts",
+        "**/*.tear.ts",
         "**/types/**",
         "**/mock/**",
         "**/testing/**",
