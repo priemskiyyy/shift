@@ -11,9 +11,11 @@ import { task } from "src/utils/task";
 const tasks = { work: task({ run: () => {} }) };
 
 test("wait() on a handle that made room for others ends when the Shift is disposed", async () => {
+  const runtime = createMockRuntime();
+
   const jobs = createShift({
     namespace: "wait-after-eviction",
-    runtime: createMockRuntime(),
+    runtime,
     tasks,
   });
 
@@ -23,13 +25,16 @@ test("wait() on a handle that made room for others ends when the Shift is dispos
     jobs.task("work").job(`other-${index}`);
   }
 
-  const waiting = expect(job.wait()).rejects.toMatchObject({
-    code: "DISPOSED",
+  let said = "nothing";
+
+  job.wait().catch((error: ShiftError) => {
+    said = error.code;
   });
 
   await job.read();
   await jobs.dispose();
-  await waiting;
+  await runtime.flush();
+  expect(said).toBe("DISPOSED");
   expect(job.get().status).toBe("disposed");
 });
 
