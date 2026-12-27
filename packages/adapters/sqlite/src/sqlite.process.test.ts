@@ -16,6 +16,7 @@ import {
   nodeSqliteQueue,
   walSqlite,
 } from "src/fakeNodeSqlite.fixture";
+import { BUSY_TIMEOUT } from "src/utils/constants/settings";
 
 // The child imports the built packages: run `pnpm build` first.
 const child = fileURLToPath(
@@ -345,6 +346,7 @@ for (const journal of JOURNALS) {
           start("worker", path, journal, {
             directory: root,
             concurrency: limit,
+            busyTimeout: BUSY_TIMEOUT,
           }),
         );
 
@@ -393,7 +395,7 @@ for (const journal of JOURNALS) {
             integrity: "ok",
             jobs: total,
           });
-          // Contention between processes must be absorbed by the busy timeout, not surface as failed opportunities.
+          // Contention between processes must be absorbed by the busy timeout. An opportunity may fail only after a wait of its whole length.
           expect(done.map((message) => message.failures)).toEqual([
             "",
             "",
