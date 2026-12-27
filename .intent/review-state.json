@@ -81,6 +81,30 @@
       "evidence": [
         "Changed: docs/lifecycle.md, docs/ownership.md, docs/tasks.md, docs/troubleshooting.md, docs/writing-an-adapter.md, packages/core/skills/durable-jobs/SKILL.md, packages/core/skills/write-adapter/SKILL.md, packages/core/src/types/QueueTransaction.ts at 1c7f495c738fb50a9e588f6888861fdb985b916d"
       ]
+    },
+    "source:packages/adapters/sqlite/src/processChild.fixture.mjs": {
+      "fingerprint": "442dd8fe2b58e3bad044e09f3442dd753351bc9b9e6c51f7ceaf78c5165eba68",
+      "snapshot": {
+        "packages/adapters/sqlite/src/processChild.fixture.mjs": "2e5b61ba234d2828aaaad56b874811c41515fdac89b3fba9f532588a9cacbc39"
+      },
+      "head": "9d8b368677711aa7d518128dd4636444d8150049",
+      "outcome": "no-change",
+      "reason": "For the repository only, no skill speaks about it",
+      "evidence": [
+        "Changed: packages/adapters/sqlite/src/processChild.fixture.mjs at 9d8b368677711aa7d518128dd4636444d8150049"
+      ]
+    },
+    "source:packages/adapters/sqlite/src/sqlite.process.test.ts": {
+      "fingerprint": "435fa702387705316aa75a6984625f99ca54afdc2d91071a561425005b6d5514",
+      "snapshot": {
+        "packages/adapters/sqlite/src/sqlite.process.test.ts": "5c6f3e357bd258454c64462a9cac8dc27ba4af9fb3c9c56784f85926f3ef6cf1"
+      },
+      "head": "9d8b368677711aa7d518128dd4636444d8150049",
+      "outcome": "no-change",
+      "reason": "For the repository only, no skill speaks about it",
+      "evidence": [
+        "Changed: packages/adapters/sqlite/src/sqlite.process.test.ts at 9d8b368677711aa7d518128dd4636444d8150049"
+      ]
     }
   }
 }
