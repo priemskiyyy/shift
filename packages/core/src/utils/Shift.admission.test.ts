@@ -3,6 +3,7 @@ import { expect, test } from "vitest";
 import type { NetworkProvider } from "src/types/NetworkProvider";
 import type { SubmissionOptions } from "src/types/SubmissionOptions";
 import { accepted } from "src/mock/accepted";
+import { createMockQueue } from "src/mock/createMockQueue";
 import { createMockRuntime } from "src/mock/createMockRuntime";
 import { createShift } from "src/utils/Shift.fixture";
 import { task } from "src/utils/task";
@@ -124,6 +125,56 @@ test("a full page exposes the cursor of its last job and the final page exposes 
 
   expect(last.value.items.map((item) => item.id)).toEqual(newest.slice(4));
   await jobs.dispose();
+});
+
+test("a request finds its job again after its task changed its retries, its network and its timeout, and the job keeps its own", async () => {
+  const runtime = createMockRuntime();
+  const queue = createMockQueue();
+
+  const run = () => {
+    throw new Error("The server said no.");
+  };
+
+  const before = createShift({
+    namespace: "changed-policy",
+    runtime,
+    queue,
+    tasks: { work: task({ run }) },
+  });
+
+  const request = { request: { id: "same" } };
+  const stored = accepted(await before.task("work").enqueue(request));
+
+  await before.dispose();
+
+  const after = createShift({
+    namespace: "changed-policy",
+    runtime,
+    queue,
+    network: {
+      read: async () => ({ online: false, unmetered: false }),
+      subscribe: () => () => {},
+    },
+    tasks: {
+      work: task({
+        retry: { maxRetries: 5 },
+        constraints: { network: "online" },
+        timeout: { seconds: 1 },
+        run,
+      }),
+    },
+  });
+
+  const found = accepted(await after.task("work").enqueue(request));
+
+  expect(found.id).toBe(stored.id);
+
+  // It runs although the phone is offline, and its first error is final, as it was when the job was stored.
+  await after.run();
+  expect(await found.read()).toMatchObject({
+    value: { state: "failed", counts: { failure: 1 } },
+  });
+  await after.dispose();
 });
 
 test("reusing a request id with a changed priority, effect, delay or dedupe mode is a submission conflict", async () => {

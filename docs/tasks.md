@@ -80,6 +80,7 @@ Bump `version` whenever the stored input or checkpoint shape changes. Shift cann
 - **Older code leaves newer jobs alone.** A headless callback or a rolled-back build that still runs version 1 reports a version 2 job as incompatible and never claims it. Nothing converts a job back down, so fix forward.
 - **`owned` is not migrated.** A migration never sets an owner. A job stored without one is quarantined as `OWNER_REQUIRED` when its task becomes `owned: true`, and the handler never runs.
 - **A request id does not cross a version bump.** An `unknown` enqueue from before the update, repeated with the new input shape, answers `SUBMISSION_CONFLICT`, because the request's fingerprint includes the task version and the input. Resolve it before you ship the change.
+- **Retries, `timeout` and `constraints` stay with the job.** A stored job keeps the ones it was enqueued with, and an update that changes them under the same version applies to new jobs only. A request id finds its job again all the same. Bump `version`, with a migration that returns `input` and `checkpoint` unchanged, to move jobs that wait to the new ones.
 - **What a migration keeps.** The job keeps its id, request id, effect key, priority, counts and dedupe slot, and takes the new version's retry, timeout and network policy. A migration sees only `input` and `checkpoint`.
 
 ## Schemas
@@ -179,7 +180,7 @@ const queued = await jobs.task("syncPages").enqueue(
 
 | Option     | Meaning                                                                                                                                                                                      |
 | ---------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `request`  | `{ id }`. The submission identity, scoped to the namespace, task and owner generation. Reusing an id with the same envelope recovers the original job.                                       |
+| `request`  | `{ id }`. The submission identity, scoped to the namespace, task and owner generation. Reusing an id with the same arguments recovers the original job.                                      |
 | `effect`   | `{ key }`. The idempotency identity handlers see as `context.effect.key`. A string of 1 to 1,024 characters that defaults to the job's id.                                                   |
 | `dedupe`   | `{ key, mode }`. A second job with the same key and the same input joins the first instead of being created. The key is an array of parts, and its encoded form is at most 1,024 characters. |
 | `timing`   | `{ delay }` or `{ notBefore }`, never both, plus `expires: { at }`. `expires` is the last admissible start, not a completion deadline.                                                       |
@@ -220,7 +221,7 @@ if (queued.status === "unknown") {
 
 - `accepted` carries a job handle and means the queue committed the job. The job may have been recovered by request id or joined by deduplication rather than newly created.
 - `rejected` carries a `ShiftError`. The queue is unchanged. Capacity, an invalid option, a conflicting request id, a revoked owner and a disposed Shift all arrive here, with distinct codes.
-- `unknown` means the commit may have happened. Enqueue again with the same `request.id` and the same arguments, including `effect`, `timing` and `priority`. The answer is `accepted`: with the original job if the first commit happened, and with a new job if it did not. If the arguments differ from a committed submission, it is `rejected` with `SUBMISSION_CONFLICT`. If you did not pass a `request.id`, `queued.request` holds the one Shift generated.
+- `unknown` means the commit may have happened. Enqueue again with the same `request.id` and the same arguments, including `effect`, `timing` and `priority`. The answer is `accepted`: with the original job if the first commit happened, and with a new job if it did not. If the arguments, the owner or the task's version differ from a committed submission, it is `rejected` with `SUBMISSION_CONFLICT`. A task that has other retries by now is no difference. If you did not pass a `request.id`, `queued.request` holds the one Shift generated.
 
 A recovered relative `delay` never moves the original job's eligibility. Recovery works at queue capacity too.
 

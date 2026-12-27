@@ -119,6 +119,15 @@ export const STORIES = {
     enqueue({ dedupe: "join-pending" }),
     run,
   ],
+  "an update takes the retries away while a job waits, and the same request finds it":
+    [
+      enqueue({ steps: ["fail"], request: "one" }),
+      { act: "update", maxRetries: 0 },
+      enqueue({ steps: ["fail"], request: "one" }),
+      run,
+      { act: "pass", milliseconds: 5000 },
+      run,
+    ],
   "the clock goes back while a job waits for its retry": [
     enqueue({ steps: ["fail"] }),
     run,

@@ -361,11 +361,22 @@ export const mutants = [
     tests: ["packages/core/src/utils/Shift.admission.test.ts"],
   },
   {
-    describes: "a changed policy is the same request",
+    describes: "a changed priority is the same request",
     file: "packages/core/src/utils/internal/handles/prepareSubmission.ts",
-    find: "    policy,\n    timing: submission.timing,\n    dedupe: dedupeInput,\n  });",
+    find: "    priority,\n    timing: submission.timing,\n    dedupe: dedupeInput,\n  });",
     replace: "    timing: submission.timing,\n    dedupe: dedupeInput,\n  });",
     tests: ["packages/core/src/utils/Shift.admission.test.ts"],
+  },
+  {
+    describes: "a request is another one once its task retries more often",
+    file: "packages/core/src/utils/internal/handles/prepareSubmission.ts",
+    find: "    priority,\n    timing: submission.timing,\n    dedupe: dedupeInput,\n  });",
+    replace:
+      "    policy: { ...implementation.policy, priority },\n    timing: submission.timing,\n    dedupe: dedupeInput,\n  });",
+    tests: [
+      "packages/core/src/utils/Shift.admission.test.ts",
+      "packages/adapters/sqlite/src/laws/orders.test.ts",
+    ],
   },
   {
     describes: "a changed timing is the same request",

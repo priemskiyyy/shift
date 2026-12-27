@@ -149,7 +149,7 @@ export class World {
       input,
       checkpoint,
       retry: {
-        maxRetries: RETRY.maxRetries,
+        maxRetries: this.table.maxRetries,
         backoff: {
           initial: { milliseconds: RETRY.initial },
           max: { milliseconds: RETRY.max },
@@ -598,7 +598,11 @@ export class World {
       return undefined;
     }
 
-    if (act.act === "restart") {
+    if (act.act === "restart" || act.act === "update") {
+      if (act.act === "update") {
+        this.table.maxRetries = act.maxRetries;
+      }
+
       await this.#jobs.dispose();
       this.#jobs = this.open();
 

@@ -26,6 +26,8 @@ type Lease = { turn: number; expires: number; revision: number | null };
 
 type Row = {
   order: Order;
+  /** What its task asked for when it was enqueued. */
+  maxRetries: number;
   owner: Owner | null;
   state: State;
   /** Why it waits, why it was cancelled, or the code of its error. */
@@ -65,6 +67,8 @@ export class JobTable {
   rows: Row[] = [];
 
   now = START;
+
+  maxRetries = RETRY.maxRetries;
 
   #owners: Record<Person, { generation: number; state: string }> = {
     ada: { generation: 0, state: "none" },
@@ -176,6 +180,7 @@ export class JobTable {
 
     this.rows.push({
       order,
+      maxRetries: this.maxRetries,
       owner,
       state: "queued",
       reason: "new",
@@ -516,7 +521,7 @@ export class JobTable {
 
     row.failures += 1;
 
-    if (step === "fail-for-good" || row.failures > RETRY.maxRetries) {
+    if (step === "fail-for-good" || row.failures > row.maxRetries) {
       this.#end(row, "failed", "TASK_FAILED");
 
       return;

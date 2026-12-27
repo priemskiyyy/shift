@@ -90,6 +90,13 @@ export const anyAct: fc.Arbitrary<Act> = fc.oneof(
   },
   { weight: 1, arbitrary: fc.record({ act: fc.constant("restart") }) },
   {
+    weight: 1,
+    arbitrary: fc.record({
+      act: fc.constant("update"),
+      maxRetries: fc.constantFrom(0, 1, 5),
+    }),
+  },
+  {
     weight: 4,
     arbitrary: fc.record({
       act: fc.constant("die"),

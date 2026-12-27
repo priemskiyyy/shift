@@ -37,6 +37,8 @@ export type Act =
   | { act: "cancel"; job: number }
   | { act: "activate" | "pause" | "resume" | "revoke"; person: Person }
   | { act: "restart" }
+  /** An update of the application, whose tasks ask for another number of retries. */
+  | { act: "update"; maxRetries: number }
   /** Another process takes the job, calls its handler and dies, after a checkpoint or before. */
   | { act: "die"; job: number; saves: boolean }
   /** That process was only asleep, and wants to save that the job is done. */

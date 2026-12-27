@@ -85,14 +85,14 @@ export const prepareSubmission = async <TDefinition extends TaskDefinition>(
 
   const task = { id, version: implementation.identity.version };
   const scope = fingerprint({ task: id, owner });
-  const policy = { ...implementation.policy, priority: submission.priority };
+  const { priority } = submission;
 
   const envelope = fingerprint({
     task,
     owner,
     effect: suppliedEffect,
     input,
-    policy,
+    priority,
     timing: submission.timing,
     dedupe: dedupeInput,
   });
@@ -104,7 +104,7 @@ export const prepareSubmission = async <TDefinition extends TaskDefinition>(
       submission: { scope, request: { id: request.id }, fingerprint: envelope },
       input,
       owner,
-      policy,
+      policy: { ...implementation.policy, priority },
       effect: { key: suppliedEffect ?? proposed.id },
       timing: submission.timing,
       dedupe:
