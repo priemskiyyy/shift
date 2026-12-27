@@ -43,7 +43,7 @@ export const jobs = new Shift({
 jobs.background.define();
 ```
 
-Install Shift's packages next to the SDK versions pinned in `compatibility.json`: Expo 57.0.23, React Native 0.86.3, `expo-sqlite` 57.0.3, `expo-background-task` and `expo-task-manager` 57.0.21, NetInfo 12.0.1. Each adapter declares the matching SDK range as a peer dependency. Expo SDK 58 is not supported yet: its `expo-sqlite` bundles SQLite 3.53.3, so the engine would select WAL there, a path with no device evidence on `expo-sqlite`. Use a development build or a production-like device build. Expo Go is not the acceptance environment for background execution.
+Install Shift's packages next to the SDK versions pinned in `compatibility.json`: Expo 57.0.23, React Native 0.86.3, `expo-sqlite` 57.0.3, `expo-background-task` 57.0.21, `expo-task-manager` 57.0.23, NetInfo 12.0.1. Each adapter declares the matching SDK range as a peer dependency. Expo SDK 58 is not supported yet: its `expo-sqlite` bundles SQLite 3.53.3, so the engine would select WAL there, a path with no device evidence on `expo-sqlite`. Use a development build or a production-like device build. Expo Go is not the acceptance environment for background execution.
 
 ## The entry module
 
@@ -98,7 +98,7 @@ Every callback has a soft budget of 20 seconds, and storage gets five seconds to
 
 A callback returns Expo's success result when the opportunity was serviced, including when handlers failed in ways that were durably recorded. It returns the failure result for an infrastructure failure, for storage that did not open in time, for an error event from the OS (also emitting `NATIVE_EVENT_FAILED`), and when servicing throws (also emitting `NATIVE_SERVICE_FAILED`).
 
-On Android, use `expo-task-manager` 57.0.23 or later with React Native 0.86 or later. In earlier versions the headless task that keeps JavaScript timers alive ends as soon as it starts, so timers stand still while the app has no visible activity. Shift's budget, heartbeat and pauses are timers, and a wake can then run one job and never return to the operating system. This is read from the sources of both packages and Expo's changelog, not from a device.
+The adapter needs `expo-task-manager` 57.0.23 or later, because in earlier versions JavaScript timers stand still during an Android wake on React Native 0.86, and Shift's budget, heartbeat and pauses are timers (read in the source and in Expo's changelog, not run on a device).
 
 A debug trigger such as `triggerTaskWorkerForTestingAsync` proves the transport only. Force-quit, process eviction, a background transition and a reboot are separate cases, and a naturally delivered wake is separate evidence again. A test window with no callback is a valid outcome to record. It is not a frequency guarantee in either direction. See [Expo's BackgroundTask documentation](https://docs.expo.dev/versions/latest/sdk/background-task/).
 

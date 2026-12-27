@@ -8,7 +8,7 @@ Expo BackgroundTask for Shift, over the `expo-background-task` and `expo-task-ma
 pnpm add @priemskiyyy/shift @priemskiyyy/shift-expo-background-task expo-background-task expo-task-manager
 ```
 
-It peers on `expo-background-task` and `expo-task-manager` 57 and on `@priemskiyyy/shift` 0.1. Add `expo-background-task` to the plugins of your Expo config and rebuild. Use a development or production-like build, never Expo Go.
+It peers on `expo-background-task` 57, on `expo-task-manager` 57.0.23 or later within 57, and on `@priemskiyyy/shift` 0.1. In earlier versions of `expo-task-manager` JavaScript timers stand still during an Android wake on React Native 0.86, and Shift's budget is a timer (read in the source, not run on a device). Add `expo-background-task` to the plugins of your Expo config and rebuild. Use a development or production-like build, never Expo Go.
 
 ## Create a scheduler
 

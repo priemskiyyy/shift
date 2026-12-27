@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- `@priemskiyyy/shift-expo-background-task` needs `expo-task-manager` 57.0.23 or later within 57. In earlier versions JavaScript timers stand still during an Android wake on React Native 0.86, and Shift's budget is a timer. Read in the source, not run on a device.
+
 ## @priemskiyyy/shift 0.1.0 - 2026-10-03
 
 - First release. `Shift` stores typed jobs in a queue, runs their handlers when the host grants an opportunity, and survives restarts with a durable queue adapter.
