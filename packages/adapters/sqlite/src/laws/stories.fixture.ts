@@ -39,6 +39,16 @@ export const STORIES = {
       second,
     ]),
   ],
+  "a job crashes twice, saves a checkpoint, and crashes twice again": [
+    enqueue(),
+    ...[false, false, true, false, false].flatMap((saves): Act[] => [
+      { act: "die", job: 0, saves },
+      waitForLease,
+      run,
+      second,
+    ]),
+    run,
+  ],
   "a process wakes after its job was done by another": [
     enqueue(),
     die,
