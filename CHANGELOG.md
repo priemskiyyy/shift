@@ -4,6 +4,7 @@
 
 - `@priemskiyyy/shift-expo-background-task` needs `expo-task-manager` 57.0.23 or later within 57. In earlier versions JavaScript timers stand still during an Android wake on React Native 0.86, and Shift's budget is a timer. Read in the source, not run on a device.
 - The docs say that iOS begins the wait for a wake again at every launch, so an app that is opened more often than its `interval` may never be woken.
+- A request id, an effect key, an owner's generation and a name with a NUL character are refused, with the errors that other wrong ones get. `expo-sqlite` cuts a text there on iOS, so two ids that begin alike would become one job. Read in the source, not run on a device.
 
 ## @priemskiyyy/shift 0.1.0 - 2026-10-03
 

@@ -46,7 +46,7 @@ export const syncPages = task({
 
 ## Identity and versions
 
-The registry key is the task's identity: `jobs.task("syncPages")`. A job stores that name and the task's `version`, which defaults to 1. Keys are 1 to 200 characters, and an unregistered name throws `INVALID_CONFIGURATION` from `jobs.task()`.
+The registry key is the task's identity: `jobs.task("syncPages")`. A job stores that name and the task's `version`, which defaults to 1. Keys are 1 to 200 characters without a NUL character, and an unregistered name throws `INVALID_CONFIGURATION` from `jobs.task()`.
 
 Change `version` when the stored input or checkpoint shape changes. A job stored by an older version is migrated at its next opportunity, if the new task declares `migrations`; until then its view reports an incompatible payload with the reason `version`. A job stored by a newer version than the running code is preserved untouched and reports the same.
 

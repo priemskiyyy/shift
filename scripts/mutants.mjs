@@ -1088,6 +1088,16 @@ export const mutants = [
     tests: ["packages/adapters/op-sqlite/src/opSqlite.test.ts"],
   },
   {
+    describes: "an id with a NUL character is stored",
+    file: "packages/core/src/utils/internal/schema/identitySchema.ts",
+    find: 'if (value.includes("\\0")) {',
+    replace: "if (false) {",
+    tests: [
+      "packages/core/src/utils/Shift.names.test.ts",
+      "packages/core/src/utils/Shift.robustness.test.ts",
+    ],
+  },
+  {
     describes: "op-sqlite does not say how many rows changed",
     file: "packages/adapters/op-sqlite/src/utils/createSqliteDatabase.ts",
     find: "changes: result.rowsAffected",

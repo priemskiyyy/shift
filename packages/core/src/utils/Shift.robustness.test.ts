@@ -100,3 +100,47 @@ test("identities that differ only in a lone surrogate are refused, because SQLit
   ).toMatchObject({ status: "accepted" });
   await jobs.dispose();
 });
+
+test("a NUL character in an id is refused, because expo-sqlite on iOS cuts the text there and would merge two of them", async () => {
+  const jobs = createShift({
+    namespace: "nul",
+    tasks: { work: task({ run: () => {} }) },
+  });
+
+  const enqueued = await Promise.all([
+    jobs.task("work").enqueue({ request: { id: "request\0one" } }),
+    jobs.task("work").enqueue({ effect: { key: "effect\0one" } }),
+  ]);
+
+  for (const answer of enqueued) {
+    expect(answer).toMatchObject({
+      status: "rejected",
+      error: { code: "VALIDATION" },
+    });
+  }
+
+  await expect(
+    jobs.owners.activate({ key: ["crew"], generation: "generation\0one" }),
+  ).rejects.toMatchObject({ code: "VALIDATION" });
+  await jobs.dispose();
+});
+
+test("a NUL character in a key part or in the input is data and stays", async () => {
+  const jobs = createShift({
+    namespace: "nul-data",
+    tasks: { work: task({ input: z.string(), run: () => {} }) },
+  });
+
+  await jobs.owners.activate({ key: ["crew\0one"], generation: "one" });
+
+  const owner = jobs.owners.get({ key: ["crew\0one"], generation: "one" });
+
+  expect(await owner.read()).toMatchObject({
+    status: "ready",
+    value: { key: ["crew\0one"] },
+  });
+  expect(
+    await accepted(await jobs.task("work").enqueue("a\0b")).read(),
+  ).toMatchObject({ value: { input: "a\0b" } });
+  await jobs.dispose();
+});

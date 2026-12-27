@@ -71,7 +71,7 @@ Every package is ESM only, side-effect free and typed. Each `exports` entry list
 | `migrations`  | `Record<number, Migration>`                          | None.             |
 | `run`         | `(input, context) => result`                         | Required.         |
 
-Any error retries while `retry.maxRetries` leaves retries. `PermanentJobError(message)` is final. `RetryableJobError(message, retryAfter?)` sets the earliest time a retry may start. An `owned: true` task receives `context.owner`. Owner and dedupe keys are arrays of strings, numbers, booleans and `null`, which Shift encodes for you. A request id and an effect key are strings of 1 to 1,024 characters.
+Any error retries while `retry.maxRetries` leaves retries. `PermanentJobError(message)` is final. `RetryableJobError(message, retryAfter?)` sets the earliest time a retry may start. An `owned: true` task receives `context.owner`. Owner and dedupe keys are arrays of strings, numbers, booleans and `null`, which Shift encodes for you. A request id, an effect key and an owner's generation are strings of 1 to 1,024 characters without a NUL character or a lone surrogate, because SQLite drivers can merge two that differ only there. Any other one is a `VALIDATION`.
 
 ## Handles
 
