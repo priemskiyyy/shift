@@ -13,7 +13,9 @@
   "files": [
     "dist",
     "README.md",
-    "LICENSE"
+    "LICENSE",
+    "skills/durable-jobs",
+    "skills/write-adapter"
   ],
   "publishConfig": {
     "access": "public"
@@ -73,6 +75,7 @@
     "durable",
     "background",
     "offline",
-    "typescript"
+    "typescript",
+    "tanstack-intent"
   ]
 }

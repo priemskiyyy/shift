@@ -201,6 +201,8 @@ export default tseslint.config(
       "docs/.vitepress/cache/**",
       "docs/.vitepress/dist/**",
       "**/.expo/**",
+      // Apps of their own, as an agent finds them.
+      "evals/*/**",
       "examples/expo/ios/**",
       "examples/expo/android/**",
       "**/metro.config.js",

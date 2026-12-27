@@ -11,6 +11,7 @@ on:
       - "CHANGELOG.md"
       - ".github/actions/setup/**"
       - ".github/workflows/packages.verify.yml"
+      - "evals/**"
       - "scripts/**"
       - "packages/**"
   push:
@@ -23,6 +24,7 @@ on:
       - "CHANGELOG.md"
       - ".github/actions/setup/**"
       - ".github/workflows/packages.verify.yml"
+      - "evals/**"
       - "scripts/**"
       - "packages/**"
 
@@ -63,6 +65,10 @@ jobs:
       # end under plain node.
       - name: Packaged consumer
         run: pnpm test:package
+
+      # The ticket for an agent can be solved with the packed package, and the app does not solve it by itself.
+      - name: Eval ticket
+        run: pnpm test:evals
 
       - name: Upload verified packages
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2

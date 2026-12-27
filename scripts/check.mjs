@@ -10,6 +10,8 @@ const CHECKS = [
   "test:any",
   "lint:prettier",
   "test:lint",
+  "lint:skills",
+  "verify:snippets",
 ];
 
 const run = (name) =>

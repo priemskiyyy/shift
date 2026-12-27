@@ -9,6 +9,8 @@ The core owns task validation, eligibility, execution, retries, ownership and ob
 - `packages/core`: the runtime, published as `@priemskiyyy/shift` with the `./mock`, `./testing` and `./adapter` subpaths.
 - `packages/react`: the React binding, which holds no logic. `packages/devtools`: a passive snapshot of the newest jobs, the scheduler and the diagnostics.
 - `packages/adapters/*`: one package per provider, published as `@priemskiyyy/shift-<name>`. Packages share nothing privately.
+- `packages/core/skills`: what a coding agent reads when it uses Shift or writes an adapter. It ships in the package through [TanStack Intent](https://tanstack.com/intent), and `_artifacts/` holds its map. `pnpm lint:skills` validates both and `pnpm verify:snippets` compiles every example. Change a skill together with the behavior it describes.
+- `evals/`: a ticket for an agent that has never seen this repository, with and without the skills. `pnpm test:evals` proves that it can be solved.
 - `examples/*`: Shift Dispatch, an Expo app with its shared domain and a Playwright tour.
 - `docs/`: the VitePress site. `scripts/`: the repository checks. `verify-lint-rules.mjs` lints probes with the real ESLint config and proves every rule, `verify-no-any.mjs` fails on a name, a type or an answer that TypeScript inferred as `any`, `mutants.mjs` lists the mistakes that a test has to notice, and `mutate.mjs` plants them, only in what Vitest loads, and fails if the tests stay green. `tools/typescript-7`: the TypeScript that runs beside the one in `package.json`.
 

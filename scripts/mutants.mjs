@@ -1014,6 +1014,13 @@ export const mutants = [
     tests: ["packages/adapters/sqlite/src/laws/orders.test.ts"],
   },
   {
+    describes: "a checkpoint does not clear the crashes before it",
+    file: "packages/core/src/utils/internal/protocol/interruptJob.ts",
+    find: "progress ? 0 : job.counts.noProgress + stall",
+    replace: "progress ? job.counts.noProgress : job.counts.noProgress + stall",
+    tests: ["packages/adapters/sqlite/src/laws/orders.test.ts"],
+  },
+  {
     describes: "a run that lost its job is not told",
     file: "packages/core/src/utils/internal/runtime/ExecutionScope.ts",
     find: '          if (result.status !== "applied") {\n            this.abort();\n          }',
