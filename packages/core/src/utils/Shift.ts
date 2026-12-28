@@ -416,6 +416,13 @@ export class Shift<in out TRegistry extends Record<string, TaskDefinition>> {
       return this.#disposing;
     }
 
+    let finish: (work: Promise<void>) => void = () => {};
+
+    // Everybody who is told below may dispose again, and gets this same promise.
+    this.#disposing = new Promise((resolve) => {
+      finish = resolve;
+    });
+
     this.background.close();
 
     for (const name in this.#tasks) {
@@ -431,10 +438,12 @@ export class Shift<in out TRegistry extends Record<string, TaskDefinition>> {
     }
 
     this.owners.close();
-    this.#disposing = this.#runner
-      .stop("all")
-      .then(() => this.#queue.close())
-      .finally(this.diagnostics.close);
+    finish(
+      this.#runner
+        .stop("all")
+        .then(() => this.#queue.close())
+        .finally(this.diagnostics.close),
+    );
     this.#queue.closeAdmission();
 
     return this.#disposing;

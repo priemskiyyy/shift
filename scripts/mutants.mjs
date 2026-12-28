@@ -1216,4 +1216,12 @@ export const mutants = [
     replace: "changes: 0",
     tests: ["packages/adapters/op-sqlite/src/opSqlite.test.ts"],
   },
+  {
+    describes: "a dispose inside of a dispose begins again",
+    file: "packages/core/src/utils/Shift.ts",
+    find: "    this.#disposing = new Promise((resolve) => {\n      finish = resolve;\n    });\n",
+    replace:
+      "    const disposing = new Promise((resolve) => {\n      finish = resolve;\n    });\n\n    queueMicrotask(() => {\n      this.#disposing = disposing;\n    });\n",
+    tests: ["packages/core/src/utils/Shift.disposal.test.ts"],
+  },
 ];

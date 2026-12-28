@@ -214,3 +214,52 @@ test("a job left leased by a graceful dispose would cost a stall strike on the n
   });
   await third.dispose();
 });
+
+test("a handler and a listener that dispose again get the promise of the first dispose, which waits for storage", async () => {
+  const runtime = createMockRuntime();
+  const again: Promise<void>[] = [];
+  let isClosed = false;
+
+  const queue = withSession((session) => {
+    const { close } = session;
+
+    session.close = async () => {
+      await session.readRevision();
+      await close();
+      isClosed = true;
+    };
+  });
+
+  const jobs = createShift({
+    runtime,
+    queue,
+    tasks: {
+      work: task({
+        run: (_input, context) =>
+          new Promise<void>((resolve) => {
+            context.signal.addEventListener("abort", () => {
+              again.push(jobs.dispose());
+              resolve();
+            });
+          }),
+      }),
+    },
+  });
+
+  const job = accepted(await jobs.task("work").enqueue());
+
+  job.subscribe(() => {
+    if (job.get().status === "disposed") {
+      again.push(jobs.dispose());
+    }
+  });
+  await jobs.start();
+  await runtime.flush();
+
+  const disposed = jobs.dispose();
+
+  expect(again).toEqual([disposed, disposed]);
+  expect(again.every((promise) => promise === disposed)).toBe(true);
+  await disposed;
+  expect(isClosed).toBe(true);
+});
