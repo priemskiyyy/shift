@@ -61,7 +61,7 @@ An invalid value throws `INVALID_CONFIGURATION`.
 
 ## Tests
 
-The adapter runs against an in-process fake of the two modules that records every registration, and a contract file type-checks the real SDK against `ExpoBackgroundTaskLike` and `ExpoTaskManagerLike`. Native device certification is pending: no iOS or Android callback has been recorded from this package. See [verification](../../../docs/verification.md).
+The adapter runs against an in-process fake of the two modules that records every registration, and a contract file type-checks the real SDK against `ExpoBackgroundTaskLike` and `ExpoTaskManagerLike`. Android began seven wakes on a Samsung Galaxy A14 by itself. On an iPhone 12 Pro only a debug trigger did so far: see [verification](../../../docs/verification.md#on-real-phones).
 
 ## License
 

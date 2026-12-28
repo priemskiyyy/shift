@@ -24,7 +24,7 @@ Do not reuse a published version. Prepare a new patch version and changelog entr
 
 ## Device evidence gate
 
-`compatibility.json` lists ten native records, all `not-run`: iOS cold start, expiration and natural wake, Android cold start, process death and natural wake, owner isolation on a device, the SQLite engine that expo-sqlite loads, the SQLite engine that op-sqlite loads, and a restored installation binding. The publish workflow refuses a stable version until each record is `verified` with an `artifact`, `device`, `os` and `date`. See [verification](docs/verification.md) for what each one must show.
+`compatibility.json` lists ten native records. Nine are `verified`, and the natural wake on iOS is `not-run`. They are iOS cold start, expiration and natural wake, Android cold start, process death and natural wake, owner isolation on a device, the SQLite engine that expo-sqlite loads, the SQLite engine that op-sqlite loads, and a restored installation binding. The publish workflow refuses a stable version until each record is `verified` with an `artifact`, `device`, `os` and `date`. See [verification](docs/verification.md) for what each one must show.
 
 Check the gate locally before tagging:
 

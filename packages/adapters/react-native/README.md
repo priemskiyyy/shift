@@ -8,7 +8,7 @@ The React Native runtime for Shift. `reactNativeRuntime` maps `AppState`, the ho
 pnpm add @priemskiyyy/shift @priemskiyyy/shift-react-native
 ```
 
-It peers on `@priemskiyyy/shift` 0.1 and, as an optional peer, on `react-native` 0.80 up to, but not including, 0.88: the package imports nothing from it. Shift was built against the versions pinned in `compatibility.json`. The `AppState` type is checked against the oldest and newest version of the range by `pnpm test:peers`; nothing has run on a device.
+It peers on `@priemskiyyy/shift` 0.1 and, as an optional peer, on `react-native` 0.80 up to, but not including, 0.88: the package imports nothing from it. Shift was built against the versions pinned in `compatibility.json`. The `AppState` type is checked against the oldest and newest version of the range by `pnpm test:peers`.
 
 ## Create a runtime
 
@@ -43,7 +43,7 @@ Pass `runtime` to `new Shift({ runtime, queue, tasks, namespace })`, with a queu
 
 ## Tests
 
-The runtime runs against an in-process fake modeled on React Native 0.86.3's `AppState`, and contract files type-check the real `AppState` against `AppStateLike`, under both the default and the `react-native-strict-api` declarations, and pin the mapping's statuses to React Native's own `AppStateStatus`. Native device certification is pending: no run on an iOS or Android device has been recorded for this package. See [verification](../../../docs/verification.md).
+The runtime runs against an in-process fake modeled on React Native 0.86.3's `AppState`, and contract files type-check the real `AppState` against `AppStateLike`, under both the default and the `react-native-strict-api` declarations, and pin the mapping's statuses to React Native's own `AppStateStatus`. It also ran on an iPhone 12 Pro and a Samsung Galaxy A14: see [verification](../../../docs/verification.md#on-real-phones).
 
 ## License
 
