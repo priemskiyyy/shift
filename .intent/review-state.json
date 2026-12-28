@@ -3,7 +3,7 @@
   "baseline": "1c7f495c738fb50a9e588f6888861fdb985b916d",
   "items": {
     "skill:packages/core/skills/durable-jobs/SKILL.md": {
-      "fingerprint": "ed3e2078d0704905231619e4e4d243dd7a4969ba83826b50a600406f374cb647",
+      "fingerprint": "5d030dd98da2362450aee4858c2aac64440f0ee18d1797bb87883eda9199a0cb",
       "snapshot": {
         "docs/lifecycle.md": "9d0552279930675456ae947239bbd8a8aeb1ec64d1a8cbf0587d33d9d72f5a4d",
         "docs/ownership.md": "7dfe1ef520835723ff87313a890b1297c72123e56e4d28b2b9ea04a79a83139a",
@@ -14,15 +14,15 @@
         "packages/core/src/types/EnqueueResult.ts": "f7579aaafdfcbbf2b7da32ad35ae930883ea7b47ac11352e067711552a90da60",
         "packages/core/src/types/SubmissionOptions.ts": "7adb91519baac62d2fc513ed70ddb62628cb920a919371ba7b3c272768b693dd",
         "packages/core/src/types/TaskContext.ts": "0a112c87fd1f71fdf56865b447ecc112c6187cbce5800847188fae2b0b6b1a4a",
-        "packages/core/src/utils/Shift.ts": "7f1aad1b7390ba6176c4efeef92a279ea34200b83dcbcf483daaa7b9af09ea0c",
+        "packages/core/src/utils/Shift.ts": "89f58171573f55f9bbc8b87eb029dd0343914e679fc3e744ac2615c439415749",
         "packages/core/src/utils/internal/owners/OwnerHandle.ts": "ac6699aebf9d72ef78a4963bfecddde5ed9609e4d3855a4ad3b3791ce69d6ff5",
         "packages/core/src/utils/task.ts": "86acc3a1031dde372c1928366fa31ac07f9b829481e0b6f82f9f8b22bbfa2556"
       },
-      "head": "2973032fe6c50d3f76e66209780627ae8ca2b16d",
+      "head": "498472a200d0562606fe2e5c6c6095b84fbc3899",
       "outcome": "no-change",
-      "reason": "dispose() closes everything else when a scheduler adapter throws in its own dispose, and rejects with that error. The skill tells to dispose at the end and says nothing about a scheduler that throws, so it is still right.",
+      "reason": "Only the place of a comment changed.",
       "evidence": [
-        "Changed: packages/core/src/utils/Shift.ts at 2973032fe6c50d3f76e66209780627ae8ca2b16d"
+        "Changed: packages/core/src/utils/Shift.ts at 498472a200d0562606fe2e5c6c6095b84fbc3899"
       ]
     },
     "skill:packages/core/skills/write-adapter/SKILL.md": {
@@ -47,7 +47,7 @@
       ]
     },
     "planning:_artifacts": {
-      "fingerprint": "8b568da30162694960fb78a4ca1c39e1bcf57b4925f3dfe78fe795dfddbb877b",
+      "fingerprint": "80e0d370fffb0252b1be1eed88a962dd662338e8cafcb2609fc38c80e0272fa8",
       "snapshot": {
         "_artifacts/domain_map.yaml": "50ffbed138db140796ccd069cce3e48fe7f8eb9166c6c0700665654c55038295",
         "_artifacts/skill_spec.md": "cb7ccb0c8f609400c4700dbd5be7bf8e0bdf1683c3615b4946af329d3494048a",
@@ -71,15 +71,15 @@
         "packages/core/src/types/ShiftRuntime.ts": "29d71cd7e05539097477badf870324377c96dfcfd144fd4e8a72aec111104013",
         "packages/core/src/types/SubmissionOptions.ts": "7adb91519baac62d2fc513ed70ddb62628cb920a919371ba7b3c272768b693dd",
         "packages/core/src/types/TaskContext.ts": "0a112c87fd1f71fdf56865b447ecc112c6187cbce5800847188fae2b0b6b1a4a",
-        "packages/core/src/utils/Shift.ts": "7f1aad1b7390ba6176c4efeef92a279ea34200b83dcbcf483daaa7b9af09ea0c",
+        "packages/core/src/utils/Shift.ts": "89f58171573f55f9bbc8b87eb029dd0343914e679fc3e744ac2615c439415749",
         "packages/core/src/utils/internal/owners/OwnerHandle.ts": "ac6699aebf9d72ef78a4963bfecddde5ed9609e4d3855a4ad3b3791ce69d6ff5",
         "packages/core/src/utils/task.ts": "86acc3a1031dde372c1928366fa31ac07f9b829481e0b6f82f9f8b22bbfa2556"
       },
-      "head": "2973032fe6c50d3f76e66209780627ae8ca2b16d",
+      "head": "498472a200d0562606fe2e5c6c6095b84fbc3899",
       "outcome": "no-change",
-      "reason": "dispose() closes everything else when a scheduler adapter throws in its own dispose, and rejects with that error. The skill tells to dispose at the end and says nothing about a scheduler that throws, so it is still right.",
+      "reason": "Only the place of a comment changed.",
       "evidence": [
-        "Changed: packages/core/src/utils/Shift.ts at 2973032fe6c50d3f76e66209780627ae8ca2b16d"
+        "Changed: packages/core/src/utils/Shift.ts at 498472a200d0562606fe2e5c6c6095b84fbc3899"
       ]
     },
     "source:packages/adapters/sqlite/src/processChild.fixture.mjs": {
