@@ -3,7 +3,6 @@ import { record } from "src/journal/record";
 import type { Wake } from "src/shift/Wake";
 import { evidenceTrigger } from "src/trigger/evidenceTrigger";
 
-/** Writes down what the wake queue looks like, and runs nothing. */
 export const readWake = async (wake: Wake): Promise<Check[]> => {
   await wake.background.inspect();
   record("background-status", wake.background.status.get());

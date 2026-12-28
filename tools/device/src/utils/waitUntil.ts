@@ -1,6 +1,5 @@
 import { pause } from "src/utils/pause";
 
-/** Resolves true once the condition holds, or false after the limit. */
 export const waitUntil = async (condition: () => boolean, limit: number) => {
   const started = performance.now();
 

@@ -3,7 +3,6 @@ import * as TaskManager from "expo-task-manager";
 import type { ExpoTaskManagerLike } from "@priemskiyyy/shift-expo-background-task";
 import { record } from "src/journal/record";
 
-/** The real module, with a journal entry before and after every callback the OS delivers. */
 export const taskManager: ExpoTaskManagerLike = {
   isTaskDefined: TaskManager.isTaskDefined,
   isTaskRegisteredAsync: TaskManager.isTaskRegisteredAsync,

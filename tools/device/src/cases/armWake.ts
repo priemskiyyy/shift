@@ -5,7 +5,6 @@ import type { Wake } from "src/shift/Wake";
 const WAKES = 48;
 const EVERY = 30;
 
-/** Turns background delivery on and leaves work for a day: one plain and one network-gated job for every half hour. */
 export const armWake = async (wake: Wake): Promise<Check[]> => {
   await wake.ready();
   await wake.background.enable();
