@@ -40,5 +40,10 @@ export const reactNativeRuntime = ({
   yieldToHost: () =>
     new Promise((resolve) => {
       setTimeout(resolve, 0);
+
+      // React Native fires timers from the frames of the screen, and Samsung's Android stops those a few seconds after the app is hidden. An idle callback needs no frame. Safari has none.
+      if ("requestIdleCallback" in globalThis) {
+        requestIdleCallback(() => resolve());
+      }
     }),
 });
