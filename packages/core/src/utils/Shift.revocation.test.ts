@@ -1,6 +1,7 @@
 import { expect, test } from "vitest";
 import { z } from "zod";
 
+import { createLossyQueue } from "src/laws/createLossyQueue.fixture";
 import { accepted } from "src/mock/accepted";
 import { createMockQueue } from "src/mock/createMockQueue";
 import { createMockRuntime } from "src/mock/createMockRuntime";
@@ -54,4 +55,45 @@ test("a revoked owner's queued job is cancelled by the next opportunity even aft
     value: { state: "cancelled" },
   });
   await current.dispose();
+});
+
+test("a handler hears that its person signed out, also when the answer was lost and another commit was told first", async () => {
+  const runtime = createMockRuntime();
+  const storage = createLossyQueue();
+  const signals: AbortSignal[] = [];
+
+  const jobs = createShift({
+    runtime,
+    queue: storage.queue,
+    tasks: {
+      own: task({
+        owned: true,
+        run: (_input, context) => {
+          signals.push(context.signal);
+
+          return new Promise<void>(() => {});
+        },
+      }),
+      work: task({ run: () => {} }),
+    },
+  });
+
+  const owner = await jobs.owners.activate({ key: ["ada"], generation: "one" });
+
+  await jobs.task("own").enqueue({ owner });
+  await jobs.start();
+  await runtime.flush();
+  expect(signals.map(({ aborted }) => aborted)).toEqual([false]);
+
+  storage.loseNext();
+
+  const revoked = owner.revoke();
+  const queued = jobs.task("work").enqueue();
+
+  await expect(revoked).rejects.toMatchObject({ code: "SUBMISSION_UNKNOWN" });
+  accepted(await queued);
+  await runtime.flush();
+
+  expect(signals.map(({ aborted }) => aborted)).toEqual([true]);
+  await jobs.dispose();
 });

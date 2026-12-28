@@ -80,6 +80,16 @@ const BEGINNINGS: Record<string, RaceAct[]> = {
     { op: "start", which: "second" },
     { op: "pass", milliseconds: 15_000 },
   ],
+  "ada works, and nobody will hear of the next commit": [
+    ...ada,
+    { op: "start", which: "first" },
+    { op: "lose" },
+  ],
+  "a handler disposes the application when it is aborted": [
+    { op: "start", which: "first" },
+    { op: "enqueue", owned: false, via: "first" },
+    { op: "inside", at: "abort", act: { op: "dispose", which: "first" } },
+  ],
   "the application is in the background and comes back": [
     ...ada,
     { op: "start", which: "first" },

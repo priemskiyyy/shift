@@ -1,4 +1,4 @@
-import type { RaceAct } from "src/laws/Race.fixture";
+import type { Place, RaceAct } from "src/laws/Race.fixture";
 
 /** What a handler does itself, before its first `await`. */
 const INSIDE: RaceAct[] = [
@@ -11,6 +11,15 @@ const INSIDE: RaceAct[] = [
   { op: "pause", via: "second" },
   { op: "hold" },
 ];
+
+/** What the application does when Shift tells it something, in the middle of whatever Shift was doing. */
+const TOLD: RaceAct[] = [
+  { op: "stop", which: "first" },
+  { op: "dispose", which: "first" },
+  { op: "sign out", via: "first" },
+];
+
+const LISTENERS: Place[] = ["abort", "diagnostic", "status", "job", "owner"];
 
 /** Whatever may happen in a race, and how often a story should have it. */
 export const RACE_ACTS: [RaceAct, number][] = [
@@ -46,5 +55,22 @@ export const RACE_ACTS: [RaceAct, number][] = [
   [{ op: "pass", milliseconds: 60_000 }, 5],
   [{ op: "jump", milliseconds: -3_600_000 }, 1],
   [{ op: "jump", milliseconds: 3_600_000 }, 1],
-  ...INSIDE.map((act): [RaceAct, number] => [{ op: "inside", act }, 1]),
+  [{ op: "lose" }, 4],
+  [
+    {
+      op: "at once",
+      acts: [
+        { op: "sign out", via: "first" },
+        { op: "enqueue", owned: false, via: "first" },
+      ],
+    },
+    2,
+  ],
+  ...INSIDE.map((act): [RaceAct, number] => [
+    { op: "inside", at: "handler", act },
+    1,
+  ]),
+  ...LISTENERS.flatMap((at) =>
+    TOLD.map((act): [RaceAct, number] => [{ op: "inside", at, act }, 1]),
+  ),
 ];

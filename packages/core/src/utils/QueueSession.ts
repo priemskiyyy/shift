@@ -416,10 +416,13 @@ export class QueueSession {
 
       return committed.result;
     } catch (error) {
-      // A lost acknowledgement may still have committed, so tell observers what the database holds.
+      // A lost acknowledgement may still have committed, so tell observers to look, also when the commit after it told of this revision first.
       if (error instanceof ShiftError && error.code === "SUBMISSION_UNKNOWN") {
         await this.readRevision().then(
-          (revision) => this.#publish(revision, UNKNOWN_CHANGE),
+          (revision) => {
+            this.#revision = revision;
+            this.#tell(UNKNOWN_CHANGE);
+          },
           () => {},
         );
       }
@@ -434,7 +437,10 @@ export class QueueSession {
     }
 
     this.#revision = revision;
+    this.#tell(change);
+  };
 
+  #tell = (change: QueueChange) => {
     for (const observer of [...this.#observers]) {
       isolate(() => observer.notify(change));
     }

@@ -137,7 +137,7 @@ export const mutants = [
   {
     describes: "observers hear nothing after a lost commit acknowledgement",
     file: "packages/core/src/utils/QueueSession.ts",
-    find: "await this.readRevision().then(\n          (revision) => this.#publish(revision, UNKNOWN_CHANGE),\n          () => {},\n        );",
+    find: "this.#tell(UNKNOWN_CHANGE);",
     replace: "",
     tests: ["packages/adapters/sqlite/src/sqlite.failure.test.ts"],
   },
@@ -1223,5 +1223,16 @@ export const mutants = [
     replace:
       "    const disposing = new Promise((resolve) => {\n      finish = resolve;\n    });\n\n    queueMicrotask(() => {\n      this.#disposing = disposing;\n    });\n",
     tests: ["packages/core/src/utils/Shift.disposal.test.ts"],
+  },
+  {
+    describes:
+      "a commit whose answer was lost is not told when another one was told first",
+    file: "packages/core/src/utils/QueueSession.ts",
+    find: "this.#revision = revision;\n            this.#tell(UNKNOWN_CHANGE);",
+    replace: "this.#publish(revision, UNKNOWN_CHANGE);",
+    tests: [
+      "packages/core/src/utils/Shift.revocation.test.ts",
+      "packages/core/src/laws/orders.test.ts",
+    ],
   },
 ];
