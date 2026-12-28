@@ -1210,6 +1210,13 @@ export const mutants = [
     ],
   },
   {
+    describes: "the journal trusts a version that another library reports",
+    file: "packages/adapters/sqlite/src/utils/applyConnectionSettings.ts",
+    find: "isWalSafe(source)",
+    replace: "isWalSafe(version)",
+    tests: ["packages/adapters/sqlite/src/sqlite.journal.test.ts"],
+  },
+  {
     describes: "op-sqlite does not say how many rows changed",
     file: "packages/adapters/op-sqlite/src/utils/createSqliteDatabase.ts",
     find: "changes: result.rowsAffected",

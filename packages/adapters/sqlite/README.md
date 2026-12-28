@@ -33,7 +33,7 @@ export const queue = sqlite({
 | `kind` | `string`                        | The adapter kind in diagnostics and `jobs.storage.kind`, such as `"expo-sqlite"` |
 | `open` | `() => Promise<SqliteDatabase>` | Opens one new dedicated connection each time it is called                        |
 
-There is nothing else to set. The engine reads the SQLite version it loaded and picks the journal: WAL only on a SQLite with the WAL reset fix, DELETE otherwise, always with full synchronous writes. `jobs.storage.facts` reports what it chose (SQLite `version`, `source`, `journal` and `synchronous` level) once storage is open. See [storage and recovery](../../../docs/storage.md).
+There is nothing else to set. The engine reads the source id of the SQLite it loaded and picks the journal: WAL only on a SQLite with the WAL reset fix, DELETE otherwise, always with full synchronous writes. `jobs.storage.facts` reports what it chose (SQLite `version`, `source`, `journal` and `synchronous` level) once storage is open. See [storage and recovery](../../../docs/storage.md).
 
 ## Behavior
 

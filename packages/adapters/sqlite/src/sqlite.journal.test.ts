@@ -4,7 +4,12 @@ import { join } from "node:path";
 import { expect, test } from "vitest";
 
 import type { NodeSqliteSdk } from "src/fakeNodeSqlite.fixture";
-import { nodeSqliteQueue, walSqlite } from "src/fakeNodeSqlite.fixture";
+import {
+  nodeSqlite,
+  nodeSqliteQueue,
+  walSqlite,
+  withSqliteEngine,
+} from "src/fakeNodeSqlite.fixture";
 
 const request = {
   namespace: "journal",
@@ -101,3 +106,30 @@ test("a journal switch that never succeeds gives up after three attempts with th
     ).rejects.toThrow("database is locked");
     expect(attempts()).toBe(3);
   }));
+
+test("the journal follows the code that runs, not a version that another library in the app put in its place", async () => {
+  // Seen on an iPhone: expo-sqlite 57 and op-sqlite 18 in one app share the symbol `sqlite3_version`, and the linker keeps one of the two.
+  for (const { engine, journal } of [
+    {
+      engine: { version: "3.50.3", source: "2026-07-24 19:02:57 bf7c7f30" },
+      journal: "wal",
+    },
+    {
+      engine: { version: "3.53.4", source: "2025-07-17 13:25:10 3ce993b8" },
+      journal: "delete",
+    },
+  ]) {
+    await database(async (path) => {
+      const session = await nodeSqliteQueue({
+        sdk: withSqliteEngine(nodeSqlite, engine),
+        database: { name: path },
+      }).open(request);
+
+      try {
+        expect(session.facts).toMatchObject({ ...engine, journal });
+      } finally {
+        await session.close();
+      }
+    });
+  }
+});

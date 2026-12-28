@@ -107,6 +107,6 @@ The mistakes in `scripts/mutants.mjs` remove guards such as the fence check, the
 
 Expo shares one worker across tasks, so a registration is not isolated by a JavaScript task name and intervals are hints. The scheduler adapter inspects the actual registration after native calls. See [Expo BackgroundTask](https://docs.expo.dev/versions/latest/sdk/background-task/).
 
-SQLite commands run over an owned connection with explicit write transactions. The journal depends on the engine's version and the WAL reset fix, including two specific backports. See [SQLite WAL](https://sqlite.org/wal.html).
+SQLite commands run over an owned connection with explicit write transactions. The journal depends on whether the engine's source id is as new as the WAL reset fix, including two specific backports. The version is not asked, because on iOS it can be another library's. See [SQLite WAL](https://sqlite.org/wal.html).
 
 A type check against an SDK, a desktop SQLite run, a debug trigger, a cold device launch and a naturally observed wake are different levels of evidence. A stable release needs the recorded device matrix, and no local suite supplies it: see [verification](../verification.md).

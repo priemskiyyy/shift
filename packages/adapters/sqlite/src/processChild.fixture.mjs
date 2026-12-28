@@ -68,10 +68,9 @@ const open = async () => {
     getFirstAsync: async (sql, parameters = []) => {
       // The journal follows the reported engine version, as on a device.
       if (sql.startsWith("SELECT sqlite_version()")) {
-        return {
-          version: journal === "wal" ? "3.53.4" : "3.50.3",
-          source: "child",
-        };
+        return journal === "wal"
+          ? { version: "3.53.4", source: "2026-07-24 19:02:57 child" }
+          : { version: "3.50.3", source: "2025-07-17 13:25:10 child" };
       }
 
       return database.prepare(sql).get(...parameters) ?? null;
