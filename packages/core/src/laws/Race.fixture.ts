@@ -642,6 +642,12 @@ export class Race {
     watch(
       ask(owner.revoke()).then((next) => {
         this.#noteChange(via, ada.generation, next);
+
+        // The answer that was lost can be the one to the opening of storage, and then nobody signed out.
+        if (next.state !== "revoked") {
+          return;
+        }
+
         this.#signedOut.add(ada.generation);
         // Only a sign-out that worked makes room for the next one who signs in.
         this.#generation = this.#signedOut.size + 1;
