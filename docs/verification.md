@@ -45,7 +45,7 @@ The workspace installs one version of each SDK, so the contracts above only spea
 
 ## Native matrix
 
-`compatibility.json` records the exact SDK versions Shift was built against and one record for each required native case. Nine are `verified`, and `ios-natural-wake` is `not-run`. A record names the journal of the run, and `trigger` says whether a debug trigger or the operating system itself began the wake.
+`compatibility.json` records the exact SDK versions Shift was built against and one record for each required native case. All ten are `verified`. A record names the journal of the run, and `trigger` says whether a debug trigger or the operating system itself began the wake.
 
 Before a stable release, each of these needs a record with `status: "verified"`, and an `artifact`, `device`, `os` and `date`:
 
@@ -71,14 +71,14 @@ Also exercise unavailable and restricted registration, whether iOS still holds a
 On 28 December 2026 a private app, [`tools/device`](https://github.com/priemskiyyy/shift/tree/main/tools/device), ran the native cases as release builds on an iPhone 12 Pro with iOS 18.3 and on a Samsung Galaxy A14 with Android 15:
 
 - **Engines.** `expo-sqlite` loaded SQLite 3.50.3 with the DELETE journal, and `op-sqlite` loaded 3.53.4 with WAL. In one iOS app with both, `op-sqlite` first got the wrong journal. That is fixed in `shift-sqlite` 0.1.0-rc.1, and the fix was run on the same iPhone.
-- **A killed process.** A job of 20 steps was killed in the middle on both phones. After about 70 seconds it went on from its checkpoint, repeated no step, and counted one interruption.
-- **Owners and a restored database.** Both cases passed on both phones.
-- **Wakes on Android.** The operating system began seven. Five started a new process, ran the due jobs in one or two seconds and ended. Two came while the app was open and hidden, ran one job each and hung. That is fixed in `shift-react-native` 0.1.0-rc.1: after it, 14 forced wakes in one hidden process all ended. [What still needs a timer](expo.md#the-backgroundtask-scheduler) does not work there.
-- **Wakes on iOS.** Only with Apple's debug trigger so far. A cold launch ran its jobs without a mounted view. When the trigger said that the time was up, JavaScript heard nothing, as read in the source of Expo. The soft budget ended the callback, and the queue finished both jobs later.
+- **A killed process.** A job of 20 steps was killed in the middle on both phones. About a minute after its last step the next process went on from its checkpoint, repeated no step, and counted one interruption.
+- **Owners and the installation binding.** Both cases passed on both phones. The database was not moved from one phone to another: the case opens the same file with another installation identity.
+- **Wakes on Android.** The operating system began eight. Five started a new process, ran the due jobs in one or two seconds and ended. Two came while the app was open and hidden, ran one job each and hung. That is fixed in `shift-react-native` 0.1.0-rc.1: with it, the eighth found the app hidden for 17 minutes, ran four jobs and ended after 1.2 seconds. 14 forced wakes without a due job ended in one hidden process too. [What still needs a timer](expo.md#the-backgroundtask-scheduler) does not work there.
+- **Wakes on iOS.** The operating system began two, each about 16 minutes after the last launch, on a charger. One found the app hidden, ran four jobs, two of them gated by the network, and ended after 0.2 seconds. One came while the app was open in front. A cold launch was only seen with Apple's debug trigger: its jobs ran right after the view was mounted. When the trigger said that the time was up, JavaScript heard nothing, as read in the source of Expo. The soft budget ended the callback, and the queue finished both jobs later.
 
 ## What was never run
 
-- No wake that iOS began by itself. The case is armed and waits for a night on a charger.
+- No wake that iOS began by itself for an app whose process was gone.
 - No other phone, and no other version of iOS or Android.
 - Background delivery frequency, battery behavior and memory use are not measured.
 - The Expo example is bundled for iOS and Android and run in a browser. The phones ran `tools/device`, not the example.

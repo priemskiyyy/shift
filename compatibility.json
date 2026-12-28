@@ -37,7 +37,12 @@
     },
     {
       "id": "ios-natural-wake",
-      "status": "not-run"
+      "status": "verified",
+      "artifact": "tools/device/evidence/iphone-12-pro.jsonl",
+      "device": "iPhone 12 Pro",
+      "os": "iOS 18.3",
+      "date": "2026-12-28",
+      "trigger": "natural"
     },
     {
       "id": "android-cold-start",
