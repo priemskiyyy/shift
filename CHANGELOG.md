@@ -6,7 +6,7 @@
 
 ## @priemskiyyy/shift-sqlite 0.1.0-rc.1 - Unreleased
 
-- The journal follows `sqlite_source_id()` instead of `sqlite_version()`. In an iOS app with both `expo-sqlite` 57 and `op-sqlite` 18, both libraries report one version, because they share the symbol `sqlite3_version` and the linker keeps one. Before, `op-sqlite` was taken for SQLite 3.50.3 there: it got DELETE, and a WAL database that it had written itself was refused with `UNSUPPORTED_VERSION`. With the libraries linked the other way round, an engine without the WAL reset fix would have got WAL. Seen on an iPhone 12 Pro with iOS 18.3. `jobs.storage.facts.version` still says what SQLite answers.
+- The journal follows `sqlite_source_id()` instead of `sqlite_version()`. In an iOS app with both `expo-sqlite` 57 and `op-sqlite` 18, both libraries report one version, because they share the symbol `sqlite3_version` and the linker keeps one. Before, `op-sqlite` was taken for SQLite 3.50.3 there: it got DELETE, and a WAL database that it had written itself was refused with `UNSUPPORTED_VERSION`. With the libraries linked the other way round, an engine without the WAL reset fix got WAL. A queue that `expo-sqlite` wrote so with `0.1.0-rc.0` is refused now, as every WAL database is on such an engine: `op-sqlite` still opens it. Seen on an iPhone 12 Pro with iOS 18.3. `jobs.storage.facts.version` still says what SQLite answers.
 
 ## @priemskiyyy/shift 0.1.0-rc.0 - 2026-12-28
 

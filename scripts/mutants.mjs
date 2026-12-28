@@ -1224,6 +1224,13 @@ export const mutants = [
     tests: ["packages/adapters/sqlite/src/sqlite.journal.test.ts"],
   },
   {
+    describes: "an engine that is not SQLite counts as repaired",
+    file: "packages/adapters/sqlite/src/utils/isWalSafe.ts",
+    find: "[\\da-f]{60}",
+    replace: "[\\da-f]{40}",
+    tests: ["packages/adapters/sqlite/src/utils/isWalSafe.test.ts"],
+  },
+  {
     describes: "op-sqlite does not say how many rows changed",
     file: "packages/adapters/op-sqlite/src/utils/createSqliteDatabase.ts",
     find: "changes: result.rowsAffected",

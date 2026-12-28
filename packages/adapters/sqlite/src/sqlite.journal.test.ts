@@ -111,11 +111,19 @@ test("the journal follows the code that runs, not a version that another library
   // Seen on an iPhone: expo-sqlite 57 and op-sqlite 18 in one app share the symbol `sqlite3_version`, and the linker keeps one of the two.
   for (const { engine, journal } of [
     {
-      engine: { version: "3.50.3", source: "2026-07-24 19:02:57 bf7c7f30" },
+      engine: {
+        version: "3.50.3",
+        source:
+          "2026-07-24 19:02:57 bf7c7f30031888f4e796e429ab3978879485813aaca6f641c7b33e4e09459bcc",
+      },
       journal: "wal",
     },
     {
-      engine: { version: "3.53.4", source: "2025-07-17 13:25:10 3ce993b8" },
+      engine: {
+        version: "3.53.4",
+        source:
+          "2025-07-17 13:25:10 3ce993b8657d6d9deda380a93cdd6404a8c8ba1b185b2bc423703e41ae5f2543",
+      },
       journal: "delete",
     },
   ]) {

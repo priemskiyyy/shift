@@ -5,9 +5,15 @@
 const WAL_RESET_FIX = "2026-03-05";
 
 /**
+ * A day, a time and the SHA3-256 of the code, whose end a maker of a changed
+ * build replaces. Turso, a rewrite, puts the day of its build and a Git commit.
+ */
+const SQLITE_SOURCE = /^\d{4}-\d{2}-\d{2} [\d:]{8} [\da-f]{60}/;
+
+/**
  * Asks `sqlite_source_id()`, which begins with the day of the code, and not the
  * version. In an iOS app with expo-sqlite and op-sqlite both libraries report
  * the version of one of them, so an engine without the fix can look repaired.
  */
 export const isWalSafe = (source: string): boolean =>
-  /^\d{4}-\d{2}-\d{2} /.test(source) && source >= WAL_RESET_FIX;
+  SQLITE_SOURCE.test(source) && source >= WAL_RESET_FIX;

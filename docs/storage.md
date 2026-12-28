@@ -70,7 +70,7 @@ const queue = opSqlite({
 
 The engine picks a journal from `sqlite_source_id()`, which begins with the day of the SQLite code that runs. In an iOS app that has both `expo-sqlite` and `op-sqlite`, `version` can be the other library's: the two share one symbol, and the linker keeps one. `source` is always the engine's own.
 
-- It selects WAL only for a SQLite release that contains the WAL reset fix: 3.44.6 or later on the 3.44 branch, 3.50.7 or later on 3.50, 3.51.3 or later on 3.51, and any later 3.x. Their code is from 5 March 2026 or later, and an engine with older code, or with a source id that names no day, gets DELETE.
+- It selects WAL only for a SQLite release that contains the WAL reset fix: 3.44.6 or later on the 3.44 branch, 3.50.7 or later on 3.50, 3.51.3 or later on 3.51, and any later 3.x. Their code is from 5 March 2026 or later. An engine with older code gets DELETE, and so does one whose source id is not that of SQLite, such as Turso, which names the day of its build.
 - An existing WAL database on an engine without the fix is refused with `UNSUPPORTED_VERSION`. There is no automatic live downgrade: that needs an application-controlled exclusive migration.
 - Synchronous is always full: `synchronous = FULL` (2) under WAL, and `EXTRA` (3) under DELETE. There is no setting that trades commits for speed.
 - Several connections opening a fresh file at once all succeed. Switching the journal needs exclusive access. SQLite's busy timeout waits for an open reader, up to three seconds, but not for another connection that is switching, so a connection that loses that race accepts the journal the winner set.
