@@ -1,0 +1,13 @@
+{
+  "expo": {
+    "name": "Shift Evidence",
+    "slug": "shift-evidence",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "scheme": "shift-evidence",
+    "userInterfaceStyle": "automatic",
+    "ios": { "bundleIdentifier": "dev.priemskiyyy.shift.evidence" },
+    "android": { "package": "dev.priemskiyyy.shift.evidence" },
+    "plugins": ["expo-background-task", "expo-sqlite"]
+  }
+}

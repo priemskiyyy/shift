@@ -315,6 +315,70 @@ importers:
         specifier: 19.2.3
         version: 19.2.3(react@19.2.3)
 
+  tools/device:
+    dependencies:
+      '@op-engineering/op-sqlite':
+        specifier: 18.2.5
+        version: 18.2.5(react-native@0.86.3(@babel/core@7.29.7)(@types/react@19.2.17)(react@19.2.3))(react@19.2.3)
+      '@priemskiyyy/shift':
+        specifier: workspace:*
+        version: link:../../packages/core
+      '@priemskiyyy/shift-expo-background-task':
+        specifier: workspace:*
+        version: link:../../packages/adapters/expo-background-task
+      '@priemskiyyy/shift-expo-sqlite':
+        specifier: workspace:*
+        version: link:../../packages/adapters/expo-sqlite
+      '@priemskiyyy/shift-netinfo':
+        specifier: workspace:*
+        version: link:../../packages/adapters/netinfo
+      '@priemskiyyy/shift-op-sqlite':
+        specifier: workspace:*
+        version: link:../../packages/adapters/op-sqlite
+      '@priemskiyyy/shift-react-native':
+        specifier: workspace:*
+        version: link:../../packages/adapters/react-native
+      '@priemskiyyy/shift-sqlite':
+        specifier: workspace:*
+        version: link:../../packages/adapters/sqlite
+      '@react-native-community/netinfo':
+        specifier: 12.0.1
+        version: 12.0.1(react-native@0.86.3(@babel/core@7.29.7)(@types/react@19.2.17)(react@19.2.3))(react@19.2.3)
+      expo:
+        specifier: 57.0.23
+        version: 57.0.23(@babel/core@7.29.7)(@expo/dom-webview@57.0.1)(react-dom@19.2.3(react@19.2.3))(react-native-web@0.21.3(react-dom@19.2.3(react@19.2.3))(react@19.2.3))(react-native@0.86.3(@babel/core@7.29.7)(@types/react@19.2.17)(react@19.2.3))(react@19.2.3)(typescript@6.0.3)
+      expo-background-task:
+        specifier: 57.0.21
+        version: 57.0.21(expo@57.0.23)(react-native@0.86.3(@babel/core@7.29.7)(@types/react@19.2.17)(react@19.2.3))
+      expo-crypto:
+        specifier: 57.0.3
+        version: 57.0.3(expo@57.0.23)
+      expo-file-system:
+        specifier: 57.0.7
+        version: 57.0.7(expo@57.0.23)(react-native@0.86.3(@babel/core@7.29.7)(@types/react@19.2.17)(react@19.2.3))
+      expo-sqlite:
+        specifier: 57.0.3
+        version: 57.0.3(expo@57.0.23)(react-native@0.86.3(@babel/core@7.29.7)(@types/react@19.2.17)(react@19.2.3))(react@19.2.3)
+      expo-task-manager:
+        specifier: 57.0.23
+        version: 57.0.23(expo@57.0.23)(react-native@0.86.3(@babel/core@7.29.7)(@types/react@19.2.17)(react@19.2.3))
+      react:
+        specifier: 19.2.3
+        version: 19.2.3
+      react-native:
+        specifier: 0.86.3
+        version: 0.86.3(@babel/core@7.29.7)(@types/react@19.2.17)(react@19.2.3)
+      zod:
+        specifier: 4.6.7
+        version: 4.6.7
+    devDependencies:
+      '@types/react':
+        specifier: 19.2.17
+        version: 19.2.17
+      typescript:
+        specifier: 6.0.3
+        version: 6.0.3
+
   tools/typescript-7:
     devDependencies:
       typescript:
