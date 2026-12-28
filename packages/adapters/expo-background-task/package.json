@@ -1,6 +1,6 @@
 {
   "name": "@priemskiyyy/shift-expo-background-task",
-  "version": "0.1.0",
+  "version": "0.1.0-rc.0",
   "description": "Expo BackgroundTask for Shift: OS-scheduled wakes through one namespace-owned task, over the expo-background-task and expo-task-manager you pass in.",
   "type": "module",
   "license": "MIT",

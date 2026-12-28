@@ -1,6 +1,6 @@
 {
   "name": "@priemskiyyy/shift-netinfo",
-  "version": "0.1.0",
+  "version": "0.1.0-rc.0",
   "description": "NetInfo for Shift: network evidence over the @react-native-community/netinfo you pass in, with unknown kept unknown.",
   "type": "module",
   "license": "MIT",

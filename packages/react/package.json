@@ -1,6 +1,6 @@
 {
   "name": "@priemskiyyy/shift-react",
-  "version": "0.1.0",
+  "version": "0.1.0-rc.0",
   "description": "Passive React hooks and selectors for Shift jobs.",
   "type": "module",
   "license": "MIT",

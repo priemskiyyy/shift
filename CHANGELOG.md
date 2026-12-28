@@ -1,21 +1,6 @@
 # Changelog
 
-## Unreleased
-
-- `@priemskiyyy/shift-expo-background-task` needs `expo-task-manager` 57.0.23 or later within 57. In earlier versions JavaScript timers stand still during an Android wake on React Native 0.86, and Shift's budget is a timer. Read in the source, not run on a device.
-- The docs say that iOS begins the wait for a wake again at every launch, so an app that is opened more often than its `interval` may never be woken.
-- A request id, an effect key, an owner's generation and a name with a NUL character are refused, with the errors that other wrong ones get. `expo-sqlite` cuts a text there on iOS, so two ids that begin alike would become one job. Read in the source, not run on a device.
-- A task's `retry`, `timeout` and `constraints` are no part of a request any more, so an update that changes them does not turn the same `request.id` into a `SUBMISSION_CONFLICT`. A stored job keeps the ones it was enqueued with until a new `version` migrates it. `priority` is an enqueue option and still counts.
-- A job that ran while the phone slept for longer than its lease is no longer blamed for it. An interrupted run may give its job back after the lease ended as long as nobody else took it, so leaving the foreground never counts as a stall.
-- A clock that was set back far no longer lets a dead process hold the queue until the old time comes again. Its lease ends 60 seconds after the next opportunity, and a living process keeps its job.
-- An opportunity passes over the jobs of a paused owner instead of trying each one. A backlog of 1,000 or more of them no longer uses up a pass before it reaches the work of others. `QueueTransaction.jobs.candidates` leaves these jobs out, and the shared conformance tests check it.
-- `background.refresh()` takes over registration options that an application update changed, such as `interval`. Before, wakes serviced nothing until `enable()` was called again. It never enables what `disable()` turned off.
-- The docs name more limits: how few jobs an opportunity reaches behind a long backlog that cannot run, what a report leaves out when an opportunity is cut short, that storage which hangs looks like time that ran out, that a job which yields past its `expires` ends as `expired`, that a namespace created with `installation.identity: null` claims nothing before `verify()`, and that NetInfo can answer with an old state.
-- A handler hears that its person signed out, was paused or came back, and that its job was cancelled, also when storage lost its answer to that commit and another commit was told first. Before, it went on until its next heartbeat, up to 15 seconds later. It could save and settle nothing in that time.
-- A handler or a listener that calls `dispose()` while `dispose()` tells it so gets the same promise. Before, a second disposal began, and the first one resolved while storage was still closing.
-- `dispose()` closes everything else when the `dispose` of a scheduler adapter of your own throws, and its promise rejects with that error. Before, it threw at once, and the running jobs and the storage stayed open.
-
-## @priemskiyyy/shift 0.1.0 - 2026-10-03
+## @priemskiyyy/shift 0.1.0-rc.0 - 2026-12-28
 
 - First release. `Shift` stores typed jobs in a queue, runs their handlers when the host grants an opportunity, and survives restarts with a durable queue adapter.
 - Tasks are declared with `task()` and identified by their registry key. `version` defaults to 1, `migrations` upgrade stored jobs, and `input`, `output` and `checkpoint` accept any Standard Schema validator. Persisted data is plain JSON, and a schema's output type never changes what is stored.
@@ -29,20 +14,32 @@
 - Entry points: the root, `./mock` (`createMockRuntime`, `createMockScheduler`, `createMockQueue`, `accepted`, and the `MockRuntime` type), `./testing` (`testQueueAdapter`, `testNetworkProvider`, `createSubmission`) and `./adapter`, the storage protocol for queue adapter authors, with `ValueStore`, `SerialQueue` and the persisted schemas. A queue adapter supplies a `QueueDatabase` and ends its `open` with `QueueSession.open`, which creates the namespace record, applies new limits, refuses a changed binding requirement and publishes change hints once for every adapter.
 - A Shift is only itself: one with other tasks is refused where a certain Shift is asked for, on TypeScript 5.8 to 7.
 - There is no recurrence, exact wake schedule, transactional outbox or exactly-once remote execution. Native device certification is pending: see `compatibility.json`.
+- `@priemskiyyy/shift-expo-background-task` needs `expo-task-manager` 57.0.23 or later within 57. In earlier versions JavaScript timers stand still during an Android wake on React Native 0.86, and Shift's budget is a timer. Read in the source, not run on a device.
+- The docs say that iOS begins the wait for a wake again at every launch, so an app that is opened more often than its `interval` may never be woken.
+- A request id, an effect key, an owner's generation and a name with a NUL character are refused, with the errors that other wrong ones get. `expo-sqlite` cuts a text there on iOS, so two ids that begin alike would become one job. Read in the source, not run on a device.
+- A task's `retry`, `timeout` and `constraints` are no part of a request any more, so an update that changes them does not turn the same `request.id` into a `SUBMISSION_CONFLICT`. A stored job keeps the ones it was enqueued with until a new `version` migrates it. `priority` is an enqueue option and still counts.
+- A job that ran while the phone slept for longer than its lease is no longer blamed for it. An interrupted run may give its job back after the lease ended as long as nobody else took it, so leaving the foreground never counts as a stall.
+- A clock that was set back far no longer lets a dead process hold the queue until the old time comes again. Its lease ends 60 seconds after the next opportunity, and a living process keeps its job.
+- An opportunity passes over the jobs of a paused owner instead of trying each one. A backlog of 1,000 or more of them no longer uses up a pass before it reaches the work of others. `QueueTransaction.jobs.candidates` leaves these jobs out, and the shared conformance tests check it.
+- `background.refresh()` takes over registration options that an application update changed, such as `interval`. Before, wakes serviced nothing until `enable()` was called again. It never enables what `disable()` turned off.
+- The docs name more limits: how few jobs an opportunity reaches behind a long backlog that cannot run, what a report leaves out when an opportunity is cut short, that storage which hangs looks like time that ran out, that a job which yields past its `expires` ends as `expired`, that a namespace created with `installation.identity: null` claims nothing before `verify()`, and that NetInfo can answer with an old state.
+- A handler hears that its person signed out, was paused or came back, and that its job was cancelled, also when storage lost its answer to that commit and another commit was told first. Before, it went on until its next heartbeat, up to 15 seconds later. It could save and settle nothing in that time.
+- A handler or a listener that calls `dispose()` while `dispose()` tells it so gets the same promise. Before, a second disposal began, and the first one resolved while storage was still closing.
+- `dispose()` closes everything else when the `dispose` of a scheduler adapter of your own throws, and its promise rejects with that error. Before, it threw at once, and the running jobs and the storage stayed open.
 
-## @priemskiyyy/shift-react 0.1.0 - 2026-10-03
+## @priemskiyyy/shift-react 0.1.0-rc.0 - 2026-12-28
 
 - First release. `ShiftProvider`, `useShift`, `useJob`, `useJobs`, `useShiftStatus` and `useObservable`, typed through the `Register` interface, with the `RegisteredShift` and `ShiftProviderProps` types. `useObservable` reads any Shift observable, such as `jobs.background.status` or a devtools inspector.
 - Hooks observe and never start work. The provider owns no lifetime: it never starts, stops or disposes the Shift.
 - Requires `@priemskiyyy/shift` 0.1.
 
-## @priemskiyyy/shift-devtools 0.1.0 - 2026-10-03
+## @priemskiyyy/shift-devtools 0.1.0-rc.0 - 2026-12-28
 
 - First release. `devtools(jobs)` returns a passive, frozen snapshot model of the newest 50 jobs, the scheduler's last report and recent diagnostics, with no payloads or effect keys.
 - It has no UI and no controls, and attaches to the Shift only while observed. Its snapshot is frozen from the start, keeps its identity while nothing changes, reports the error of a pruned failed job and copies queue errors without their `cause`.
 - Requires `@priemskiyyy/shift` 0.1.
 
-## @priemskiyyy/shift-sqlite 0.1.0 - 2026-10-03
+## @priemskiyyy/shift-sqlite 0.1.0-rc.0 - 2026-12-28
 
 - First release. `sqlite` is the durable queue engine over one dedicated SQLite connection supplied by a driver mapping. It owns, uses and closes that connection.
 - Commands run in `BEGIN IMMEDIATE` transactions after `PRAGMA busy_timeout = 3000`, with no retry loop above it. A failure keeps the driver error as its `cause`, and a failed `COMMIT` that rolls back cleanly is a definite `QUEUE_IO`. Connections that open a fresh file at once all succeed. A lost commit acknowledgement becomes an unknown submission, and a replacement connection never overwrites limits another session stored. Corrupt or future-protocol rows are preserved and skipped without shortening a page, and a damaged namespace record fails with `PROTOCOL`.
@@ -50,30 +47,30 @@
 - The engine passes the shared queue conformance suite on desktop `node:sqlite`. It has not run in a device build.
 - Requires `@priemskiyyy/shift` 0.1.
 
-## @priemskiyyy/shift-expo-sqlite 0.1.0 - 2026-10-03
+## @priemskiyyy/shift-expo-sqlite 0.1.0-rc.0 - 2026-12-28
 
 - First release. `expoSqlite` maps `expo-sqlite` onto the SQLite engine and opens a new dedicated connection for every session, with `database.directory` support.
 - The pinned `expo-sqlite` bundles a SQLite that predates the WAL reset fix, so the engine selects DELETE on it.
 - Requires `@priemskiyyy/shift` 0.1 and `@priemskiyyy/shift-sqlite` 0.1. Not run on a device.
 
-## @priemskiyyy/shift-op-sqlite 0.1.0 - 2026-10-03
+## @priemskiyyy/shift-op-sqlite 0.1.0-rc.0 - 2026-12-28
 
 - First release. `opSqlite` maps `@op-engineering/op-sqlite` onto the SQLite engine, with `database.location` support. Its bundled SQLite contains the WAL reset fix, so the engine selects WAL.
 - Only text, numbers and `null` cross the boundary, and any other value fails with `PROTOCOL`.
 - Requires `@priemskiyyy/shift` 0.1 and `@priemskiyyy/shift-sqlite` 0.1. Not run on a device.
 
-## @priemskiyyy/shift-expo-background-task 0.1.0 - 2026-10-03
+## @priemskiyyy/shift-expo-background-task 0.1.0-rc.0 - 2026-12-28
 
 - First release. `expoBackgroundTask` defines one namespace-owned TaskManager trampoline and observes its registration, with an `interval` option and a 20 second soft budget. Pass the `expo-background-task` module as `sdk`, the `expo-task-manager` module as `taskManager` and `Platform.OS` as `platform`.
 - It unregisters and re-registers only its own task, and reports availability and registration facts without a promised delivery time. Its observation always reports `expiration: "soft-only"`, because the pinned Expo SDK never emits the iOS expiration event, and a callback gives storage five seconds to open.
 - Requires `@priemskiyyy/shift` 0.1. No iOS or Android callback has been recorded.
 
-## @priemskiyyy/shift-react-native 0.1.0 - 2026-10-03
+## @priemskiyyy/shift-react-native 0.1.0-rc.0 - 2026-12-28
 
 - First release. `reactNativeRuntime` supplies `AppState`, clocks, timers, randomness and abort controllers. Each `AppState` status has one mapping, and anything else, `extension` among it, is `"unknown"`. An `AppState` that is not available is `"unknown"` and is never subscribed to.
 - Requires `@priemskiyyy/shift` 0.1. Not run on a device.
 
-## @priemskiyyy/shift-netinfo 0.1.0 - 2026-10-03
+## @priemskiyyy/shift-netinfo 0.1.0-rc.0 - 2026-12-28
 
 - First release. `netInfo` returns a `NetworkProvider` over the NetInfo module you pass in. Pass `Platform.OS` as `platform`: only Android reads NetInfo's expense flag as the system's metering answer, so on iOS and the web a link that is not expensive is `unmetered: "unknown"`.
 - Only NetInfo's explicit `none` is offline. Unknown reachability and a metering flag a native module omits stay unknown. `reachability: "ignore"` trusts the link state alone, which is what a cold iOS wake needs because it has no reachability verdict yet.
