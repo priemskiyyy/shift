@@ -1,31 +1,13 @@
-/** SQLite's WAL reset fix includes two specific backport branches. */
-export const isWalSafe = (version: string): boolean => {
-  const match = /^(\d+)\.(\d+)\.(\d+)$/.exec(version);
+/**
+ * The day SQLite put its WAL reset fix on its two backport branches, two days
+ * after the trunk. No release built since then lacks it: 3.44.6, 3.50.7, 3.51.3.
+ */
+const WAL_RESET_FIX = "2026-03-05";
 
-  if (match === null) {
-    return false;
-  }
-
-  const [, majorText = "", minorText = "", patchText = ""] = match;
-  const major = Number.parseInt(majorText, 10);
-  const minor = Number.parseInt(minorText, 10);
-  const patch = Number.parseInt(patchText, 10);
-
-  if (major !== 3) {
-    return false;
-  }
-
-  if (minor === 44) {
-    return patch >= 6;
-  }
-
-  if (minor === 50) {
-    return patch >= 7;
-  }
-
-  if (minor === 51) {
-    return patch >= 3;
-  }
-
-  return minor > 51;
-};
+/**
+ * Asks `sqlite_source_id()`, which begins with the day of the code, and not the
+ * version. In an iOS app with expo-sqlite and op-sqlite both libraries report
+ * the version of one of them, so an engine without the fix can look repaired.
+ */
+export const isWalSafe = (source: string): boolean =>
+  /^\d{4}-\d{2}-\d{2} /.test(source) && source >= WAL_RESET_FIX;

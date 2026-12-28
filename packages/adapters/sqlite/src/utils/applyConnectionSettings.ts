@@ -69,7 +69,7 @@ export const applyConnectionSettings = async (
     "journal_mode",
   ).toLowerCase();
 
-  const safe = isWalSafe(version);
+  const safe = isWalSafe(source);
 
   if (currentJournal === "wal" && !safe) {
     throw new ShiftError({
