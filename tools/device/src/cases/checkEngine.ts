@@ -13,7 +13,6 @@ type CheckEngineOptions = {
   readJournal: () => Promise<string>;
 };
 
-/** Opens a queue on this device's SQLite, runs a job, reopens the file and reads everything back. */
 export const checkEngine = async (
   options: CheckEngineOptions,
 ): Promise<Check[]> => {

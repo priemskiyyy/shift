@@ -1,7 +1,7 @@
 import type { Check } from "src/cases/Check";
+import { readEvents } from "src/journal/readEvents";
 import { openCrash } from "src/shift/openCrash";
 
-/** After the kill: the job must still read as running, then be recovered and finished from its checkpoint. */
 export const readCrash = async (): Promise<Check[]> => {
   const jobs = openCrash();
   const page = await jobs.query({ limit: 1 }).read();
@@ -11,13 +11,9 @@ export const readCrash = async (): Promise<Check[]> => {
     return [{ claim: "keeps the job", pass: false, seen: page.status }];
   }
 
-  const began = performance.now();
-
   await jobs.start();
 
   const settled = await jobs.job(found.id).wait({ timeout: { seconds: 120 } });
-
-  const waited = Math.round((performance.now() - began) / 1000);
 
   await jobs.dispose();
 
@@ -25,6 +21,13 @@ export const readCrash = async (): Promise<Check[]> => {
 
   const interruptions =
     settled.status === "ready" ? settled.value.counts.interruption : null;
+
+  const steps = readEvents().filter(
+    ({ name, data }) => name === "step" && data.job === found.id,
+  );
+
+  const repeated =
+    steps.length - new Set(steps.map(({ data }) => data.completed)).size;
 
   return [
     {
@@ -38,6 +41,6 @@ export const readCrash = async (): Promise<Check[]> => {
       pass: interruptions === 1,
       seen: interruptions,
     },
-    { claim: "seconds until it finished", pass: true, seen: waited },
+    { claim: "no step ran twice", pass: repeated === 0, seen: repeated },
   ];
 };

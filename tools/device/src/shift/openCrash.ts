@@ -4,7 +4,6 @@ import { expoSqlite } from "@priemskiyyy/shift-expo-sqlite";
 import { runtime } from "src/shift/runtime";
 import { tasks } from "src/shift/tasks";
 
-/** The queue whose process is killed. */
 export const openCrash = () =>
   new Shift({
     namespace: "crash-v1",

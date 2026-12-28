@@ -5,6 +5,7 @@ import { checkExpoEngine } from "src/cases/checkExpoEngine";
 import { checkOpEngine } from "src/cases/checkOpEngine";
 import { checkOwners } from "src/cases/checkOwners";
 import { finishExpiration } from "src/cases/finishExpiration";
+import { judgeCase } from "src/cases/judgeCase";
 import { readCarried } from "src/cases/readCarried";
 import { readCrash } from "src/cases/readCrash";
 import { readRestore } from "src/cases/readRestore";
@@ -29,7 +30,6 @@ const CASES: Record<string, (wake: Wake) => Promise<Check[]>> = {
   "expiration-finish": finishExpiration,
 };
 
-/** Runs one named case and writes its outcome to the journal. A case that throws is a failed case. */
 export const runCase = async (name: string, wake: Wake) => {
   const run = CASES[name];
 
@@ -39,14 +39,5 @@ export const runCase = async (name: string, wake: Wake) => {
     return;
   }
 
-  record("case-started", { case: name });
-
-  try {
-    const checks = await run(wake);
-    const pass = checks.every((check) => check.pass);
-
-    record("case-finished", { case: name, pass, checks });
-  } catch (error) {
-    record("case-finished", { case: name, pass: false, error: `${error}` });
-  }
+  await judgeCase(name, () => run(wake));
 };

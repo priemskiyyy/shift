@@ -205,6 +205,8 @@ export default tseslint.config(
       "evals/*/**",
       "examples/expo/ios/**",
       "examples/expo/android/**",
+      "tools/device/ios/**",
+      "tools/device/android/**",
       "**/metro.config.js",
       "**/uniwind-types.d.ts",
     ],

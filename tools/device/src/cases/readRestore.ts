@@ -32,7 +32,7 @@ const readBlocked = async (identity: string | null) => {
   };
 };
 
-/** The second installation: the database came from another one, and nothing may run until that is settled. */
+/** Opens the same file as another installation would. The file itself is not moved. */
 export const readRestore = async (): Promise<Check[]> => {
   const other = await readBlocked("installation-b");
   const unproved = await readBlocked(null);

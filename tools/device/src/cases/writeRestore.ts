@@ -5,9 +5,7 @@ import { openRestored } from "src/shift/openRestored";
 export const writeRestore = async (): Promise<Check[]> => {
   const jobs = openRestored("installation-a");
 
-  const answer = await jobs
-    .task("note")
-    .enqueue({ label: "restored" }, { request: { id: "restored" } });
+  const answer = await jobs.task("note").enqueue({ label: "restored" });
 
   await jobs.dispose();
 

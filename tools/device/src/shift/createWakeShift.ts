@@ -10,7 +10,6 @@ import { runtime } from "src/shift/runtime";
 import { taskManager } from "src/shift/taskManager";
 import { wakeTasks } from "src/shift/wakeTasks";
 
-/** The Shift that only a native wake may run: nothing in this app calls its `start()` except the case that reads what a wake left behind. */
 export const createWakeShift = () => {
   const jobs = new Shift({
     namespace: "wake-v1",

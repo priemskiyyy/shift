@@ -9,7 +9,6 @@ import { pause } from "src/utils/pause";
 import { waitUntil } from "src/utils/waitUntil";
 import { runtime } from "src/shift/runtime";
 
-/** Signs Ada out while her job runs and signs Grace in, on this device's storage. */
 export const checkOwners = async (): Promise<Check[]> => {
   const name = `owners-${Crypto.randomUUID()}.db`;
   const pages: string[] = [];

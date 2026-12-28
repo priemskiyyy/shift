@@ -1,6 +1,5 @@
 import { ShiftError } from "@priemskiyyy/shift";
 
-/** The code an operation failed with, or null when it did not fail. */
 export const getFailure = async (operation: Promise<object | void>) => {
   try {
     await operation;

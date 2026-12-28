@@ -14,7 +14,6 @@ type EvidenceProps = {
   wake: Wake;
 };
 
-/** Shows the journal, and runs the case that a `shift-evidence://case/<name>` link names. */
 export const Evidence: React.FunctionComponent<EvidenceProps> = ({ wake }) => {
   const [events, setEvents] = useState(readEvents);
 

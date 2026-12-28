@@ -4,7 +4,6 @@ import { expoSqlite } from "@priemskiyyy/shift-expo-sqlite";
 import { runtime } from "src/shift/runtime";
 import { tasks } from "src/shift/tasks";
 
-/** Opens the database that is carried from one installation to the next. */
 export const openRestored = (identity: string | null) =>
   new Shift({
     namespace: "restore-v1",
