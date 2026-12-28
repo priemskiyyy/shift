@@ -28,9 +28,8 @@ export const nodeSqlite: NodeSqliteSdk = {
 };
 
 /**
- * Reports a chosen SQLite version over a real connection. The journal the
- * engine picks depends on the version, so tests must not depend on the one
- * Node bundles.
+ * Reports a chosen SQLite over a real connection. The journal depends on the
+ * source of the engine, so tests must not depend on the one Node bundles.
  */
 export const withSqliteEngine = (
   sdk: NodeSqliteSdk,
