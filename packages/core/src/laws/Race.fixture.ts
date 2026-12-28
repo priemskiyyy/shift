@@ -5,7 +5,7 @@ import type { StoredJob } from "src/types/StoredJob";
 import type { StoredOwner } from "src/types/StoredOwner";
 import type { TaskContext } from "src/types/TaskContext";
 import type { QueueSession } from "src/utils/QueueSession";
-import { createMockQueue } from "src/mock/createMockQueue";
+import { createLossyQueue } from "src/laws/createLossyQueue.fixture";
 import { createMockRuntime } from "src/mock/createMockRuntime";
 import { LEASE_DURATION } from "src/utils/constants/defaults";
 import { isTerminal } from "src/utils/internal/protocol/isTerminal";
@@ -33,8 +33,16 @@ export type RaceAct =
   | { op: "hold" | "let go" }
   | { op: "pass"; milliseconds: number }
   | { op: "jump"; milliseconds: number }
-  /** The next handler does it itself, before its first `await`. */
-  | { op: "inside"; act: RaceAct };
+  /** The next commit happens, and nobody hears of it. */
+  | { op: "lose" }
+  /** Two calls in one breath. */
+  | { op: "at once"; acts: RaceAct[] }
+  /** Whoever is called there next does it itself: a handler before its first `await`, or a listener. */
+  | { op: "inside"; at: Place; act: RaceAct };
+
+/** Where Shift calls the application. */
+export type Place =
+  "handler" | "abort" | "diagnostic" | "status" | "job" | "owner";
 
 type Handler = {
   job: string;
@@ -64,6 +72,7 @@ type Process = {
   isDisposed: boolean;
   /** Its last start() is not taken back by a stop(). */
   isStarted: boolean;
+  storage: { isOpen: boolean };
 };
 
 const checkpoint = z.object({ saves: z.number() });
@@ -93,7 +102,7 @@ export class Race {
   /** The furthest that the clock of the phone ever was. A clock that went back delays work, which storage.md says. */
   #furthest = 0;
 
-  #storage = createMockQueue();
+  #storage = createLossyQueue();
 
   #name = `${NAMESPACE}-${(races += 1)}`;
 
@@ -128,11 +137,11 @@ export class Race {
 
   #gate: { promise: Promise<void>; open: () => void } | null = null;
 
-  /** Done once, inside of the next handler. */
-  #inside: RaceAct | null = null;
+  /** Done once, by whoever is called there next. */
+  #inside: { at: Place; act: RaceAct } | null = null;
 
   constructor() {
-    this.#observer = this.#storage.open(this.#request);
+    this.#observer = this.#storage.queue.open(this.#request);
     this.#processes = {
       first: this.#open("first"),
       second: this.#open("second"),
@@ -168,6 +177,7 @@ export class Race {
     this.#gate?.open();
     this.#gate = null;
     this.#inside = null;
+    this.#storage.keepNext();
     this.#forwards += this.#skew < this.#furthest ? 1 : 0;
     this.#skew = this.#furthest;
     this.clock.setAppState("active");
@@ -244,18 +254,27 @@ export class Race {
     }),
   });
 
-  #open = (which: Which): Process => ({
-    isDisposed: false,
-    isStarted: false,
-    jobs: new Shift({
+  #open = (which: Which): Process => {
+    const storage = { isOpen: false };
+
+    const jobs = new Shift({
       // Slots are shared inside of one process, and these are two. The storage is asked for the same queue.
       namespace: `${this.#name}-${which}`,
       runtime: { ...this.clock, now: () => this.clock.now() + this.#skew },
       limits: { concurrency: 1, capacity: 20 },
       queue: {
-        ...this.#storage,
+        ...this.#storage.queue,
         open: async () => {
-          const session = await this.#storage.open(this.#request);
+          const session = await this.#storage.queue.open(this.#request);
+          const { close } = session;
+
+          storage.isOpen = true;
+
+          session.close = async () => {
+            await session.readRevision();
+            await close();
+            storage.isOpen = false;
+          };
 
           if (which === "second") {
             return session;
@@ -265,8 +284,26 @@ export class Race {
         },
       },
       tasks: this.tasks(which),
-    }),
-  });
+    });
+
+    jobs.status.subscribe(() => this.#hear("status"));
+    jobs.diagnostics.events.subscribe(() => this.#hear("diagnostic"));
+
+    return { isDisposed: false, isStarted: false, jobs, storage };
+  };
+
+  /** The application is called, and does there what it was told to. */
+  #hear = (place: Place) => {
+    if (this.#inside?.at !== place) {
+      return;
+    }
+
+    const { act } = this.#inside;
+
+    this.#inside = null;
+    this.labels.add(`inside ${place}`);
+    this.#perform(act);
+  };
 
   /** The commit happens, and its answer comes when it is let go. */
   #slow = (session: QueueSession) => {
@@ -355,14 +392,8 @@ export class Race {
       });
     });
 
-    const act = this.#inside;
-
-    this.#inside = null;
-
-    if (act !== null) {
-      this.labels.add("inside");
-      this.#perform(act);
-    }
+    context.signal.addEventListener("abort", () => this.#hear("abort"));
+    this.#hear("handler");
 
     return work.then((does) => {
       if (does === "yield") {
@@ -462,6 +493,7 @@ export class Race {
 
           if (answer.status === "accepted") {
             this.#accepted.add(answer.job.id);
+            answer.job.subscribe(() => this.#hear("job"));
           }
         }),
       );
@@ -474,8 +506,16 @@ export class Race {
       this.#processes[act.which].isStarted = false;
       watch(this.#processes[act.which].jobs.stop());
     } else if (act.op === "dispose") {
-      this.#processes[act.which].isDisposed = true;
-      watch(this.#processes[act.which].jobs.dispose());
+      const process = this.#processes[act.which];
+
+      process.isDisposed = true;
+      watch(
+        process.jobs.dispose().then(() => {
+          if (process.storage.isOpen) {
+            this.#blame("dispose() is over when its storage is closed");
+          }
+        }),
+      );
     } else if (act.op === "open") {
       if (this.#processes[act.which].isDisposed) {
         this.#processes[act.which] = this.#open(act.which);
@@ -520,8 +560,14 @@ export class Race {
       this.#skew += act.milliseconds;
       this.#forwards += act.milliseconds > 0 ? 1 : 0;
       this.#furthest = Math.max(this.#furthest, this.#skew);
+    } else if (act.op === "lose") {
+      this.#storage.loseNext();
+    } else if (act.op === "at once") {
+      for (const each of act.acts) {
+        this.#perform(each);
+      }
     } else if (act.op === "inside") {
-      this.#inside = act.act;
+      this.#inside = act;
     } else if ("via" in act) {
       this.#changeAda(act.op, act.via, watch);
     }
@@ -556,24 +602,52 @@ export class Race {
     const ada = this.#ada();
 
     if (op === "sign in") {
-      watch(owners.activate(ada));
+      watch(
+        owners.activate(ada).then((signedIn) => {
+          signedIn.subscribe(() => this.#hear("owner"));
+        }),
+      );
 
       return;
     }
 
     const owner = owners.get(ada);
 
+    /** Without an answer nobody can say what happened, and the storage knows. */
+    const ask = (change: Promise<StoredOwner>) =>
+      change.catch(async (error: Error) => {
+        const stored = await (await this.#observer).readOwner(owner.descriptor);
+
+        if (
+          !(error instanceof ShiftError) ||
+          error.code !== "SUBMISSION_UNKNOWN" ||
+          stored === null
+        ) {
+          throw error;
+        }
+
+        return stored;
+      });
+
     if (op !== "sign out") {
       const change = op === "pause" ? owner.pause() : owner.resume();
 
-      watch(change.then((next) => this.#noteChange(via, ada.generation, next)));
+      watch(
+        ask(change).then((next) => this.#noteChange(via, ada.generation, next)),
+      );
 
       return;
     }
 
     watch(
-      owner.revoke().then((next) => {
+      ask(owner.revoke()).then((next) => {
         this.#noteChange(via, ada.generation, next);
+
+        // The answer that was lost can be the one to the opening of storage, and then nobody signed out.
+        if (next.state !== "revoked") {
+          return;
+        }
+
         this.#signedOut.add(ada.generation);
         // Only a sign-out that worked makes room for the next one who signs in.
         this.#generation = this.#signedOut.size + 1;

@@ -3,7 +3,7 @@
   "baseline": "1c7f495c738fb50a9e588f6888861fdb985b916d",
   "items": {
     "skill:packages/core/skills/durable-jobs/SKILL.md": {
-      "fingerprint": "35a08d535db84b1270f4cbbf15b2ddd07807df4a9988495d9a8e9ae302926093",
+      "fingerprint": "5d030dd98da2362450aee4858c2aac64440f0ee18d1797bb87883eda9199a0cb",
       "snapshot": {
         "docs/lifecycle.md": "9d0552279930675456ae947239bbd8a8aeb1ec64d1a8cbf0587d33d9d72f5a4d",
         "docs/ownership.md": "7dfe1ef520835723ff87313a890b1297c72123e56e4d28b2b9ea04a79a83139a",
@@ -14,15 +14,15 @@
         "packages/core/src/types/EnqueueResult.ts": "f7579aaafdfcbbf2b7da32ad35ae930883ea7b47ac11352e067711552a90da60",
         "packages/core/src/types/SubmissionOptions.ts": "7adb91519baac62d2fc513ed70ddb62628cb920a919371ba7b3c272768b693dd",
         "packages/core/src/types/TaskContext.ts": "0a112c87fd1f71fdf56865b447ecc112c6187cbce5800847188fae2b0b6b1a4a",
-        "packages/core/src/utils/Shift.ts": "86fa3f960ef092dff705987b777d95355cf76390838edd7f3684a75fd7b1bc71",
+        "packages/core/src/utils/Shift.ts": "89f58171573f55f9bbc8b87eb029dd0343914e679fc3e744ac2615c439415749",
         "packages/core/src/utils/internal/owners/OwnerHandle.ts": "ac6699aebf9d72ef78a4963bfecddde5ed9609e4d3855a4ad3b3791ce69d6ff5",
         "packages/core/src/utils/task.ts": "86acc3a1031dde372c1928366fa31ac07f9b829481e0b6f82f9f8b22bbfa2556"
       },
-      "head": "1c7f495c738fb50a9e588f6888861fdb985b916d",
-      "outcome": "updated",
-      "reason": "The list of mistakes says that changed retries, timeouts and constraints reach only new jobs until the version is raised. The other changed sentences of the docs (NUL characters, expiry of a job that yields, the wait on iOS) are details the skill sends the reader to the docs for.",
+      "head": "498472a200d0562606fe2e5c6c6095b84fbc3899",
+      "outcome": "no-change",
+      "reason": "Only the place of a comment changed.",
       "evidence": [
-        "Changed: docs/lifecycle.md, docs/ownership.md, docs/tasks.md, docs/troubleshooting.md, packages/core/skills/durable-jobs/SKILL.md at 1c7f495c738fb50a9e588f6888861fdb985b916d"
+        "Changed: packages/core/src/utils/Shift.ts at 498472a200d0562606fe2e5c6c6095b84fbc3899"
       ]
     },
     "skill:packages/core/skills/write-adapter/SKILL.md": {
@@ -47,7 +47,7 @@
       ]
     },
     "planning:_artifacts": {
-      "fingerprint": "afe17f97600d4023eab3a4171d387358a01f5f1d0a6d171aa4c5b40a7730c428",
+      "fingerprint": "80e0d370fffb0252b1be1eed88a962dd662338e8cafcb2609fc38c80e0272fa8",
       "snapshot": {
         "_artifacts/domain_map.yaml": "50ffbed138db140796ccd069cce3e48fe7f8eb9166c6c0700665654c55038295",
         "_artifacts/skill_spec.md": "cb7ccb0c8f609400c4700dbd5be7bf8e0bdf1683c3615b4946af329d3494048a",
@@ -71,15 +71,15 @@
         "packages/core/src/types/ShiftRuntime.ts": "29d71cd7e05539097477badf870324377c96dfcfd144fd4e8a72aec111104013",
         "packages/core/src/types/SubmissionOptions.ts": "7adb91519baac62d2fc513ed70ddb62628cb920a919371ba7b3c272768b693dd",
         "packages/core/src/types/TaskContext.ts": "0a112c87fd1f71fdf56865b447ecc112c6187cbce5800847188fae2b0b6b1a4a",
-        "packages/core/src/utils/Shift.ts": "86fa3f960ef092dff705987b777d95355cf76390838edd7f3684a75fd7b1bc71",
+        "packages/core/src/utils/Shift.ts": "89f58171573f55f9bbc8b87eb029dd0343914e679fc3e744ac2615c439415749",
         "packages/core/src/utils/internal/owners/OwnerHandle.ts": "ac6699aebf9d72ef78a4963bfecddde5ed9609e4d3855a4ad3b3791ce69d6ff5",
         "packages/core/src/utils/task.ts": "86acc3a1031dde372c1928366fa31ac07f9b829481e0b6f82f9f8b22bbfa2556"
       },
-      "head": "1c7f495c738fb50a9e588f6888861fdb985b916d",
+      "head": "498472a200d0562606fe2e5c6c6095b84fbc3899",
       "outcome": "no-change",
-      "reason": "The changed docs and types add no task and no decision to the planning records. They describe the same skills.",
+      "reason": "Only the place of a comment changed.",
       "evidence": [
-        "Changed: docs/lifecycle.md, docs/ownership.md, docs/tasks.md, docs/troubleshooting.md, docs/writing-an-adapter.md, packages/core/skills/durable-jobs/SKILL.md, packages/core/skills/write-adapter/SKILL.md, packages/core/src/types/QueueTransaction.ts at 1c7f495c738fb50a9e588f6888861fdb985b916d"
+        "Changed: packages/core/src/utils/Shift.ts at 498472a200d0562606fe2e5c6c6095b84fbc3899"
       ]
     },
     "source:packages/adapters/sqlite/src/processChild.fixture.mjs": {
@@ -104,6 +104,126 @@
       "reason": "For the repository only, no skill speaks about it",
       "evidence": [
         "Changed: packages/adapters/sqlite/src/sqlite.process.test.ts at 9d8b368677711aa7d518128dd4636444d8150049"
+      ]
+    },
+    "source:CHANGELOG.md": {
+      "fingerprint": "06d4a9f3e0ca846f0baa2da64800f18ca5156a2462606af877b53e69e49531c9",
+      "snapshot": {
+        "CHANGELOG.md": "29d5b2bfc05b4fecf953e4677fc41ed7e2393ab0ce397b5501ed146a5f29ad89"
+      },
+      "head": "2973032fe6c50d3f76e66209780627ae8ca2b16d",
+      "outcome": "no-change",
+      "reason": "dispose() closes everything else when a scheduler adapter throws in its own dispose, and rejects with that error. The skill tells to dispose at the end and says nothing about a scheduler that throws, so it is still right.",
+      "evidence": [
+        "Changed: CHANGELOG.md at 2973032fe6c50d3f76e66209780627ae8ca2b16d"
+      ]
+    },
+    "source:packages/core/src/laws/Race.fixture.ts": {
+      "fingerprint": "2b6252cac7ad4da5bd9bc61a8192805117263953ccd03cbc6240c0a12fc7ff64",
+      "snapshot": {
+        "packages/core/src/laws/Race.fixture.ts": "2115bf9fb0e695ca351afde65de33faeefb89c4273d70e099176d7d97baf3533"
+      },
+      "head": "b73ace8bbb59ea081cdb118b009551e2a3b32f5c",
+      "outcome": "no-change",
+      "reason": "durable-jobs says that the signal of a handler aborts when its owner signs out and that dispose ends a Shift. Both are kept now also when an answer of storage is lost and when a handler disposes inside of a dispose, and neither rule changes.",
+      "evidence": [
+        "Changed: packages/core/src/laws/Race.fixture.ts at b73ace8bbb59ea081cdb118b009551e2a3b32f5c"
+      ]
+    },
+    "source:packages/core/src/laws/createLossyQueue.fixture.ts": {
+      "fingerprint": "b8cf4ab1e1a1e2316c41dfa4a6f547a330bf6f7fef052a194537ba4ac3bf3df1",
+      "snapshot": {
+        "packages/core/src/laws/createLossyQueue.fixture.ts": "f0398e147c6943b4f4a64548f9da2cbd6c2cb78bf245f9fb047a40d51b2a826b"
+      },
+      "head": "b73ace8bbb59ea081cdb118b009551e2a3b32f5c",
+      "outcome": "no-change",
+      "reason": "durable-jobs says that the signal of a handler aborts when its owner signs out and that dispose ends a Shift. Both are kept now also when an answer of storage is lost and when a handler disposes inside of a dispose, and neither rule changes.",
+      "evidence": [
+        "Changed: packages/core/src/laws/createLossyQueue.fixture.ts at b73ace8bbb59ea081cdb118b009551e2a3b32f5c"
+      ]
+    },
+    "source:packages/core/src/laws/orders.test.ts": {
+      "fingerprint": "22e79bc2733250c8758d62c5863a57082832a6779b513da4b3974eac6d4f9fd8",
+      "snapshot": {
+        "packages/core/src/laws/orders.test.ts": "b885f988438d02bb098ee80cc02c16f402b1fbd0c0fe371d26f7cd6c2b230081"
+      },
+      "head": "b73ace8bbb59ea081cdb118b009551e2a3b32f5c",
+      "outcome": "no-change",
+      "reason": "durable-jobs says that the signal of a handler aborts when its owner signs out and that dispose ends a Shift. Both are kept now also when an answer of storage is lost and when a handler disposes inside of a dispose, and neither rule changes.",
+      "evidence": [
+        "Changed: packages/core/src/laws/orders.test.ts at b73ace8bbb59ea081cdb118b009551e2a3b32f5c"
+      ]
+    },
+    "source:packages/core/src/laws/raceActs.fixture.ts": {
+      "fingerprint": "dca7c9da95f379a9c2440eb7908675ed10d183b988dc8b56f6bf28b593b7852d",
+      "snapshot": {
+        "packages/core/src/laws/raceActs.fixture.ts": "b81726b385750e480d3565b03a9d267d14f4b8acb884c5b6b92c2f76f07bc6f3"
+      },
+      "head": "b73ace8bbb59ea081cdb118b009551e2a3b32f5c",
+      "outcome": "no-change",
+      "reason": "durable-jobs says that the signal of a handler aborts when its owner signs out and that dispose ends a Shift. Both are kept now also when an answer of storage is lost and when a handler disposes inside of a dispose, and neither rule changes.",
+      "evidence": [
+        "Changed: packages/core/src/laws/raceActs.fixture.ts at b73ace8bbb59ea081cdb118b009551e2a3b32f5c"
+      ]
+    },
+    "source:packages/core/src/utils/QueueSession.ts": {
+      "fingerprint": "2bfab01ba1c8bdd945981fa6105206653d5a4ff6025549efac3dc4e77b2e014e",
+      "snapshot": {
+        "packages/core/src/utils/QueueSession.ts": "177c5e61c533c4a2bc1b6c64c064226dea0c226064cfeb362d9fbcd8f47f1961"
+      },
+      "head": "b73ace8bbb59ea081cdb118b009551e2a3b32f5c",
+      "outcome": "no-change",
+      "reason": "durable-jobs says that the signal of a handler aborts when its owner signs out and that dispose ends a Shift. Both are kept now also when an answer of storage is lost and when a handler disposes inside of a dispose, and neither rule changes.",
+      "evidence": [
+        "Changed: packages/core/src/utils/QueueSession.ts at b73ace8bbb59ea081cdb118b009551e2a3b32f5c"
+      ]
+    },
+    "source:packages/core/src/utils/Shift.disposal.test.ts": {
+      "fingerprint": "1e933f5856f3131f47aba31d245a3dded3b6dd211159e9ae8d1a1a44cb30872f",
+      "snapshot": {
+        "packages/core/src/utils/Shift.disposal.test.ts": "6a556e011066e803253346a2a1b3dccd2f410e610d8120f414e675ca11e93616"
+      },
+      "head": "2973032fe6c50d3f76e66209780627ae8ca2b16d",
+      "outcome": "no-change",
+      "reason": "dispose() closes everything else when a scheduler adapter throws in its own dispose, and rejects with that error. The skill tells to dispose at the end and says nothing about a scheduler that throws, so it is still right.",
+      "evidence": [
+        "Changed: packages/core/src/utils/Shift.disposal.test.ts at 2973032fe6c50d3f76e66209780627ae8ca2b16d"
+      ]
+    },
+    "source:packages/core/src/utils/Shift.revocation.test.ts": {
+      "fingerprint": "8eb44e5b62c8f2f9460180eb42517fb7b68d129fbc95ee9f0c6d0642e704ba32",
+      "snapshot": {
+        "packages/core/src/utils/Shift.revocation.test.ts": "1443a272cb9f0ced4d7b825c43bde20e47d8bd069a0b8c5fd729f583f18b8f54"
+      },
+      "head": "b73ace8bbb59ea081cdb118b009551e2a3b32f5c",
+      "outcome": "no-change",
+      "reason": "durable-jobs says that the signal of a handler aborts when its owner signs out and that dispose ends a Shift. Both are kept now also when an answer of storage is lost and when a handler disposes inside of a dispose, and neither rule changes.",
+      "evidence": [
+        "Changed: packages/core/src/utils/Shift.revocation.test.ts at b73ace8bbb59ea081cdb118b009551e2a3b32f5c"
+      ]
+    },
+    "source:scripts/mutants.mjs": {
+      "fingerprint": "a1c239c5436d2ab8e0bead4f552d0da170a8aa76c5bfbbb0ba2b98b261bc6f41",
+      "snapshot": {
+        "scripts/mutants.mjs": "c10b25b4d05622f64a64995ff0356b1625dda04cb446777facf2b9178683a115"
+      },
+      "head": "2973032fe6c50d3f76e66209780627ae8ca2b16d",
+      "outcome": "no-change",
+      "reason": "dispose() closes everything else when a scheduler adapter throws in its own dispose, and rejects with that error. The skill tells to dispose at the end and says nothing about a scheduler that throws, so it is still right.",
+      "evidence": [
+        "Changed: scripts/mutants.mjs at 2973032fe6c50d3f76e66209780627ae8ca2b16d"
+      ]
+    },
+    "source:packages/core/src/utils/internal/scheduling/BackgroundController.ts": {
+      "fingerprint": "ba265f4d4f6c7dae245c22c667c33b8be79a34114f194c64dd66ea212e71b6d2",
+      "snapshot": {
+        "packages/core/src/utils/internal/scheduling/BackgroundController.ts": "c4bf3bba16d5b6f33d4be0000aedc4344c64bafa566637e517fd80d0f6cf09b5"
+      },
+      "head": "2973032fe6c50d3f76e66209780627ae8ca2b16d",
+      "outcome": "no-change",
+      "reason": "dispose() closes everything else when a scheduler adapter throws in its own dispose, and rejects with that error. The skill tells to dispose at the end and says nothing about a scheduler that throws, so it is still right.",
+      "evidence": [
+        "Changed: packages/core/src/utils/internal/scheduling/BackgroundController.ts at 2973032fe6c50d3f76e66209780627ae8ca2b16d"
       ]
     }
   }

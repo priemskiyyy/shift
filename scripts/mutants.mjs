@@ -137,7 +137,7 @@ export const mutants = [
   {
     describes: "observers hear nothing after a lost commit acknowledgement",
     file: "packages/core/src/utils/QueueSession.ts",
-    find: "await this.readRevision().then(\n          (revision) => this.#publish(revision, UNKNOWN_CHANGE),\n          () => {},\n        );",
+    find: "this.#tell(UNKNOWN_CHANGE);",
     replace: "",
     tests: ["packages/adapters/sqlite/src/sqlite.failure.test.ts"],
   },
@@ -1215,5 +1215,32 @@ export const mutants = [
     find: "changes: result.rowsAffected",
     replace: "changes: 0",
     tests: ["packages/adapters/op-sqlite/src/opSqlite.test.ts"],
+  },
+  {
+    describes: "a scheduler that throws at the end leaves storage open",
+    file: "packages/core/src/utils/Shift.ts",
+    find: "    const background = new Promise<void>((resolve) => {\n      resolve(this.background.close());\n    });\n",
+    replace:
+      "    const background = Promise.resolve(this.background.close());\n",
+    tests: ["packages/core/src/utils/Shift.disposal.test.ts"],
+  },
+  {
+    describes: "a dispose inside of a dispose begins again",
+    file: "packages/core/src/utils/Shift.ts",
+    find: "    this.#disposing = new Promise((resolve) => {\n      finish = resolve;\n    });\n",
+    replace:
+      "    const disposing = new Promise((resolve) => {\n      finish = resolve;\n    });\n\n    queueMicrotask(() => {\n      this.#disposing = disposing;\n    });\n",
+    tests: ["packages/core/src/utils/Shift.disposal.test.ts"],
+  },
+  {
+    describes:
+      "a commit whose answer was lost is not told when another one was told first",
+    file: "packages/core/src/utils/QueueSession.ts",
+    find: "this.#revision = revision;\n            this.#tell(UNKNOWN_CHANGE);",
+    replace: "this.#publish(revision, UNKNOWN_CHANGE);",
+    tests: [
+      "packages/core/src/utils/Shift.revocation.test.ts",
+      "packages/core/src/laws/orders.test.ts",
+    ],
   },
 ];

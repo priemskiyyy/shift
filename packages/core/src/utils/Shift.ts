@@ -416,7 +416,20 @@ export class Shift<in out TRegistry extends Record<string, TaskDefinition>> {
       return this.#disposing;
     }
 
-    this.background.close();
+    let finish: (work: Promise<void>) => void = () => {};
+
+    // Everybody who is told below may dispose again, and gets this same promise.
+    this.#disposing = new Promise((resolve) => {
+      finish = resolve;
+    });
+
+    const background = new Promise<void>((resolve) => {
+      resolve(this.background.close());
+    });
+
+    background.catch(() => {
+      // A scheduler is code of an adapter. The promise below tells what it threw, once everything else is closed.
+    });
 
     for (const name in this.#tasks) {
       this.#tasks[name]?.close();
@@ -431,10 +444,13 @@ export class Shift<in out TRegistry extends Record<string, TaskDefinition>> {
     }
 
     this.owners.close();
-    this.#disposing = this.#runner
-      .stop("all")
-      .then(() => this.#queue.close())
-      .finally(this.diagnostics.close);
+    finish(
+      this.#runner
+        .stop("all")
+        .then(() => this.#queue.close())
+        .then(() => background)
+        .finally(this.diagnostics.close),
+    );
     this.#queue.closeAdmission();
 
     return this.#disposing;
