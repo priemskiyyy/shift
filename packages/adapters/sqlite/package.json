@@ -1,6 +1,6 @@
 {
   "name": "@priemskiyyy/shift-sqlite",
-  "version": "0.1.0-rc.0",
+  "version": "0.1.0-rc.1",
   "description": "SQLite for Shift: a durable transactional queue over any dedicated SQLite connection you open.",
   "type": "module",
   "license": "MIT",

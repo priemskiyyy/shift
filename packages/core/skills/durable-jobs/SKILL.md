@@ -5,7 +5,7 @@ metadata:
   purpose: "Teach that a stored job is no execution and an execution is no remote effect: every enqueue has three answers, a handler can run again at any moment and says so to the server with the effect key, and a job belongs to the owner generation it was enqueued under."
   type: core
   library: "@priemskiyyy/shift"
-  library_version: "0.1.0-rc.0"
+  library_version: "0.1.0-rc.1"
 sources:
   - src/utils/Shift.ts
   - src/utils/task.ts
