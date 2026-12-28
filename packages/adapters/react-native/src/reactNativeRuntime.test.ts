@@ -1,5 +1,5 @@
 import { Shift, task } from "@priemskiyyy/shift";
-import { createMockQueue } from "@priemskiyyy/shift/mock";
+import { createMockQueue, createMockScheduler } from "@priemskiyyy/shift/mock";
 import { expect, test, vi } from "vitest";
 
 import { createFakeAppState } from "src/fakeAppState.fixture";
@@ -251,11 +251,13 @@ test("a wake in a hidden app runs every job and ends, though no timer fires", as
 
   try {
     let ran = 0;
+    const scheduler = createMockScheduler();
 
     const jobs = new Shift({
       namespace: "hidden",
       runtime: { ...create(), randomUUID: () => crypto.randomUUID() },
       queue: createMockQueue(),
+      scheduler,
       tasks: {
         work: task({
           run: () => {
@@ -269,7 +271,10 @@ test("a wake in a hidden app runs every job and ends, though no timer fires", as
     await jobs.task("work").enqueue();
     await jobs.task("work").enqueue();
 
-    const wake = jobs.run();
+    jobs.background.define();
+    await jobs.background.enable();
+
+    const wake = scheduler.controls.deliver();
 
     await passTurns(200);
     expect(ran).toBe(3);
