@@ -201,3 +201,84 @@ test("every abort controller is new, and yielding resolves on a later turn", asy
     vi.useRealTimers();
   }
 });
+
+/** Android stops the frames that fire timers some seconds after an app is hidden. An idle callback needs none. */
+const hideApp = () => {
+  vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout"] });
+  vi.stubGlobal("requestIdleCallback", (callback: () => void) =>
+    setImmediate(callback),
+  );
+};
+
+const showApp = () => {
+  vi.unstubAllGlobals();
+  vi.useRealTimers();
+};
+
+/** Later turns without a timer, so that a wait for one fails an assertion instead of never ending. */
+const passTurns = async (turns: number) => {
+  for (let turn = 0; turn < turns; turn += 1) {
+    await new Promise((resolve) => setImmediate(resolve));
+  }
+};
+
+test("yielding resolves on a later turn in a hidden app, where no timer fires", async () => {
+  hideApp();
+
+  try {
+    let yielded = false;
+
+    create()
+      .yieldToHost()
+      .then(
+        () => {
+          yielded = true;
+        },
+        () => {},
+      );
+
+    await Promise.resolve();
+    expect(yielded).toBe(false);
+    await passTurns(2);
+    expect(yielded).toBe(true);
+  } finally {
+    showApp();
+  }
+});
+
+test("a wake in a hidden app runs every job and ends, though no timer fires", async () => {
+  hideApp();
+
+  try {
+    let ran = 0;
+
+    const jobs = new Shift({
+      namespace: "hidden",
+      runtime: { ...create(), randomUUID: () => crypto.randomUUID() },
+      queue: createMockQueue(),
+      tasks: {
+        work: task({
+          run: () => {
+            ran += 1;
+          },
+        }),
+      },
+    });
+
+    await jobs.task("work").enqueue();
+    await jobs.task("work").enqueue();
+    await jobs.task("work").enqueue();
+
+    const wake = jobs.run();
+
+    await passTurns(200);
+    expect(ran).toBe(3);
+    expect(await Promise.race([wake, null])).toMatchObject({
+      succeeded: 3,
+      remaining: 0,
+    });
+    await jobs.dispose();
+  } finally {
+    showApp();
+  }
+});

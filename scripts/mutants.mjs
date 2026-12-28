@@ -198,6 +198,13 @@ export const mutants = [
     tests: ["packages/adapters/react-native/src/reactNativeRuntime.test.ts"],
   },
   {
+    describes: "a wake in a hidden app waits for a timer",
+    file: "packages/adapters/react-native/src/reactNativeRuntime.ts",
+    find: "requestIdleCallback(() => resolve());",
+    replace: "",
+    tests: ["packages/adapters/react-native/src/reactNativeRuntime.test.ts"],
+  },
+  {
     describes: "a heartbeat does not renew the lease",
     file: "packages/core/src/utils/QueueSession.ts",
     find: "expires: advanceCounter(request.at, request.duration),",

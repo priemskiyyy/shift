@@ -1,5 +1,9 @@
 # Changelog
 
+## @priemskiyyy/shift-react-native 0.1.0-rc.1 - Unreleased
+
+- A wake no longer hangs between two jobs on an Android phone that stops timers in a hidden app. `yieldToHost()` waits for a timer or an idle callback, whichever is first. Before, a Samsung Galaxy A14 with Android 15 ran one job of such a wake and then held it for 30 minutes, until Android ended it.
+
 ## @priemskiyyy/shift-sqlite 0.1.0-rc.1 - Unreleased
 
 - The journal follows `sqlite_source_id()` instead of `sqlite_version()`. In an iOS app with both `expo-sqlite` 57 and `op-sqlite` 18, both libraries report one version, because they share the symbol `sqlite3_version` and the linker keeps one. Before, `op-sqlite` was taken for SQLite 3.50.3 there: it got DELETE, and a WAL database that it had written itself was refused with `UNSUPPORTED_VERSION`. With the libraries linked the other way round, an engine without the WAL reset fix would have got WAL. Seen on an iPhone 12 Pro with iOS 18.3. `jobs.storage.facts.version` still says what SQLite answers.
