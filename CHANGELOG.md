@@ -13,6 +13,7 @@
 - The docs name more limits: how few jobs an opportunity reaches behind a long backlog that cannot run, what a report leaves out when an opportunity is cut short, that storage which hangs looks like time that ran out, that a job which yields past its `expires` ends as `expired`, that a namespace created with `installation.identity: null` claims nothing before `verify()`, and that NetInfo can answer with an old state.
 - A handler hears that its person signed out, was paused or came back, and that its job was cancelled, also when storage lost its answer to that commit and another commit was told first. Before, it went on until its next heartbeat, up to 15 seconds later. It could save and settle nothing in that time.
 - A handler or a listener that calls `dispose()` while `dispose()` tells it so gets the same promise. Before, a second disposal began, and the first one resolved while storage was still closing.
+- `dispose()` closes everything else when the `dispose` of a scheduler adapter of your own throws, and its promise rejects with that error. Before, it threw at once, and the running jobs and the storage stayed open.
 
 ## @priemskiyyy/shift 0.1.0 - 2026-10-03
 

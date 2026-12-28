@@ -4,6 +4,7 @@ import type { QueueSession } from "src/utils/QueueSession";
 import { accepted } from "src/mock/accepted";
 import { createMockQueue } from "src/mock/createMockQueue";
 import { createMockRuntime } from "src/mock/createMockRuntime";
+import { createMockScheduler } from "src/mock/createMockScheduler";
 import { createShift } from "src/utils/Shift.fixture";
 import { task } from "src/utils/task";
 
@@ -262,4 +263,49 @@ test("a handler and a listener that dispose again get the promise of the first d
   expect(again.every((promise) => promise === disposed)).toBe(true);
   await disposed;
   expect(isClosed).toBe(true);
+});
+
+test("a scheduler whose dispose throws keeps nothing else open, and each dispose hears of it", async () => {
+  const scheduler = createMockScheduler();
+  const failure = new Error("The native module is gone.");
+
+  let closed = 0;
+
+  const queue = withSession((session) => {
+    const close = session.close;
+
+    session.close = () => {
+      closed += 1;
+
+      return close();
+    };
+  });
+
+  const jobs = createShift({
+    namespace: "dispose-scheduler",
+    runtime: createMockRuntime(),
+    queue,
+    scheduler: {
+      ...scheduler,
+      define: (options) => ({
+        ...scheduler.define(options),
+        dispose: () => {
+          throw failure;
+        },
+      }),
+    },
+    tasks: { work: task({ run: () => {} }) },
+  });
+
+  jobs.background.define();
+
+  const job = accepted(await jobs.task("work").enqueue());
+  const disposed = jobs.dispose();
+
+  await expect(disposed).rejects.toBe(failure);
+  await expect(jobs.dispose()).rejects.toBe(failure);
+
+  expect(closed).toBe(1);
+  expect(job.get().status).toBe("disposed");
+  expect(jobs.background.status.get().status).toBe("disposed");
 });

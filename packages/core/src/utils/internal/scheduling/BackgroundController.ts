@@ -166,11 +166,17 @@ export class BackgroundController {
 
   /** @internal The Shift closes its scheduler host when it is disposed. */
   close = () => {
+    const definition = this.#definition;
+
     this.#closed = true;
-    this.#definition?.dispose();
     this.#definition = null;
-    this.#state.set(Object.freeze({ status: "disposed" }));
-    this.#state.clear();
+
+    try {
+      definition?.dispose();
+    } finally {
+      this.#state.set(Object.freeze({ status: "disposed" }));
+      this.#state.clear();
+    }
   };
 
   #assertOpen = () => {

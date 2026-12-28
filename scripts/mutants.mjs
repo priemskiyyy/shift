@@ -1217,6 +1217,14 @@ export const mutants = [
     tests: ["packages/adapters/op-sqlite/src/opSqlite.test.ts"],
   },
   {
+    describes: "a scheduler that throws at the end leaves storage open",
+    file: "packages/core/src/utils/Shift.ts",
+    find: "    const background = new Promise<void>((resolve) => {\n      resolve(this.background.close());\n    });\n",
+    replace:
+      "    const background = Promise.resolve(this.background.close());\n",
+    tests: ["packages/core/src/utils/Shift.disposal.test.ts"],
+  },
+  {
     describes: "a dispose inside of a dispose begins again",
     file: "packages/core/src/utils/Shift.ts",
     find: "    this.#disposing = new Promise((resolve) => {\n      finish = resolve;\n    });\n",
