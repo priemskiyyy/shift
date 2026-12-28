@@ -87,7 +87,7 @@ Every package is ESM only, side-effect free and typed. The core has two runtime 
 
 The API may still change between minor versions.
 
-The core, the queue protocol and the SQLite engine are tested on a desktop, and the adapters are checked against fakes that are type-checked against the real SDKs. **Native device certification is pending:** no iOS or Android run of a background callback, an embedded SQLite engine or a restored database has been recorded. `compatibility.json` lists the ten required device records, all `not-run`, and a stable release tag is refused until they are verified. See [verification](docs/verification.md).
+The core, the queue protocol and the SQLite engine are tested on a desktop, and the adapters are checked against fakes that are type-checked against the real SDKs. An iPhone 12 Pro and a Samsung Galaxy A14 ran nine of the ten native cases in `compatibility.json`. **One is open:** a background wake that iOS began by itself. A stable release tag is refused until it is verified. See [verification](docs/verification.md).
 
 ## Development
 

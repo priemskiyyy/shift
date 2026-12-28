@@ -19,11 +19,21 @@
   "native": [
     {
       "id": "ios-cold-start",
-      "status": "not-run"
+      "status": "verified",
+      "artifact": "tools/device/evidence/iphone-12-pro.jsonl",
+      "device": "iPhone 12 Pro",
+      "os": "iOS 18.3",
+      "date": "2026-12-28",
+      "trigger": "debug"
     },
     {
       "id": "ios-expiration",
-      "status": "not-run"
+      "status": "verified",
+      "artifact": "tools/device/evidence/iphone-12-pro.jsonl",
+      "device": "iPhone 12 Pro",
+      "os": "iOS 18.3",
+      "date": "2026-12-28",
+      "trigger": "debug"
     },
     {
       "id": "ios-natural-wake",
@@ -31,31 +41,61 @@
     },
     {
       "id": "android-cold-start",
-      "status": "not-run"
+      "status": "verified",
+      "artifact": "tools/device/evidence/galaxy-a14.jsonl",
+      "device": "Samsung Galaxy A14",
+      "os": "Android 15",
+      "date": "2026-12-28",
+      "trigger": "natural"
     },
     {
       "id": "android-process-death",
-      "status": "not-run"
+      "status": "verified",
+      "artifact": "tools/device/evidence/galaxy-a14.jsonl",
+      "device": "Samsung Galaxy A14",
+      "os": "Android 15",
+      "date": "2026-12-28"
     },
     {
       "id": "android-natural-wake",
-      "status": "not-run"
+      "status": "verified",
+      "artifact": "tools/device/evidence/galaxy-a14.jsonl",
+      "device": "Samsung Galaxy A14",
+      "os": "Android 15",
+      "date": "2026-12-28",
+      "trigger": "natural"
     },
     {
       "id": "device-owner-isolation",
-      "status": "not-run"
+      "status": "verified",
+      "artifact": "tools/device/evidence/iphone-12-pro.jsonl and tools/device/evidence/galaxy-a14.jsonl",
+      "device": "iPhone 12 Pro and Samsung Galaxy A14",
+      "os": "iOS 18.3 and Android 15",
+      "date": "2026-12-28"
     },
     {
       "id": "device-sqlite-engine",
-      "status": "not-run"
+      "status": "verified",
+      "artifact": "tools/device/evidence/iphone-12-pro.jsonl and tools/device/evidence/galaxy-a14.jsonl",
+      "device": "iPhone 12 Pro and Samsung Galaxy A14",
+      "os": "iOS 18.3 and Android 15",
+      "date": "2026-12-28"
     },
     {
       "id": "device-op-sqlite-engine",
-      "status": "not-run"
+      "status": "verified",
+      "artifact": "tools/device/evidence/iphone-12-pro.jsonl and tools/device/evidence/galaxy-a14.jsonl",
+      "device": "iPhone 12 Pro and Samsung Galaxy A14",
+      "os": "iOS 18.3 and Android 15",
+      "date": "2026-12-28"
     },
     {
       "id": "restore-binding",
-      "status": "not-run"
+      "status": "verified",
+      "artifact": "tools/device/evidence/iphone-12-pro.jsonl and tools/device/evidence/galaxy-a14.jsonl",
+      "device": "iPhone 12 Pro and Samsung Galaxy A14",
+      "os": "iOS 18.3 and Android 15",
+      "date": "2026-12-28"
     }
   ]
 }

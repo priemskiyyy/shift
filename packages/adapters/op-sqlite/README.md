@@ -41,7 +41,7 @@ Pass `queue` to `new Shift({ queue, runtime, tasks, namespace })`. See [choosing
 
 ## Tests
 
-The adapter passes the shared conformance suite through a module shaped like op-sqlite over real `node:sqlite` connections, and a contract file type-checks the real SDK against `OpSqliteLike`. That is a desktop result: the adapter has not run on a device, and native certification is pending: see [verification](../../../docs/verification.md).
+The adapter passes the shared conformance suite through a module shaped like op-sqlite over real `node:sqlite` connections, and a contract file type-checks the real SDK against `OpSqliteLike`. It also ran on an iPhone 12 Pro and a Samsung Galaxy A14: see [verification](../../../docs/verification.md#on-real-phones).
 
 ## License
 

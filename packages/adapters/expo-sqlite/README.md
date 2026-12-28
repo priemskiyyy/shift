@@ -40,7 +40,7 @@ Pass `queue` to `new Shift({ queue, runtime, tasks, namespace })`. See the [Expo
 
 ## Tests
 
-The adapter passes the shared conformance suite through a module shaped like `expo-sqlite` over real `node:sqlite` connections that report SQLite 3.50.3. A test checks the connection options, and a contract file type-checks the real SDK against `ExpoSqliteLike`. The mapping is checked, not the device: the adapter has not run on one, and native certification is pending: see [verification](../../../docs/verification.md).
+The adapter passes the shared conformance suite through a module shaped like `expo-sqlite` over real `node:sqlite` connections that report SQLite 3.50.3. A test checks the connection options, and a contract file type-checks the real SDK against `ExpoSqliteLike`. It also ran on an iPhone 12 Pro and a Samsung Galaxy A14: see [verification](../../../docs/verification.md#on-real-phones).
 
 ## License
 

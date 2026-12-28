@@ -52,7 +52,7 @@ Both device adapters are thin mappings over one engine, `@priemskiyyy/shift-sqli
 | `@priemskiyyy/shift-expo-sqlite` | `expo-sqlite` 57               | 3.50.3                           | `delete`                   |
 | `@priemskiyyy/shift-op-sqlite`   | `@op-engineering/op-sqlite` 18 | 3.53.4                           | `wal`                      |
 
-The versions are read from the vendored sources of expo-sqlite 57.0.3 and op-sqlite 18.2.5. That a device actually loads that engine is the `device-sqlite-engine` evidence record, which is `not-run`: see [verification](verification.md).
+The versions are read from the vendored sources of expo-sqlite 57.0.3 and op-sqlite 18.2.5. An iPhone and an Android phone loaded exactly these: see [verification](verification.md#on-real-phones).
 
 ```ts
 import * as OPSQLite from "@op-engineering/op-sqlite";

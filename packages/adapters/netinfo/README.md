@@ -54,7 +54,7 @@ See also the [Expo setup](../../../docs/expo.md#network-evidence) and [lifecycle
 
 ## Tests
 
-The provider runs the shared `testNetworkProvider` suite on iOS, Android and the web, in both reachability modes, against an in-process fake modeled on NetInfo 12.0.1. A table of reported states, read from NetInfo's iOS, Android and web sources, pins the evidence each one gives, and contract files type-check the real module and state against `NetInfoLike` and `NetInfoStateLike`, and `Platform.OS` against `platform`, under both the default and the `react-native-strict-api` declarations. Native device certification is pending: no run on an iOS or Android device has been recorded for this package. See [verification](../../../docs/verification.md).
+The provider runs the shared `testNetworkProvider` suite on iOS, Android and the web, in both reachability modes, against an in-process fake modeled on NetInfo 12.0.1. A table of reported states, read from NetInfo's iOS, Android and web sources, pins the evidence each one gives, and contract files type-check the real module and state against `NetInfoLike` and `NetInfoStateLike`, and `Platform.OS` against `platform`, under both the default and the `react-native-strict-api` declarations. It also ran on an iPhone 12 Pro and a Samsung Galaxy A14: see [verification](../../../docs/verification.md#on-real-phones).
 
 ## License
 

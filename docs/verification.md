@@ -41,11 +41,11 @@ pnpm verify:release   # release metadata, and a report of the native device reco
 | The example in a browser                                   | `pnpm test:examples` builds the Expo example for the web and drives it in Chromium with Playwright: a lost answer is retried, a rejected request fails for good, a job killed mid-run resumes from its checkpoint and the simulated server applies every page once, and skipping the clock past a running lease recovers the job. It exercises the web build, not a device.                                                                                         |
 | The Expo example                                           | `pnpm test:expo` exports the complete example for iOS and Android. That proves the module graph bundles. It does not launch the app or deliver a background callback.                                                                                                                                                                                                                                                                                               |
 
-The workspace installs one version of each SDK, so the contracts above only speak for that version. `pnpm test:peers` installs the lowest and the highest version every adapter's peer range admits, and the first version above it, into a scratch directory and runs the same `*.contracts.ts` against them. A failure inside the range is a broken claim and fails the run. Above the range it is information. The command needs the network and the built packages, and it is not part of `check:release`. It checks types, not behavior: nothing here has run against an SDK on a device.
+The workspace installs one version of each SDK, so the contracts above only speak for that version. `pnpm test:peers` installs the lowest and the highest version every adapter's peer range admits, and the first version above it, into a scratch directory and runs the same `*.contracts.ts` against them. A failure inside the range is a broken claim and fails the run. Above the range it is information. The command needs the network and the built packages, and it is not part of `check:release`. It checks types, not behavior.
 
 ## Native matrix
 
-`compatibility.json` records the exact SDK versions Shift was built against and marks every required native case `not-run`. There are no fabricated device results.
+`compatibility.json` records the exact SDK versions Shift was built against and one record for each required native case. Nine are `verified`, and `ios-natural-wake` is `not-run`. A record names the journal of the run, and `trigger` says whether a debug trigger or the operating system itself began the wake.
 
 Before a stable release, each of these needs a record with `status: "verified"`, and an `artifact`, `device`, `os` and `date`:
 
@@ -66,12 +66,22 @@ Before a stable release, each of these needs a record with `status: "verified"`,
 
 Also exercise unavailable and restricted registration, whether iOS still holds a pending background task request after a `registered: true` observation (scheduling errors are swallowed in native code), network-gated work from a cold wake under `reachability: "ignore"` and `"probe"`, changed scheduler options, a reboot with locked credentials, a logout during an effect, foreground and native overlap, long-lived SQLite readers, and the `Info.plist` and Android configuration of the built binary.
 
+## On real phones
+
+On 28 December 2026 a private app, [`tools/device`](https://github.com/priemskiyyy/shift/tree/main/tools/device), ran the native cases as release builds on an iPhone 12 Pro with iOS 18.3 and on a Samsung Galaxy A14 with Android 15:
+
+- **Engines.** `expo-sqlite` loaded SQLite 3.50.3 with the DELETE journal, and `op-sqlite` loaded 3.53.4 with WAL. In one iOS app with both, `op-sqlite` first got the wrong journal. That is fixed in `shift-sqlite` 0.1.0-rc.1, and the fix was run on the same iPhone.
+- **A killed process.** A job of 20 steps was killed in the middle on both phones. After about 70 seconds it went on from its checkpoint, repeated no step, and counted one interruption.
+- **Owners and a restored database.** Both cases passed on both phones.
+- **Wakes on Android.** The operating system began seven. Five started a new process, ran the due jobs in one or two seconds and ended. Two came while the app was open and hidden, ran one job each and hung. That is fixed in `shift-react-native` 0.1.0-rc.1: after it, 14 forced wakes in one hidden process all ended. [What still needs a timer](expo.md#the-backgroundtask-scheduler) does not work there.
+- **Wakes on iOS.** Only with Apple's debug trigger so far. A cold launch ran its jobs without a mounted view. When the trigger said that the time was up, JavaScript heard nothing, as read in the source of Expo. The soft budget ended the callback, and the queue finished both jobs later.
+
 ## What was never run
 
-- No native record in the matrix above has been produced. No iOS or Android device, simulator or emulator has run a Shift callback from this repository.
-- The adapters are exercised against fakes that are type-checked against the real SDKs. `expo-sqlite` and `op-sqlite` have not run on a device, and the SQLite versions in [storage](storage.md#choosing-a-sqlite-adapter) are read from the SDKs' vendored sources, not from a running app.
+- No wake that iOS began by itself. The case is armed and waits for a night on a charger.
+- No other phone, and no other version of iOS or Android.
 - Background delivery frequency, battery behavior and memory use are not measured.
-- The Expo example is bundled for iOS and Android and run in a browser. It has never been launched on a device.
+- The Expo example is bundled for iOS and Android and run in a browser. The phones ran `tools/device`, not the example.
 
 ## Operational limits
 
