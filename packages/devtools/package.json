@@ -1,6 +1,6 @@
 {
   "name": "@priemskiyyy/shift-devtools",
-  "version": "0.1.0-rc.0",
+  "version": "0.1.0-rc.1",
   "description": "A passive, payload-free inspector model for Shift.",
   "type": "module",
   "license": "MIT",
