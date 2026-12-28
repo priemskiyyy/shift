@@ -398,3 +398,24 @@
 {"at":"2026-12-28T22:15:53.025Z","launch":"d98e67e4","name":"note","data":{"job":"b0b80b49-b18f-43e8-8589-c5087d52937f","label":"5","appState":"active"}}
 {"at":"2026-12-28T22:15:53.041Z","launch":"d98e67e4","name":"gated","data":{"job":"098427b2-c7b6-4f01-96b7-9300f8307675","label":"5","appState":"active"}}
 {"at":"2026-12-28T22:15:53.070Z","launch":"d98e67e4","name":"callback-finished","data":{"result":1,"appState":"active","event":"F2B271A7-21E8-494C-899E-1F03CF2CE93D"}}
+{"at":"2026-12-28T22:25:44.723Z","launch":"3b499cdc","name":"launch","data":{"appState":"inactive"}}
+{"at":"2026-12-28T22:25:44.745Z","launch":"3b499cdc","name":"mounted","data":{"appState":"inactive"}}
+{"at":"2026-12-28T22:25:44.749Z","launch":"3b499cdc","name":"case-started","data":{"case":"op-engine"}}
+{"at":"2026-12-28T22:25:44.760Z","launch":"3b499cdc","name":"storage-facts","data":{"kind":"op-sqlite","facts":{"version":"3.50.3","source":"2026-07-24 19:02:57 bf7c7f30031888f4e796e429ab3978879485813aaca6f641c7b33e4e09459bcc","journal":"wal","synchronous":2}}}
+{"at":"2026-12-28T22:25:44.770Z","launch":"3b499cdc","name":"app-state","data":{"state":"active"}}
+{"at":"2026-12-28T22:25:44.776Z","launch":"3b499cdc","name":"note","data":{"job":"5948991d-6629-46ba-b71c-c7fef677072e","label":"engine","appState":"active"}}
+{"at":"2026-12-28T22:25:44.780Z","launch":"3b499cdc","name":"case-finished","data":{"case":"op-engine","pass":true,"checks":[{"claim":"selects the wal journal","pass":true,"seen":"wal"},{"claim":"another connection reads the wal journal","pass":true,"seen":"wal"},{"claim":"keeps synchronous at 2","pass":true,"seen":"2"},{"claim":"names the SQLite it loaded","pass":true,"seen":"3.50.3"},{"claim":"runs a job","pass":true,"seen":"succeeded"},{"claim":"finds the finished job after the file is reopened","pass":true,"seen":"succeeded"}]}}
+{"at":"2026-12-28T22:25:53.018Z","launch":"c6cacbbf","name":"launch","data":{"appState":"inactive"}}
+{"at":"2026-12-28T22:25:53.041Z","launch":"c6cacbbf","name":"mounted","data":{"appState":"inactive"}}
+{"at":"2026-12-28T22:25:53.044Z","launch":"c6cacbbf","name":"case-started","data":{"case":"wake-arm"}}
+{"at":"2026-12-28T22:25:53.064Z","launch":"c6cacbbf","name":"background-status","data":{"status":"ready","desired":{"enabled":true,"adapter":"expo-background-task","revision":4,"signature":"{\"registration\":\"dev.priemskiyyy.shift.evidence.jobs\",\"minutes\":15}"},"observed":{"availability":"available","registered":true,"interval":900000,"inspected":1798496753062,"expiration":"soft-only","issues":[]}}}
+{"at":"2026-12-28T22:25:53.179Z","launch":"c6cacbbf","name":"app-state","data":{"state":"active"}}
+{"at":"2026-12-28T22:25:53.305Z","launch":"c6cacbbf","name":"case-finished","data":{"case":"wake-arm","pass":true,"checks":[{"claim":"the system holds the registration","pass":true,"seen":true}]}}
+{"at":"2026-12-28T22:26:14.189Z","launch":"c6cacbbf","name":"app-state","data":{"state":"inactive"}}
+{"at":"2026-12-28T22:26:14.824Z","launch":"c6cacbbf","name":"app-state","data":{"state":"background"}}
+{"at":"2026-12-28T22:41:54.181Z","launch":"c6cacbbf","name":"callback-started","data":{"appState":"background","event":"97315A85-CA2F-4436-BFE8-888B02586690"}}
+{"at":"2026-12-28T22:41:54.268Z","launch":"c6cacbbf","name":"note","data":{"job":"6ea96350-7b2a-4647-bf58-8ab86de7bed6","label":"6","appState":"background"}}
+{"at":"2026-12-28T22:41:54.307Z","launch":"c6cacbbf","name":"gated","data":{"job":"1daf73f0-941e-4e94-9743-eaaf94f02697","label":"6","appState":"background"}}
+{"at":"2026-12-28T22:41:54.349Z","launch":"c6cacbbf","name":"note","data":{"job":"e366b7fb-016e-4a0e-a32f-f4f093d8dc5f","label":"0","appState":"background"}}
+{"at":"2026-12-28T22:41:54.375Z","launch":"c6cacbbf","name":"gated","data":{"job":"0476bd06-7ee7-4ae7-aac1-25d982e80aeb","label":"0","appState":"background"}}
+{"at":"2026-12-28T22:41:54.388Z","launch":"c6cacbbf","name":"callback-finished","data":{"result":1,"appState":"background","event":"97315A85-CA2F-4436-BFE8-888B02586690"}}

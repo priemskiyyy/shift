@@ -30,3 +30,16 @@
 {"at":"2026-12-28T22:18:24.172Z","launch":"3717dca3","name":"callback-finished","data":{"result":1,"appState":"background","event":"0f999d52-5059-40ad-a136-f7e011227e6f"}}
 {"at":"2026-12-28T22:18:26.729Z","launch":"3717dca3","name":"callback-started","data":{"appState":"background","event":"c34416f5-fa89-4c08-9fca-2a64051fa658"}}
 {"at":"2026-12-28T22:18:26.775Z","launch":"3717dca3","name":"callback-finished","data":{"result":1,"appState":"background","event":"c34416f5-fa89-4c08-9fca-2a64051fa658"}}
+{"at":"2026-12-28T22:22:12.890Z","launch":"57b9bf4a","name":"launch","data":{"appState":"active"}}
+{"at":"2026-12-28T22:22:12.903Z","launch":"57b9bf4a","name":"app-state","data":{"state":"active"}}
+{"at":"2026-12-28T22:22:13.174Z","launch":"57b9bf4a","name":"mounted","data":{"appState":"active"}}
+{"at":"2026-12-28T22:22:13.180Z","launch":"57b9bf4a","name":"case-started","data":{"case":"wake-arm"}}
+{"at":"2026-12-28T22:22:13.549Z","launch":"57b9bf4a","name":"background-status","data":{"status":"ready","desired":{"enabled":true,"adapter":"expo-background-task","revision":2,"signature":"{\"registration\":\"dev.priemskiyyy.shift.evidence.jobs\",\"minutes\":15}"},"observed":{"availability":"available","registered":true,"interval":900000,"inspected":1798496533465,"expiration":"soft-only","issues":[]}}}
+{"at":"2026-12-28T22:22:26.418Z","launch":"57b9bf4a","name":"app-state","data":{"state":"background"}}
+{"at":"2026-12-28T22:22:26.527Z","launch":"57b9bf4a","name":"case-finished","data":{"case":"wake-arm","pass":true,"checks":[{"claim":"the system holds the registration","pass":true,"seen":true}]}}
+{"at":"2026-12-28T22:39:32.521Z","launch":"57b9bf4a","name":"callback-started","data":{"appState":"background","event":"8f4a51c3-79fd-4f60-9515-50bcf4e9f778"}}
+{"at":"2026-12-28T22:39:32.858Z","launch":"57b9bf4a","name":"note","data":{"job":"7755047d-9a05-46d4-b82d-cd13e6130f10","label":"0","appState":"background"}}
+{"at":"2026-12-28T22:39:33.129Z","launch":"57b9bf4a","name":"note","data":{"job":"fce561a5-a0c6-4765-87e2-dd09a0b303f2","label":"3","appState":"background"}}
+{"at":"2026-12-28T22:39:33.446Z","launch":"57b9bf4a","name":"gated","data":{"job":"14a7ca1f-2148-4eca-98d0-f20e6821c42c","label":"0","appState":"background"}}
+{"at":"2026-12-28T22:39:33.678Z","launch":"57b9bf4a","name":"gated","data":{"job":"0e0e6ac8-4099-40d1-9d7a-11b2317bd376","label":"3","appState":"background"}}
+{"at":"2026-12-28T22:39:33.744Z","launch":"57b9bf4a","name":"callback-finished","data":{"result":1,"appState":"background","event":"8f4a51c3-79fd-4f60-9515-50bcf4e9f778"}}

@@ -19,9 +19,13 @@ Each case is a link: `shift-evidence://case/<name>`. The names are in `src/cases
 | `expo-engine`, `op-engine`, `owners`       | One link is enough                                               |
 | `crash-write`, then `crash-read`           | Kill the process while the job runs                              |
 | `restore-write`, then `restore-read`       | Close the app                                                    |
-| `carried-read`                             | Install the build of `index.op.tsx` first, without `expo-sqlite` |
+| `carried-read`                             | Install the build of `index.op.tsx` first, see below             |
 | `wake-arm`, then `wake-read`               | Leave the phone on Wi-Fi and a charger, for a night on an iPhone |
 | `expiration-arm`, then `expiration-finish` | Put the app into the background                                  |
+
+`index.op.tsx` is an app with `op-sqlite` alone, which runs its cases at the start. Remove `expo-sqlite` from `package.json` and from the plugins in `app.json`, prebuild, and build with `ENTRY_FILE=index.op.tsx`.
+
+A debug wake on an iPhone starts from a file: push `{ "expireAfter": null }`, or a number of seconds after which the time of the system is over, as `Documents/plan.json` with `xcrun devicectl device copy to`, and launch the app. It does so once and deletes the file.
 
 Read the journal with `xcrun devicectl device copy from` on an iPhone, or with `adb exec-out run-as` on Android, which needs `debuggable true` in the generated `android/app/build.gradle`.
 
@@ -31,12 +35,14 @@ A build after a change in `packages/` needs a new bundle. Gradle does not see th
 
 Raw journals of 28 December 2026, one event on each line. `launch` names the process.
 
-| File                          | Phone                                                                                                                               |
-| ----------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
-| `iphone-12-pro.jsonl`         | iPhone 12 Pro, iOS 18.3                                                                                                             |
-| `galaxy-a14.jsonl`            | Samsung Galaxy A14, Android 15                                                                                                      |
-| `galaxy-a14-hidden-app.jsonl` | The same Galaxy with the fix of `shift-react-native` 0.1.0-rc.1: 14 wakes in one hidden process, forced with `cmd jobscheduler run` |
+| File                          | Phone                                                                                                                                                                                                 |
+| ----------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `iphone-12-pro.jsonl`         | iPhone 12 Pro, iOS 18.3                                                                                                                                                                               |
+| `galaxy-a14.jsonl`            | Samsung Galaxy A14, Android 15                                                                                                                                                                        |
+| `galaxy-a14-hidden-app.jsonl` | The same Galaxy with the fix of `shift-react-native` 0.1.0-rc.1: 14 wakes in one hidden process, forced with `cmd jobscheduler run`, that found no due job, and one from Android itself that ran four |
 
-- **Debug triggers.** On the iPhone every wake is one: `debug-launch` and `debug-expiration` say so. On the Galaxy the wake at 19:26 UTC was forced over adb. Those at 19:41, 19:56, 20:14, 20:29, 20:44, 21:12 and 21:42 UTC came from Android itself.
+- **Debug triggers.** On the iPhone `debug-launch` and `debug-expiration` name them, before 19:27 UTC. The wakes at 22:15 UTC, with the app open in front, and at 22:41 UTC, with the app hidden, came from iOS itself. On the Galaxy the wake at 19:26 UTC was forced over adb. Those at 19:41, 19:56, 20:14, 20:29, 20:44, 21:12, 21:42 and 22:39 UTC came from Android itself.
+- **The expiration.** Of the two debug expirations only the one at 19:26 UTC came in the middle of a callback. The one at 19:23 UTC came 3 milliseconds after its end.
+- **Cleared data.** The data of the app was cleared at 19:16 UTC on the iPhone and at 20:52 UTC on the Galaxy, so a job from before does not come back after it.
 - **Cases that failed.** `op-engine` and `carried-read` failed on the iPhone at 19:14 UTC and passed at 21:59 UTC with the fix of `shift-sqlite` 0.1.0-rc.1. The first `crash-read` on each phone failed because the case itself looked at the wrong counter: it expected a stall, and a killed process counts as an interruption.
 - **Two wakes without an end.** Those of 21:12 and 21:42 UTC on the Galaxy started and never finished. That is the bug that `shift-react-native` 0.1.0-rc.1 fixes.
