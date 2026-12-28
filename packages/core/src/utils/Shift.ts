@@ -423,12 +423,13 @@ export class Shift<in out TRegistry extends Record<string, TaskDefinition>> {
       finish = resolve;
     });
 
-    // A scheduler is code of an adapter. What it throws is told once everything else is closed.
     const background = new Promise<void>((resolve) => {
       resolve(this.background.close());
     });
 
-    background.catch(() => {});
+    background.catch(() => {
+      // A scheduler is code of an adapter. The promise below tells what it threw, once everything else is closed.
+    });
 
     for (const name in this.#tasks) {
       this.#tasks[name]?.close();
