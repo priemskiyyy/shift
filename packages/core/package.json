@@ -63,7 +63,7 @@
   },
   "dependencies": {
     "@noble/hashes": "^2.4.0",
-    "zod": "^4.1.12"
+    "zod": "^4.6.6"
   },
   "bugs": {
     "url": "https://github.com/priemskiyyy/shift/issues"
