@@ -90,6 +90,8 @@ In the evening of the same day both phones got the build in which a duration is 
 - **iOS.** Apple's debug trigger began a wake on a cold launch in the background. The 96 jobs that were due, 48 of them gated, ran once each in 0.7 seconds. The other 196 did not change. They had become due in the eight hours before, and iOS had begun no wake in that time.
 - **Cases.** `expo-engine` and `owners` passed on both phones.
 
+At 19:17 UTC iOS began a wake by itself with that build. The app had gone to the background 15 minutes before, on a charger and on Wi-Fi, and its process was still there. Four plain jobs and four gated ones ran one after the other, and the callback ended after 0.6 seconds.
+
 That evening the [Expo example](https://github.com/priemskiyyy/shift/tree/main/examples/expo) ran on the Galaxy too, as a release build with `expo-sqlite`, `shift-react` and `shift-devtools`. Its server, the lost answer and the offline switch are simulated inside of the app. The results were read from the screen, so there is no journal:
 
 - **A report of six pages.** The server applied each page once, and the screen followed the job from queued to done.
@@ -103,7 +105,7 @@ That evening the [Expo example](https://github.com/priemskiyyy/shift/tree/main/e
 ## What was never run
 
 - No other phone, and no other version of iOS or Android.
-- With the network from Reach: a wake without a network on the iPhone, a wake that iOS began by itself, and `internet: "reported"` on either phone. The build in which a duration is a text was not left waiting for such a wake of iOS.
+- With the network from Reach: a wake without a network on the iPhone, a wake that iOS began by itself for an app whose process was gone, and `internet: "reported"` on either phone.
 - Background delivery frequency, battery behavior and memory use are not measured.
 - The Expo example did not run on an iPhone, so `shift-react` and `shift-devtools` did not run on iOS.
 
