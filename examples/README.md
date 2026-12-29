@@ -37,7 +37,7 @@ Run it on a device with `pnpm --filter example-expo ios` or `android`. Every exa
 | The queue, retries, leases, checkpoints and owners are Shift's | The field server and its faults, which only the lab switches |
 | On a device: SQLite storage, NetInfo and background tasks      | The clock jump and the app restart, which the lab performs   |
 
-The web preview keeps its queue in memory, so a reload starts over, and it has no background scheduler. Durability across restarts and OS-scheduled wakes need a device: see `docs/verification.md`. Nothing in this example has been run on a device yet.
+The web preview keeps its queue in memory, so a reload starts over, and it has no background scheduler. Durability across restarts and OS-scheduled wakes need a device: see `docs/verification.md`. The example ran on a Samsung Galaxy A14, and not on an iPhone.
 
 ## Run it
 

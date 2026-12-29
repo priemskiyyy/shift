@@ -67,7 +67,7 @@ Each job item has `id`, `task`, `state`, `payload`, `counts`, `timestamps`, `eff
 - **`background` can be stale.** It shows the last report. It stays `uninitialized` (or `unconfigured` without a scheduler) until scheduling is enabled, refreshed or inspected, or a job is explained.
 - **Listener failures are isolated.** A listener that throws does not affect the others.
 
-The devtools did not run on a phone. The core and the scheduler that they report on ran on two, an iPhone 12 Pro and a Samsung Galaxy A14: see [what was seen](../../docs/verification.md#on-real-phones). Nothing is promised about how often a system wakes an app.
+The devtools ran on a Samsung Galaxy A14, as the timeline of the Expo example, and not on an iPhone: see [what was seen](../../docs/verification.md#on-real-phones). Nothing is promised about how often a system wakes an app.
 
 ## Documentation
 

@@ -83,7 +83,7 @@ export const Application = () => (
 - **Subscriptions follow React.** They clean up under Strict Mode and move when a handle is replaced. Handles are cached, so asking for the same task, job or query during render does not resubscribe.
 - **Server renders read `uninitialized`.** Subscriptions begin on the client, so hydration matches.
 
-This binding did not run on a phone. The core and its adapters ran on two, an iPhone 12 Pro and a Samsung Galaxy A14: see [what was seen](../../docs/verification.md#on-real-phones).
+This binding ran on a Samsung Galaxy A14, in the Expo example, and not on an iPhone: see [what was seen](../../docs/verification.md#on-real-phones).
 
 ## Documentation
 
