@@ -30,7 +30,7 @@ ESLint enforces every rule it can check, and `pnpm test:lint` proves each one wi
 
 Shift never throws into its host at runtime. The only synchronous throws are `ShiftError` for options that cannot work, built as `new ShiftError({ code, message, cause })`. A runtime condition such as a full queue is an answer: `enqueue` returns `accepted`, `rejected` or `unknown`, and handles created after disposal report a `disposed` snapshot.
 
-Two focused dependencies are intentional, both with caret ranges so a consumer keeps one copy: Zod parses persisted protocol records and derives their TypeScript contracts, and Noble hashes supplies portable SHA-256. Application task validators use Standard Schema, independently of Zod. Core has no provider, React, React Native, browser or Node runtime dependency. Every other package has no runtime dependency.
+Two focused dependencies are intentional, both with caret ranges so a consumer keeps one copy: Zod parses persisted protocol records and derives their TypeScript contracts, and Noble hashes supplies portable SHA-256. Noon reads durations. It is a `devDependency` that tsdown bundles, so nobody has to install it. Application task validators use Standard Schema, independently of Zod. Core has no provider, React, React Native, browser or Node runtime dependency. Every other package has no runtime dependency.
 
 ## Adapters
 

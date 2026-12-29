@@ -1,4 +1,5 @@
-import type { Duration } from "src/types/Duration";
+import type { Duration } from "@priemskiyyy/noon";
+
 import type { QueueAdapter } from "src/types/QueueAdapter";
 import type { ReachLike } from "src/types/ReachLike";
 import type { SchedulerAdapter } from "src/types/SchedulerAdapter";

@@ -4,10 +4,10 @@ export { Shift } from "src/utils/Shift";
 export { ShiftError } from "src/utils/ShiftError";
 export { task } from "src/utils/task";
 
+export type { Duration } from "@priemskiyyy/noon";
 export type { BackgroundReport } from "src/types/BackgroundReport";
 export type { DiagnosticCode } from "src/types/DiagnosticCode";
 export type { DiagnosticEvent } from "src/types/DiagnosticEvent";
-export type { Duration } from "src/types/Duration";
 export type { EnqueueResult } from "src/types/EnqueueResult";
 export type { ExecutionOpportunity } from "src/types/ExecutionOpportunity";
 export type { JobBlocker } from "src/types/JobBlocker";

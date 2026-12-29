@@ -105,7 +105,7 @@ test("running after disposal rejects instead of throwing synchronously", async (
 
   await jobs.dispose();
   await expect(jobs.run()).rejects.toMatchObject({ code: "DISPOSED" });
-  await expect(jobs.run({ budget: { seconds: 1 } })).rejects.toMatchObject({
+  await expect(jobs.run({ budget: "1s" })).rejects.toMatchObject({
     code: "DISPOSED",
   });
 });
@@ -177,7 +177,7 @@ test("a retention window prunes the payload of old settled jobs when the Shift s
     runtime,
     queue,
     tasks: { work },
-    retention: { payload: { hours: 1 } },
+    retention: { payload: "1h" },
   });
 
   await second.start();
@@ -219,7 +219,7 @@ test("a pruned job still reports how it failed", async () => {
     runtime,
     queue,
     tasks: { work },
-    retention: { payload: { hours: 1 } },
+    retention: { payload: "1h" },
   });
 
   await second.start();
@@ -239,7 +239,7 @@ test("a retention window must be a positive duration", () => {
     createShift({
       namespace: "retention-invalid",
       tasks,
-      retention: { payload: { seconds: 0 } },
+      retention: { payload: "0s" },
     }),
   ).toThrowError(expect.objectContaining({ code: "INVALID_CONFIGURATION" }));
 });

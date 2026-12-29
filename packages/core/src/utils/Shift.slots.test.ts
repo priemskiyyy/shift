@@ -56,7 +56,7 @@ test("a candidate that finds every slot busy waits for one instead of being skip
 
   accepted(await jobs.task("long").enqueue());
 
-  const opening = jobs.run({ budget: { seconds: 3 } });
+  const opening = jobs.run({ budget: "3s" });
 
   await longStarted;
   // The handler outlives its opportunity and keeps one of the two slots.
@@ -67,7 +67,7 @@ test("a candidate that finds every slot busy waits for one instead of being skip
   accepted(await jobs.task("plain").enqueue("second"));
   await runtime.advance(1000);
 
-  const report = jobs.run({ budget: { seconds: 3 } });
+  const report = jobs.run({ budget: "3s" });
 
   await runtime.advance(0);
   expect(ran).toEqual(["first"]);
@@ -148,7 +148,7 @@ test("candidates claim the free slot in scan order even when an earlier one is s
 
   accepted(await jobs.task("long").enqueue());
 
-  const opening = jobs.run({ budget: { seconds: 3 } });
+  const opening = jobs.run({ budget: "3s" });
 
   await longStarted;
   await runtime.advance(3000);
@@ -156,7 +156,7 @@ test("candidates claim the free slot in scan order even when an earlier one is s
   accepted(await jobs.task("fresh").enqueue());
   await runtime.advance(1000);
 
-  const report = jobs.run({ budget: { seconds: 20 } });
+  const report = jobs.run({ budget: "20s" });
 
   await runtime.advance(0);
   finishMigration();

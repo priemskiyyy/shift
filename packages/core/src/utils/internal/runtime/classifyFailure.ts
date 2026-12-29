@@ -1,8 +1,9 @@
+import { is, ms } from "@priemskiyyy/noon";
+
 import type { Settlement } from "src/types/Settlement";
 import type { ShiftRuntime } from "src/types/ShiftRuntime";
 import type { StoredJob } from "src/types/StoredJob";
 import { BACKOFF_DOUBLINGS } from "src/utils/constants/limits";
-import { durationSchema } from "src/utils/internal/schema/durationSchema";
 import { PermanentJobError } from "src/utils/PermanentJobError";
 import { RetryableJobError } from "src/utils/RetryableJobError";
 import { ShiftError } from "src/utils/ShiftError";
@@ -47,12 +48,10 @@ export const classifyFailure = (options: {
       : base;
 
   // A retry hint that is not a valid duration is ignored: the backoff still applies.
-  const hint =
-    error instanceof RetryableJobError && error.retryAfter !== undefined
-      ? durationSchema.safeParse(error.retryAfter)
-      : null;
-
-  const retryAfter = hint?.success ? hint.data : 0;
+  const retryAfter =
+    error instanceof RetryableJobError && is.duration(error.retryAfter)
+      ? ms(error.retryAfter)
+      : 0;
 
   outcome.retry = Math.max(jitter, retryAfter);
 

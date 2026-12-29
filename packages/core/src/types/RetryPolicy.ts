@@ -1,4 +1,4 @@
-import type { Duration } from "src/types/Duration";
+import type { Duration } from "@priemskiyyy/noon";
 
 /**
  * How many times a failed run is retried, and how long to wait between
@@ -9,8 +9,8 @@ import type { Duration } from "src/types/Duration";
  * const retry: RetryPolicy = {
  *   maxRetries: 4,
  *   backoff: {
- *     initial: { seconds: 2 },
- *     max: { seconds: 20 },
+ *     initial: "2s",
+ *     max: "20s",
  *     jitter: "none",
  *   },
  * };

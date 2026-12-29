@@ -1,4 +1,4 @@
-import type { Duration } from "src/types/Duration";
+import type { Duration } from "@priemskiyyy/noon";
 
 /**
  * A failure that asks for a later retry, such as a server's Retry-After. Any
@@ -6,7 +6,7 @@ import type { Duration } from "src/types/Duration";
  *
  * @example
  * ```ts
- * throw new RetryableJobError("Busy", { seconds: 30 });
+ * throw new RetryableJobError("Busy", "30s");
  * ```
  */
 export class RetryableJobError extends Error {

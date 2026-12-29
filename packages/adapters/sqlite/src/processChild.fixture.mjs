@@ -175,7 +175,7 @@ if (mode === "run-hang") {
   const answer = await jobs.task("work").enqueue({ request: { id: "w" } });
 
   send({ type: "enqueued", job: answer.job.id });
-  await jobs.run({ budget: { seconds: 60 } });
+  await jobs.run({ budget: "60s" });
 }
 
 if (mode === "worker") {
@@ -189,7 +189,7 @@ if (mode === "worker") {
 
   while (idle < 3) {
     try {
-      const report = await jobs.run({ budget: { seconds: 10 } });
+      const report = await jobs.run({ budget: "10s" });
 
       started += report.started;
       idle = report.started === 0 ? idle + 1 : 0;

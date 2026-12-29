@@ -13,7 +13,7 @@ export const readCrash = async (): Promise<Check[]> => {
 
   await jobs.start();
 
-  const settled = await jobs.job(found.id).wait({ timeout: { seconds: 120 } });
+  const settled = await jobs.job(found.id).wait({ timeout: "120s" });
 
   await jobs.dispose();
 

@@ -1,4 +1,5 @@
-import type { Duration } from "src/types/Duration";
+import type { Duration } from "@priemskiyyy/noon";
+
 import type { JobExplanation } from "src/types/JobExplanation";
 import type { JobView, SettledJobView } from "src/types/JobView";
 import type { TaskDefinition } from "src/types/TaskDefinition";
@@ -179,7 +180,7 @@ export class JobHandle<TDefinition extends TaskDefinition> {
    *
    * @example
    * ```ts
-   * const result = await job.wait({ timeout: { seconds: 30 } });
+   * const result = await job.wait({ timeout: "30s" });
    * ```
    */
   wait = async (

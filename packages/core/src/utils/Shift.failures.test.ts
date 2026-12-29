@@ -58,7 +58,7 @@ test("heartbeat failure ends authority while physical work retains its reservati
 
   accepted(await jobs.task("work").enqueue());
 
-  const run = jobs.run({ budget: { seconds: 30 } });
+  const run = jobs.run({ budget: "30s" });
 
   await runtime.advance(15_001);
   await run;

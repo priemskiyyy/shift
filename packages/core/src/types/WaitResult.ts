@@ -8,7 +8,7 @@ import type { Observed } from "src/types/Observed";
  *
  * @example
  * ```ts
- * const result = await job.wait({ timeout: { seconds: 30 } });
+ * const result = await job.wait({ timeout: "30s" });
  * ```
  */
 export type WaitResult<TValue, TReady extends TValue = TValue> =

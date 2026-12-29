@@ -3,7 +3,7 @@
  *
  * @example
  * ```ts
- * const report = await jobs.run({ budget: { seconds: 20 } });
+ * const report = await jobs.run({ budget: "20s" });
  * ```
  */
 export type RunReport = {

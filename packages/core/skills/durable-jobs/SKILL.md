@@ -75,7 +75,7 @@ export const jobs = new Shift({
       owned: true,
       input: z.object({ chat: z.string(), text: z.string() }),
       retry: { maxRetries: 5 },
-      timeout: { seconds: 15 },
+      timeout: "15s",
       run: async (message, context) => {
         const [, account] = z
           .tuple([z.literal("account"), z.string()])
@@ -92,7 +92,7 @@ export const jobs = new Shift({
         }
 
         if (answer.status === "busy") {
-          throw new RetryableJobError("Busy.", { seconds: answer.seconds });
+          throw new RetryableJobError("Busy.", `${answer.seconds}s`);
         }
       },
     }),
@@ -143,7 +143,7 @@ export const send = async (
 
 - `accepted` says that the job is stored, and nothing about the server.
 - After `unknown`, enqueue again with the same `request.id` and exactly the same arguments. Without an id of your own it is in `queued.request`.
-- `timing.expires.at` and `timing.notBefore` are moments in epoch milliseconds. `timing.delay` is a duration such as `{ seconds: 5 }`.
+- `timing.expires.at` and `timing.notBefore` are moments in epoch milliseconds. `timing.delay` is a duration such as `"5s"`.
 - `dedupe: { key, mode }` joins a job that waits with the same input. It is not an idempotency key for the server.
 
 ### Handlers

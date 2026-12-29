@@ -1,6 +1,6 @@
+import type { Duration } from "@priemskiyyy/noon";
 import * as z from "zod";
 
-import type { Duration } from "src/types/Duration";
 import type { JobQueryOptions } from "src/types/JobQueryOptions";
 import type { ShiftOptions } from "src/types/ShiftOptions";
 import type { StorageReport } from "src/types/StorageReport";
@@ -352,7 +352,7 @@ export class Shift<in out TRegistry extends Record<string, TaskDefinition>> {
    *
    * @example
    * ```ts
-   * const report = await jobs.run({ budget: { seconds: 20 } });
+   * const report = await jobs.run({ budget: "20s" });
    * ```
    */
   run = async (options: { budget?: Duration; signal?: AbortSignal } = {}) => {

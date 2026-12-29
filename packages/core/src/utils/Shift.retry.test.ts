@@ -1,3 +1,4 @@
+import type { Duration } from "@priemskiyyy/noon";
 import { expect, test } from "vitest";
 
 import { accepted } from "src/mock/accepted";
@@ -18,8 +19,8 @@ test("retries back off exponentially from the initial delay up to the cap", asyn
         retry: {
           maxRetries: 5,
           backoff: {
-            initial: { seconds: 1 },
-            max: { seconds: 5 },
+            initial: "1s",
+            max: "5s",
             jitter: "none",
           },
         },
@@ -61,8 +62,8 @@ test("full jitter scales the backoff by the runtime's randomness and never waits
         retry: {
           maxRetries: 5,
           backoff: {
-            initial: { seconds: 4 },
-            max: { seconds: 4 },
+            initial: "4s",
+            max: "4s",
             jitter: "full",
           },
         },
@@ -97,7 +98,7 @@ test("full jitter scales the backoff by the runtime's randomness and never waits
 
 test("a retry-after longer than the backoff wins, and a shorter one never undercuts it", async () => {
   const runtime = createMockRuntime();
-  let retryAfter = { seconds: 30 };
+  let retryAfter: Duration = "30s";
 
   const jobs = createShift({
     namespace: "retry-after-wins",
@@ -108,8 +109,8 @@ test("a retry-after longer than the backoff wins, and a shorter one never underc
         retry: {
           maxRetries: 5,
           backoff: {
-            initial: { seconds: 1 },
-            max: { seconds: 1 },
+            initial: "1s",
+            max: "1s",
             jitter: "none",
           },
         },
@@ -128,7 +129,7 @@ test("a retry-after longer than the backoff wins, and a shorter one never underc
     value: { timestamps: { eligible: longAt + 30_000 } },
   });
   await runtime.advance(30_000);
-  retryAfter = { seconds: 0 };
+  retryAfter = "0s";
 
   const shortAt = runtime.now();
 
@@ -151,16 +152,16 @@ test("a retry hint that is not a valid duration is ignored and the retry budget 
         retry: {
           maxRetries: 2,
           backoff: {
-            initial: { seconds: 1 },
-            max: { seconds: 1 },
+            initial: "1s",
+            max: "1s",
             jitter: "none",
           },
         },
         run: () => {
           runs += 1;
 
-          // A missing Retry-After header parsed with Number() is NaN.
-          throw new RetryableJobError("busy", { seconds: Number.NaN });
+          // A Retry-After header that is missing or no number is NaN when it is parsed.
+          throw new RetryableJobError("busy", `${Number.NaN}s`);
         },
       }),
     },
@@ -190,14 +191,12 @@ test("an extreme delay parks the job instead of overflowing its counters", async
       later: task({
         retry: { maxRetries: 1 },
         run: (_input, context) =>
-          context.yield({ delay: { milliseconds: Number.MAX_SAFE_INTEGER } }),
+          context.yield({ delay: `${Number.MAX_SAFE_INTEGER}ms` }),
       }),
       retried: task({
         retry: { maxRetries: 1 },
         run: () => {
-          throw new RetryableJobError("later", {
-            milliseconds: Number.MAX_SAFE_INTEGER,
-          });
+          throw new RetryableJobError("later", `${Number.MAX_SAFE_INTEGER}ms`);
         },
       }),
     },

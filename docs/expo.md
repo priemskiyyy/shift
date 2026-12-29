@@ -30,7 +30,7 @@ export const jobs = new Shift({
     taskManager: TaskManager,
     registration: { id: "app.example.shift.workspace" },
     platform: Platform.OS,
-    interval: { minutes: 15 },
+    interval: "15m",
   }),
   // The link state is the evidence a native wake can use: see "Network evidence" below.
   network: new Reach({

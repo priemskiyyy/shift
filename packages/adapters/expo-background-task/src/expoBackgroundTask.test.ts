@@ -180,7 +180,7 @@ test("unowned native task names and unsupported configuration are rejected", () 
       ...fake,
       registration: { id: "short" },
       platform: "ios",
-      interval: { minutes: 1 },
+      interval: "1m",
     }),
   ).toThrow(invalid);
   fake.taskManager.defineTask("foreign", async () => 1);
@@ -436,7 +436,7 @@ test("a configured interval is registered in minutes and a stale scheduler inten
     ...fake,
     registration: { id: "hourly" },
     platform: "android",
-    interval: { minutes: 30 },
+    interval: "30m",
   });
 
   const definition = adapter.define({
@@ -488,7 +488,7 @@ test("an update with another interval registers it on the next refresh, without 
         ...fake,
         registration: { id: "updated" },
         platform: "android",
-        interval: { minutes },
+        interval: `${minutes}m`,
       }),
       tasks: {},
     });

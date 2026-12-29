@@ -35,7 +35,7 @@ export const createOutbox = (options: {
         owned: true,
         input: z.object({ text: z.string() }),
         retry,
-        timeout: { seconds: 10 },
+        timeout: "10s",
         run: async ({ text }, context) => {
           const answer = await api.sendMessage({
             account: getAccount(context.owner.key),

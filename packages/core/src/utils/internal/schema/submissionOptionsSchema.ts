@@ -1,8 +1,9 @@
+import { is, ms } from "@priemskiyyy/noon";
+import type { Duration } from "@priemskiyyy/noon";
 import * as z from "zod";
 
 import { OwnerHandle } from "src/utils/internal/owners/OwnerHandle";
 import { counterSchema } from "src/utils/internal/schema/counterSchema";
-import { durationSchema } from "src/utils/internal/schema/durationSchema";
 import { identitySchema } from "src/utils/internal/schema/identitySchema";
 import { policySchema } from "src/utils/internal/schema/policySchema";
 
@@ -23,7 +24,7 @@ export const submissionOptionsSchema = z.strictObject({
   timing: z
     .union([
       z.strictObject({
-        delay: durationSchema.default(0),
+        delay: z.custom<Duration>(is.duration).transform(ms).default(0),
         expires: expiry,
       }),
       z.strictObject({

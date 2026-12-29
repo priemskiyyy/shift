@@ -42,7 +42,7 @@ test("stop() withdraws foreground demand without waiting for a native callback t
   await jobs.background.enable();
   accepted(await jobs.task("slow").enqueue());
 
-  const delivery = scheduler.controls.deliver({ budget: { seconds: 30 } });
+  const delivery = scheduler.controls.deliver({ budget: "30s" });
 
   await running;
 

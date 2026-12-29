@@ -9,6 +9,7 @@ import { createMockRuntime } from "@priemskiyyy/shift/mock";
 import { z } from "zod";
 
 import type {
+  Duration,
   EnqueueResult,
   QueueAdapter,
   RetryPolicy,
@@ -151,8 +152,8 @@ export class World {
       retry: {
         maxRetries: this.table.maxRetries,
         backoff: {
-          initial: { milliseconds: RETRY.initial },
-          max: { milliseconds: RETRY.max },
+          initial: `${RETRY.initial}ms`,
+          max: `${RETRY.max}ms`,
           jitter: "none",
         },
       },
@@ -280,7 +281,7 @@ export class World {
     }
 
     if (step === "fail-until-later") {
-      throw new RetryableJobError("Later.", { milliseconds: RETRY_AFTER });
+      throw new RetryableJobError("Later.", `${RETRY_AFTER}ms`);
     }
 
     if (step === "defer") {
@@ -332,10 +333,12 @@ export class World {
         ? {}
         : { expires: { at: this.table.now + order.expires } };
 
+    const delay: Duration = `${order.delay}ms`;
+
     const options = (request: { id: string } | null) => ({
       ...(request === null ? {} : { request }),
       priority: order.priority,
-      timing: { delay: { milliseconds: order.delay }, ...expires },
+      timing: { delay, ...expires },
       ...(order.dedupe === null
         ? {}
         : { dedupe: { key: ["law"], mode: order.dedupe } }),

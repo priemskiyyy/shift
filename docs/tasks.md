@@ -14,7 +14,7 @@ export const syncPages = task({
   checkpoint: z.object({ page: z.number() }),
   retry: { maxRetries: 3 },
   constraints: { network: "online" },
-  timeout: { minutes: 2 },
+  timeout: "2m",
   run: async ({ collection }, context) => {
     let page = context.checkpoint?.page ?? 0;
 
@@ -24,9 +24,7 @@ export const syncPages = task({
       });
 
       if (result.status === "rate-limited") {
-        throw new RetryableJobError("Rate limited", {
-          seconds: result.retryAfter,
-        });
+        throw new RetryableJobError("Rate limited", `${result.retryAfter}s`);
       }
 
       if (result.last) {
@@ -143,7 +141,7 @@ A retry needs `retry: { maxRetries }` with at least 1, because `maxRetries` defa
 
 Throwing from the handler never needs a special error to yield or defer: those are return values.
 
-A retry hint that is not a valid `Duration`, such as `Number.NaN` from a missing `Retry-After` header, is ignored and the backoff applies. A delay beyond the safe integer range is capped, so an extreme `retryAfter` or `yield` delay parks the job instead of failing it.
+A retry hint that is not a valid `Duration`, such as `"NaNs"` from a missing `Retry-After` header, is ignored and the backoff applies. A delay beyond the safe integer range is capped, so an extreme `retryAfter` or `yield` delay parks the job instead of failing it.
 
 Shift keeps no message from a handler's error: a failed job reports only its code (`TASK_FAILED` or `TASK_TIMEOUT`) and category. Log inside the handler, then rethrow. See [troubleshooting](troubleshooting.md).
 
@@ -171,7 +169,7 @@ const queued = await jobs.task("syncPages").enqueue(
   {
     request: { id: "sync-photos-2026-10-02" },
     effect: { key: "sync-photos" },
-    timing: { delay: { seconds: 5 }, expires: { at: expires } },
+    timing: { delay: "5s", expires: { at: expires } },
     priority: 1,
     dedupe: { key: ["photos"], mode: "join-pending" },
   },
@@ -191,7 +189,7 @@ const queued = await jobs.task("syncPages").enqueue(
 
 A relative time is a `Duration`: `timing.delay`, `timeout`, `backoff`, `retryAfter`, `yield({ delay })` and the `wait()` timeout. A `timeout` and a `wait()` timeout are counted by a host timer, which holds at most 2,147,483,647 milliseconds (about 24.8 days) and fires at once above it, so `task()` and `wait()` refuse a longer one with `INVALID_CONFIGURATION`. An absolute time is a number of epoch milliseconds, as `runtime.now()` reports: `timing.notBefore`, `timing.expires.at`, `defer({ until })` and `prune({ before })`. Mixing them up is caught for `expires`, because `expires: { at: 3_600_000 }` is a date in 1970 and `enqueue` answers `rejected` with `VALIDATION` instead of expiring the job at once. A `notBefore` or `until` in the wrong unit is still only a different time. A mock test reads the clock of its mock runtime, so use `runtime.now() + 3_600_000` there.
 
-A `Duration` is an object of units that add up: `{ milliseconds }`, `{ seconds }`, `{ minutes }`, `{ hours }` and `{ days }`, each finite and not negative, so `{ minutes: 1, seconds: 30 }` is 90 seconds and `{}` is zero. The total must be a whole number of milliseconds.
+A `Duration` is a text of a number and a unit: `"250ms"`, `"20s"`, `"1.5h"`. The units are `ms`, `s`, `m`, `h` and `d`, nothing stands between them and the number, and the result is rounded to whole milliseconds. TypeScript refuses `"soon"`, `"20"` and `20`. It lets `"20 s"` and `"-5s"` through, and Shift refuses them when it runs. For a number that you have, write it into the text: `` `${seconds}s` ``.
 
 `join-pending` releases its slot when the first job is claimed, so a later enqueue creates a new job. `join-active` holds it until the job is terminal, including while it retries or is quarantined. A dedupe key that already refers to a different input is `DEDUPE_CONFLICT`. A job that waits past its `expires` time can no longer start, so it holds its key only until the next enqueue with that key, which settles it as `expired` and creates a new job.
 

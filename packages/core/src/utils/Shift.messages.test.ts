@@ -41,9 +41,9 @@ test("a retry count error names the option the caller wrote", () => {
 });
 
 test("a duration error names the option it came from", () => {
-  expect(() =>
-    task({ timeout: { seconds: Number.NaN }, run: () => {} }),
-  ).toThrow(/^The task timeout must be/);
+  expect(() => task({ timeout: "20 s", run: () => {} })).toThrow(
+    /^The task timeout must be a duration such as "20s":/,
+  );
 });
 
 test("a whole-value configuration error reads as one sentence", () => {
@@ -84,7 +84,7 @@ test("a limit error names the option and quotes the limit the code enforces", as
 
   const jobs = create({});
 
-  await expect(jobs.run({ budget: { seconds: 1 } })).rejects.toThrow(
+  await expect(jobs.run({ budget: "1s" })).rejects.toThrow(
     `run() needs a budget between ${MINIMUM_BUDGET / 1000} and ${MAXIMUM_BUDGET / 1000} seconds.`,
   );
   await jobs.dispose();

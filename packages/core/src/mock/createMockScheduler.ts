@@ -1,4 +1,5 @@
-import type { Duration } from "src/types/Duration";
+import type { Duration } from "@priemskiyyy/noon";
+
 import type { SchedulerAdapter } from "src/types/SchedulerAdapter";
 import type { SchedulerHost } from "src/types/SchedulerHost";
 import type { SchedulerObservation } from "src/types/SchedulerObservation";
@@ -20,7 +21,7 @@ import { ShiftError } from "src/utils/ShiftError";
  *   tasks,
  * });
  * jobs.background.define();
- * await scheduler.controls.deliver({ budget: { seconds: 5 } });
+ * await scheduler.controls.deliver({ budget: "5s" });
  * ```
  */
 export const createMockScheduler = () => {
@@ -56,7 +57,7 @@ export const createMockScheduler = () => {
         id: host.runtime.randomUUID(),
         source: "native",
         signal: options.signal ?? host.runtime.createAbortController().signal,
-        budget: toMilliseconds(options.budget ?? { seconds: 20 }),
+        budget: toMilliseconds(options.budget ?? "20s"),
       });
     },
   };
