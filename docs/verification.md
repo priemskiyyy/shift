@@ -83,10 +83,17 @@ Those wakes read NetInfo through `shift-netinfo`, which Reach has replaced since
 - **Android.** The process was killed with `am kill`. The operating system began a wake 15 minutes after the registration, in a new process. One plain job and one gated by the network ran, and the callback ended after 0.9 seconds. Before that, two wakes were forced over adb while the app was hidden. Without a network the plain job ran and the gated one stayed. Seven seconds later, with Wi-Fi, the gated one ran.
 - **iOS.** Apple's debug trigger began a wake on a cold launch in the background. Seven plain jobs and seven gated ones ran in 0.2 seconds. Six of each were queued the day before, by the build with `shift-netinfo`.
 
+In the evening of the same day both phones got the build in which a duration is a text. It was installed over the build in which it was an object, with jobs in the queue and without clearing anything:
+
+- **The queues.** After the update and the first launch, the 292 jobs on the iPhone and the 96 on the Galaxy were byte for byte the same.
+- **Android.** The operating system began a wake in a new process. The two jobs that were due, one of them gated by the network, ran once each, and the callback ended after 3.2 seconds. The other 94 did not change.
+- **iOS.** Apple's debug trigger began a wake on a cold launch in the background. The 96 jobs that were due, 48 of them gated, ran once each in 0.7 seconds. The other 196 did not change. They had become due in the eight hours before, and iOS had begun no wake in that time.
+- **Cases.** `expo-engine` and `owners` passed on both phones.
+
 ## What was never run
 
 - No other phone, and no other version of iOS or Android.
-- With the network from Reach: a wake without a network on the iPhone, a wake that iOS began by itself, and `internet: "reported"` on either phone.
+- With the network from Reach: a wake without a network on the iPhone, a wake that iOS began by itself, and `internet: "reported"` on either phone. The build in which a duration is a text was not left waiting for such a wake of iOS.
 - Background delivery frequency, battery behavior and memory use are not measured.
 - The Expo example is bundled for iOS and Android and run in a browser. The phones ran `tools/device`, not the example.
 
