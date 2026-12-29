@@ -90,6 +90,7 @@ for (const [contract, name] of Object.entries({
   backgroundTask: "expo-background-task",
   taskManager: "expo-task-manager",
   netInfo: "@react-native-community/netinfo",
+  reach: "@priemskiyyy/reach",
   react: "react",
   opSqlite: "@op-engineering/op-sqlite",
 })) {

@@ -9,10 +9,11 @@
   },
   "dependencies": {
     "@op-engineering/op-sqlite": "18.2.5",
+    "@priemskiyyy/reach": "0.1.0",
+    "@priemskiyyy/reach-netinfo": "0.1.0",
     "@priemskiyyy/shift": "workspace:*",
     "@priemskiyyy/shift-expo-background-task": "workspace:*",
     "@priemskiyyy/shift-expo-sqlite": "workspace:*",
-    "@priemskiyyy/shift-netinfo": "workspace:*",
     "@priemskiyyy/shift-op-sqlite": "workspace:*",
     "@priemskiyyy/shift-react-native": "workspace:*",
     "@priemskiyyy/shift-sqlite": "workspace:*",

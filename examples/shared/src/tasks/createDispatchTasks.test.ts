@@ -1,4 +1,6 @@
 import { expect, test } from "vitest";
+import { Reach } from "@priemskiyyy/reach";
+import { createMockNetwork, observed } from "@priemskiyyy/reach/mock";
 import { Shift } from "@priemskiyyy/shift";
 import {
   accepted,
@@ -7,6 +9,15 @@ import {
 } from "@priemskiyyy/shift/mock";
 import { createFieldApi } from "../backend/createFieldApi";
 import { createDispatchTasks } from "./createDispatchTasks";
+
+const { adapter } = createMockNetwork({
+  initial: {
+    connection: { status: observed("connected") },
+    internet: { status: observed("online") },
+  },
+});
+
+const network = new Reach({ adapter });
 
 const createFixture = async () => {
   const api = createFieldApi({ latency: 0 });
@@ -17,10 +28,7 @@ const createFixture = async () => {
     runtime,
     queue: createMockQueue(),
     tasks: createDispatchTasks(api),
-    network: {
-      read: async () => ({ online: true, unmetered: true }),
-      subscribe: () => () => {},
-    },
+    network,
   });
 
   const owner = await jobs.owners.activate({
@@ -112,11 +120,6 @@ test("a restart mid-job resumes after the last checkpoint and the server applies
   const api = createFieldApi({ latency: 0 });
   const runtime = createMockRuntime();
   const queue = createMockQueue();
-
-  const network = {
-    read: async () => ({ online: true, unmetered: true }),
-    subscribe: () => () => {},
-  };
 
   // Page 3 never answers, so the first app is "killed" with two pages saved and a request in flight.
   let requested: () => void = () => {};

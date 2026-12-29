@@ -1,17 +1,14 @@
 import { expect, test } from "vitest";
 
-import type { NetworkProvider } from "src/types/NetworkProvider";
 import { accepted } from "src/mock/accepted";
 import { createMockQueue } from "src/mock/createMockQueue";
 import { createMockRuntime } from "src/mock/createMockRuntime";
 import { SCAN_LIMIT } from "src/utils/constants/defaults";
+import { createNetwork, OFFLINE } from "src/utils/network.fixture";
 import { createShift } from "src/utils/Shift.fixture";
 import { task } from "src/utils/task";
 
-const offline: NetworkProvider = {
-  read: async () => ({ online: false, unmetered: false }),
-  subscribe: () => () => {},
-};
+const { network: offline } = createNetwork({ initial: OFFLINE });
 
 test("a job behind more waiting jobs than one pass reads still runs", async () => {
   const runtime = createMockRuntime();

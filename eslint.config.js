@@ -287,6 +287,7 @@ export default tseslint.config(
             "expo-task-manager",
             "react-native",
             "@react-native-community/netinfo",
+            "@priemskiyyy/reach",
           ].map((name) => ({
             name,
             allowTypeImports: true,

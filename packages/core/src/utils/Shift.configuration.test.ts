@@ -110,7 +110,7 @@ test("running after disposal rejects instead of throwing synchronously", async (
   });
 });
 
-test("a task that needs network evidence cannot be registered without a network provider", () => {
+test("a task that needs network evidence cannot be registered without a network", () => {
   expect(() =>
     createShift({
       namespace: "network-required",

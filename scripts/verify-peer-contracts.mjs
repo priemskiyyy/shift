@@ -34,12 +34,6 @@ const adapters = [
     ],
   },
   {
-    name: "netinfo",
-    contracts: "netInfo.contracts.ts",
-    sdks: [{ name: "@react-native-community/netinfo", member: "default" }],
-    companions: () => ["react-native@*", "react@^19.1.0", "@types/react@19"],
-  },
-  {
     name: "expo-sqlite",
     contracts: "expoSqlite.contracts.ts",
     sdks: [{ name: "expo-sqlite", member: "openDatabaseAsync" }],

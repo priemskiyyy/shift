@@ -5,6 +5,7 @@ import { accepted } from "src/mock/accepted";
 import { createMockQueue } from "src/mock/createMockQueue";
 import { createMockRuntime } from "src/mock/createMockRuntime";
 import { createMockScheduler } from "src/mock/createMockScheduler";
+import { createNetwork, OFFLINE } from "src/utils/network.fixture";
 import { createShift } from "src/utils/Shift.fixture";
 import { ShiftError } from "src/utils/ShiftError";
 import { task } from "src/utils/task";
@@ -19,10 +20,7 @@ test("explanations show independent delivery and admission blockers without exec
     runtime,
     scheduler,
     installation: { identity: null },
-    network: {
-      read: async () => ({ online: false, unmetered: false }),
-      subscribe: () => () => {},
-    },
+    network: createNetwork({ initial: OFFLINE }).network,
     tasks: {
       work: task({
         version: 1,

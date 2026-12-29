@@ -21,7 +21,6 @@ test("each entry exports exactly its public runtime names", () => {
   ]);
   expect(Object.keys(testing).sort()).toEqual([
     "createSubmission",
-    "testNetworkProvider",
     "testQueueAdapter",
   ]);
   expect(Object.keys(adapter).sort()).toEqual([
