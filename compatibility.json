@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "status": "implementation-tested-native-certification-pending",
+  "status": "implementation-tested-and-run-on-two-phones",
   "toolchain": {
     "node": "24.16.0",
     "typescript": "6.0.3",

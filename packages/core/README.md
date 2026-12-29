@@ -73,7 +73,7 @@ Entry points: `.` (`Shift`, `task`, `ShiftError`, `RetryableJobError`, `Permanen
 - **Native delivery is not promised.** Scheduling intent is durable, and delivery time belongs to the operating system.
 - **Observation starts nothing.** Handles, queries and diagnostics read committed state. Unknown network evidence keeps gated jobs queued.
 
-Native device certification is pending: see [verification](../../docs/verification.md).
+Shift ran on two phones, an iPhone 12 Pro and a Samsung Galaxy A14: see [what was seen](../../docs/verification.md#on-real-phones). Nothing is promised about how often a system wakes an app.
 
 ## Documentation
 

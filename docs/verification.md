@@ -95,7 +95,7 @@ In the evening of the same day both phones got the build in which a duration is 
 - No other phone, and no other version of iOS or Android.
 - With the network from Reach: a wake without a network on the iPhone, a wake that iOS began by itself, and `internet: "reported"` on either phone. The build in which a duration is a text was not left waiting for such a wake of iOS.
 - Background delivery frequency, battery behavior and memory use are not measured.
-- The Expo example is bundled for iOS and Android and run in a browser. The phones ran `tools/device`, not the example.
+- The Expo example is bundled for iOS and Android and run in a browser. The phones ran `tools/device`, not the example, so `shift-react` and `shift-devtools` did not run on a phone.
 
 ## Operational limits
 
