@@ -9,7 +9,7 @@ skills:
     domain: jobs
     package: packages/core
     path: skills/durable-jobs/SKILL.md
-    description: "Use when an app has work that must survive a restart with @priemskiyyy/shift: declaring tasks, enqueueing jobs and handling all three answers, retries, checkpoints for long work, sending an effect that must not happen twice, one account's jobs and signing out, starting on launch, background wakes, reading a job in the UI, and testing all of it without sleeping. Not for writing a storage, scheduler or network adapter (write-adapter)."
+    description: "Use when an app has work that must survive a restart with @priemskiyyy/shift: declaring tasks, enqueueing jobs and handling all three answers, retries, checkpoints for long work, sending an effect that must not happen twice, one account's jobs and signing out, starting on launch, background wakes, reading a job in the UI, and testing all of it without sleeping. Not for writing a storage or scheduler adapter (write-adapter)."
     sources:
       - src/utils/Shift.ts
       - src/utils/task.ts
@@ -29,16 +29,14 @@ skills:
     domain: adapters
     package: packages/core
     path: skills/write-adapter/SKILL.md
-    description: "Use when connecting something that the shipped packages of @priemskiyyy/shift do not cover: another SQLite driver, another storage, a source of network evidence, another background scheduler or another host runtime. Covers which contract to take, what each one has to guarantee, a commit whose answer is lost, keeping unknown unknown, and proving it with the conformance suites. Not for declaring tasks or enqueueing jobs (durable-jobs)."
+    description: "Use when connecting something that the shipped packages of @priemskiyyy/shift do not cover: another SQLite driver, another storage, another background scheduler or another host runtime. Covers which contract to take, what each one has to guarantee, a commit whose answer is lost, keeping unknown unknown, and proving it with the conformance suite. Not for declaring tasks or enqueueing jobs (durable-jobs)."
     sources:
       - src/adapter.ts
       - src/types/QueueDatabase.ts
       - src/types/QueueTransaction.ts
-      - src/types/NetworkProvider.ts
       - src/types/SchedulerAdapter.ts
       - src/types/ShiftRuntime.ts
       - src/testing/testQueueAdapter.ts
-      - src/testing/testNetworkProvider.ts
       - priemskiyyy/shift:docs/writing-an-adapter.md
     requires:
       - durable-jobs

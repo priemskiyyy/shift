@@ -4,10 +4,10 @@ Shift stores typed jobs and runs them when the host allows it. The skills teach 
 
 ## Domains
 
-| Domain             | Description                                                                                     | Skills        |
-| ------------------ | ----------------------------------------------------------------------------------------------- | ------------- |
-| Work that survives | Declaring tasks, enqueueing jobs, writing handlers that can run again, accounts and tests.      | durable-jobs  |
-| Adapters           | Storage, scheduling, network evidence and host runtimes that the shipped packages do not cover. | write-adapter |
+| Domain             | Description                                                                                | Skills        |
+| ------------------ | ------------------------------------------------------------------------------------------ | ------------- |
+| Work that survives | Declaring tasks, enqueueing jobs, writing handlers that can run again, accounts and tests. | durable-jobs  |
+| Adapters           | Storage, scheduling and host runtimes that the shipped packages do not cover.              | write-adapter |
 
 ## Skill Inventory
 
@@ -30,8 +30,7 @@ Shift stores typed jobs and runs them when the host allows it. The skills teach 
 
 ### write-adapter (3 failure modes)
 
-| #   | Mistake                                | Priority | Source                                        |
-| --- | -------------------------------------- | -------- | --------------------------------------------- |
-| 1   | Calling a lost commit a failure        | CRITICAL | docs/writing-an-adapter.md#a-queue-adapter    |
-| 2   | Handing an option over that is not set | HIGH     | packages/adapters/op-sqlite/src/opSqlite.ts   |
-| 3   | Reading a missing answer as no         | HIGH     | docs/writing-an-adapter.md#a-network-provider |
+| #   | Mistake                                | Priority | Source                                      |
+| --- | -------------------------------------- | -------- | ------------------------------------------- |
+| 1   | Calling a lost commit a failure        | CRITICAL | docs/writing-an-adapter.md#a-queue-adapter  |
+| 2   | Handing an option over that is not set | HIGH     | packages/adapters/op-sqlite/src/opSqlite.ts |

@@ -25,7 +25,7 @@ Run it on a device with `pnpm --filter example-expo ios` or `android`. Every exa
 | Task definitions: validators, retry, checkpoints, yielding, idempotent keys | `shared/src/tasks/createReportTask.ts`, `createPhotoTask.ts`                                   |
 | Enqueue answers and recovering an unknown one with its request ID           | `shared/src/tasks/enqueueRecovering.ts`, `expo/src/state/applicationReducer.ts`                |
 | Owners: ending one crew's session without touching another's jobs           | `shared/src/session/CrewSession.ts`                                                            |
-| Network evidence from NetInfo, and how the lab overrides it                 | `shared/src/network/createLabNetwork.ts`, `expo/src/shift/createDispatch.ts`                   |
+| The network from Reach, and how the lab overrides it                        | `shared/src/network/createLabNetwork.ts`, `expo/src/shift/createDispatch.ts`                   |
 | SQLite storage, the background task and registering it before React mounts  | `expo/index.tsx`, `expo/src/shift/createDispatch.ts`                                           |
 | The React bindings: `Register`, `useJob`, `useJobs` and `useShiftStatus`    | `expo/src/shift/Register.ts`, `Hero`, `JobList` and `DeliveryCard` under `expo/src/components` |
 | Watching Shift without asking it to run anything                            | `expo/src/components/TimelineCard`, which uses the devtools inspector                          |

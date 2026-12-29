@@ -155,7 +155,7 @@ A run that ends without settling is a stall when the process died (the lease exp
 
 ## Constraints and concurrency
 
-`constraints: { network: "online" | "unmetered" }` gates admission on the Shift's [`network` provider](lifecycle.md#network-evidence). Shift reads the evidence before it claims the job. If the evidence says `false`, says `"unknown"` or cannot be read, the job stays queued and the handler is not invoked. Registering such a task without a `network` provider is a configuration error, so the Shift refuses to construct. The check is a preflight: nothing aborts a handler whose connection drops later.
+`constraints: { network: "online" | "unmetered" }` gates admission on the [`network`](lifecycle.md#network-evidence) of the Shift. Shift reads it before it claims the job. If the network is not what the task needs, is unknown or cannot be read, the job stays queued and the handler is not invoked. Registering such a task without a `network` is a configuration error, so the Shift refuses to construct. The check is a preflight: nothing aborts a handler whose connection drops later.
 
 `limits.concurrency` on the Shift caps all running jobs in the namespace, and defaults to 1. There is no per-task or per-key cap: use [owners](ownership.md) to separate accounts and `dedupe` for single flight. A handler that ignores its signal keeps its slot reserved in the process until its promise settles, even after its lease was lost.
 

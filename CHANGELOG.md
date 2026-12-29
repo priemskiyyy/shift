@@ -1,5 +1,12 @@
 # Changelog
 
+## @priemskiyyy/shift 0.1.0-rc.2 - Unreleased
+
+- **Breaking:** `network` takes a `Reach` from `@priemskiyyy/reach` and no longer an object with `read` and `subscribe`. The package `@priemskiyyy/shift-netinfo` is gone. To change over, replace `netInfo({ sdk, platform, reachability: "ignore" })` from `@priemskiyyy/shift-netinfo` with `new Reach({ adapter: netInfo({ sdk, platform, internet: "ignore" }) })`, where `netInfo` comes from `@priemskiyyy/reach-netinfo`. `reachability: "probe"` was the default and is now `internet: "reported"`. You do not have to start the Reach, and Shift never disposes it.
+- **Breaking:** the types `NetworkProvider`, `NetworkEvidence` and `NetworkProviderHarness` and the suite `testNetworkProvider` are gone. The shape that Shift needs is `ReachLike`. A provider of your own becomes an adapter of Reach, and a wrapper around a provider becomes [a wrapper around the Reach](docs/expo.md#network-evidence).
+- **Breaking:** on the web and on platforms other than iOS and Android, `reach-netinfo` answers nothing, so a job that needs the network waits. Use `@priemskiyyy/reach-browser` on the web.
+- Stored jobs do not change. On iOS and Android the same jobs run in the same states of NetInfo as before.
+
 ## @priemskiyyy/shift-react-native 0.1.0-rc.1 - 2026-12-29
 
 - A wake no longer hangs between two jobs on an Android phone that stops timers in a hidden app. `yieldToHost()` waits for a timer or an idle callback, whichever is first. Before, a Samsung Galaxy A14 with Android 15 ran one job of such a wake and then held it for 30 minutes, until Android ended it.

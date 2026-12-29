@@ -2,7 +2,7 @@ library:
   name: shift-workspace
   version: 0.1.0
   repository: https://github.com/priemskiyyy/shift
-  description: Durable, typed jobs for React Native, with adapters for SQLite, background scheduling, network evidence and the host runtime.
+  description: Durable, typed jobs for React Native, with adapters for SQLite, background scheduling and the host runtime.
   primary_framework: react-native
 domains:
   - name: Work that survives
@@ -10,12 +10,12 @@ domains:
     description: Declaring tasks, enqueueing jobs, writing handlers that can run again, accounts and tests.
   - name: Adapters
     slug: adapters
-    description: Storage, scheduling, network evidence and host runtimes that the shipped packages do not cover.
+    description: Storage, scheduling and host runtimes that the shipped packages do not cover.
 skills:
   - name: durable-jobs
     slug: durable-jobs
     domain: jobs
-    description: "Use when an app has work that must survive a restart with @priemskiyyy/shift: declaring tasks, enqueueing jobs and handling all three answers, retries, checkpoints for long work, sending an effect that must not happen twice, one account's jobs and signing out, starting on launch, background wakes, reading a job in the UI, and testing all of it without sleeping. Not for writing a storage, scheduler or network adapter (write-adapter)."
+    description: "Use when an app has work that must survive a restart with @priemskiyyy/shift: declaring tasks, enqueueing jobs and handling all three answers, retries, checkpoints for long work, sending an effect that must not happen twice, one account's jobs and signing out, starting on launch, background wakes, reading a job in the UI, and testing all of it without sleeping. Not for writing a storage or scheduler adapter (write-adapter)."
     packages:
       - "@priemskiyyy/shift"
     tasks:
@@ -54,13 +54,13 @@ skills:
   - name: write-adapter
     slug: write-adapter
     domain: adapters
-    description: "Use when connecting something that the shipped packages of @priemskiyyy/shift do not cover: another SQLite driver, another storage, a source of network evidence, another background scheduler or another host runtime. Covers which contract to take, what each one has to guarantee, a commit whose answer is lost, keeping unknown unknown, and proving it with the conformance suites. Not for declaring tasks or enqueueing jobs (durable-jobs)."
+    description: "Use when connecting something that the shipped packages of @priemskiyyy/shift do not cover: another SQLite driver, another storage, another background scheduler or another host runtime. Covers which contract to take, what each one has to guarantee, a commit whose answer is lost, keeping unknown unknown, and proving it with the conformance suite. Not for declaring tasks or enqueueing jobs (durable-jobs)."
     packages:
       - "@priemskiyyy/shift"
     tasks:
       - "Map a SQLite driver onto the engine"
-      - "Write a queue, a network provider, a scheduler or a runtime"
-      - "Prove an adapter with the conformance suites"
+      - "Write a queue, a scheduler or a runtime"
+      - "Prove a queue adapter with the conformance suite"
     covers: []
     failure_modes:
       - mistake: "Calling a lost commit a failure"
@@ -71,10 +71,5 @@ skills:
       - mistake: "Handing an option over that is not set"
         mechanism: "Native code asks whether the key is there, so `location: undefined` is read as a value. Leave the key out."
         source: "packages/adapters/op-sqlite/src/opSqlite.ts"
-        priority: HIGH
-        status: active
-      - mistake: "Reading a missing answer as no"
-        mechanism: "A reachability that was not measured is no `false`. Answer `unknown`, or a job waits for a network that is there."
-        source: "docs/writing-an-adapter.md#a-network-provider"
         priority: HIGH
         status: active

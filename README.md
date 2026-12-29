@@ -71,7 +71,6 @@ Shift has no recurrence, no exact wake schedule, no transactional outbox and no 
 | [`@priemskiyyy/shift-op-sqlite`](packages/adapters/op-sqlite)                       | The SQLite queue over `@op-engineering/op-sqlite`, with WAL on its bundled SQLite   |
 | [`@priemskiyyy/shift-expo-background-task`](packages/adapters/expo-background-task) | Native callbacks through Expo BackgroundTask                                        |
 | [`@priemskiyyy/shift-react-native`](packages/adapters/react-native)                 | The React Native runtime: `AppState`, clocks, timers and abort controllers          |
-| [`@priemskiyyy/shift-netinfo`](packages/adapters/netinfo)                           | Network evidence over `@react-native-community/netinfo`                             |
 
 Every package is ESM only, side-effect free and typed. The core has two runtime dependencies: Zod for persisted records and Noble hashes for fingerprints. Task schemas use Standard Schema, so any compatible validator works.
 

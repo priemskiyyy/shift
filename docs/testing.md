@@ -184,15 +184,29 @@ console.log((await scheduler.controls.deliver()).started); // 0 until a job exis
 
 ## Network and installation
 
-A `network` provider is a plain object, so a test supplies one directly: `{ read: async () => ({ online: true, unmetered: "unknown" }), subscribe: () => () => {} }`. Evidence that is not exactly `true` keeps a gated job queued. `installation: { identity: null }` keeps jobs unclaimed until the test calls `jobs.installation.verify`.
+A `network` in a test is a real `Reach` over `createMockNetwork` from `@priemskiyyy/reach/mock`, and the test says what it reports:
+
+```ts
+import { Reach } from "@priemskiyyy/reach";
+import { createMockNetwork, observed } from "@priemskiyyy/reach/mock";
+
+export const source = createMockNetwork({
+  initial: {
+    connection: { status: observed("connected") },
+    internet: { status: observed("online") },
+  },
+});
+
+export const network = new Reach({ adapter: source.adapter });
+
+source.emit({ connection: { status: observed("disconnected") } });
+```
+
+A fact that is left out is unknown, and keeps a gated job queued. `installation: { identity: null }` keeps jobs unclaimed until the test calls `jobs.installation.verify`.
 
 ## A queue adapter
 
 `testQueueAdapter` from `@priemskiyyy/shift/testing` registers the conformance checks every queue adapter must pass, through your own test function, so it needs no test runner of its own. See [writing an adapter](writing-an-adapter.md#the-conformance-suite).
-
-## A network provider
-
-`testNetworkProvider` from `@priemskiyyy/shift/testing` registers the conformance checks every network provider must pass, through your own test function. See [writing an adapter](writing-an-adapter.md#a-network-provider).
 
 ## React and devtools
 

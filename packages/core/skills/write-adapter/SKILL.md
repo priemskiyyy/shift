@@ -1,8 +1,8 @@
 ---
 name: write-adapter
-description: "Use when connecting something that the shipped packages of @priemskiyyy/shift do not cover: another SQLite driver, another storage, a source of network evidence, another background scheduler or another host runtime. Covers which contract to take, what each one has to guarantee, a commit whose answer is lost, keeping unknown unknown, and proving it with the conformance suites. Not for declaring tasks or enqueueing jobs (durable-jobs)."
+description: "Use when connecting something that the shipped packages of @priemskiyyy/shift do not cover: another SQLite driver, another storage, another background scheduler or another host runtime. Covers which contract to take, what each one has to guarantee, a commit whose answer is lost, keeping unknown unknown, and proving it with the conformance suite. Not for declaring tasks or enqueueing jobs (durable-jobs)."
 metadata:
-  purpose: "Teach adapters that supply a transaction, a connection or a fact and no rule of the queue, are cold until asked, never guess, and are proven with the shared suites over the real thing."
+  purpose: "Teach adapters that supply a transaction, a connection or a fact and no rule of the queue, are cold until asked, never guess, and are proven with the shared suite over the real thing."
   type: core
   library: "@priemskiyyy/shift"
   library_version: "0.1.0-rc.1"
@@ -10,11 +10,9 @@ sources:
   - src/adapter.ts
   - src/types/QueueDatabase.ts
   - src/types/QueueTransaction.ts
-  - src/types/NetworkProvider.ts
   - src/types/SchedulerAdapter.ts
   - src/types/ShiftRuntime.ts
   - src/testing/testQueueAdapter.ts
-  - src/testing/testNetworkProvider.ts
   - priemskiyyy/shift:docs/writing-an-adapter.md
 requires:
   - durable-jobs
@@ -24,13 +22,13 @@ requires:
 
 An adapter maps something the application already has onto a contract of Shift. The rules of the queue live in the core. If you write one about leases, retries, owners or order, it is in the wrong place.
 
-| You have                         | Write                                                                | Prove it with         |
-| -------------------------------- | -------------------------------------------------------------------- | --------------------- |
-| another SQLite driver            | a mapping onto `SqliteDatabase` for `sqlite()`, never a queue        | `testQueueAdapter`    |
-| a storage that is no SQLite      | a `QueueDatabase`, and `open` ends with `QueueSession.open`          | `testQueueAdapter`    |
-| something that knows the network | a `NetworkProvider`: `read` and `subscribe`                          | `testNetworkProvider` |
-| another thing that wakes the app | a `SchedulerAdapter`: `kind`, `signature`, `define(host)`            | tests of your own     |
-| another host                     | a `ShiftRuntime`, by spreading an existing one and changing a member | tests of your own     |
+| You have                         | Write                                                                | Prove it with      |
+| -------------------------------- | -------------------------------------------------------------------- | ------------------ |
+| another SQLite driver            | a mapping onto `SqliteDatabase` for `sqlite()`, never a queue        | `testQueueAdapter` |
+| a storage that is no SQLite      | a `QueueDatabase`, and `open` ends with `QueueSession.open`          | `testQueueAdapter` |
+| something that knows the network | an adapter of `@priemskiyyy/reach`. `network` takes a `Reach`        | the suite of Reach |
+| another thing that wakes the app | a `SchedulerAdapter`: `kind`, `signature`, `define(host)`            | tests of your own  |
+| another host                     | a `ShiftRuntime`, by spreading an existing one and changing a member | tests of your own  |
 
 ## Rules
 
@@ -102,42 +100,6 @@ export const driverSqlite = (options: {
 - Say `coordination: "database"` only if other processes see the same lock.
 - A commit whose outcome you cannot learn throws `new ShiftError({ code: "SUBMISSION_UNKNOWN", message })`. A failure that certainly stored nothing is `QUEUE_IO`. When in doubt it is unknown: a wrong `QUEUE_IO` makes the user do it twice.
 
-## Network evidence
-
-```ts
-import type { NetworkProvider } from "@priemskiyyy/shift";
-
-type LinkLike = {
-  current: () => Promise<{ connected?: boolean; metered?: boolean }>;
-  watch: (listener: () => void) => { stop: () => void };
-};
-
-export const linkEvidence = (sdk: LinkLike): NetworkProvider => ({
-  read: async () => {
-    const { connected, metered } = await sdk.current();
-
-    if (connected !== true) {
-      return {
-        online: connected === false ? false : "unknown",
-        unmetered: connected === false ? false : "unknown",
-      };
-    }
-
-    return {
-      online: true,
-      unmetered: metered === undefined ? "unknown" : !metered,
-    };
-  },
-  subscribe: (listener) => {
-    const watching = sdk.watch(() => listener());
-
-    return () => watching.stop();
-  },
-});
-```
-
-A gated job runs only on exactly `true`, and `read` has one second before each claim.
-
 ## A scheduler
 
 `define(host)` installs the callback and registers nothing. The callback gives `host.handle({ id, source: "native", signal, budget })` the opportunity and answers the system in its own terms. `reconcile(intent)` registers or unregisters, then looks again. `signature` names every registration option, because Shift refuses a wake whose stored intent has another one until `refresh()` stores the new one.
@@ -189,4 +151,3 @@ Run the suite over the real storage, with two real connections. A fake that you 
 ## Common mistakes
 
 - **`{ name, location: undefined }` in place of `{ name }`.** Native code can ask whether the key is there. Leave the key out.
-- **`!value` for a reachability that was not measured.** That makes it "offline", and a job waits for a network that is there. Answer `"unknown"`.

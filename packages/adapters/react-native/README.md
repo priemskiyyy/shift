@@ -1,6 +1,6 @@
 # @priemskiyyy/shift-react-native
 
-The React Native runtime for Shift. `reactNativeRuntime` maps `AppState`, the host's clocks, timers, randomness and abort controllers onto the `ShiftRuntime` Shift is built on, because Shift's core never touches a host global itself. Network evidence is a separate package: [`@priemskiyyy/shift-netinfo`](../netinfo).
+The React Native runtime for Shift. `reactNativeRuntime` maps `AppState`, the host's clocks, timers, randomness and abort controllers onto the `ShiftRuntime` Shift is built on, because Shift's core never touches a host global itself. Network evidence comes from [`@priemskiyyy/reach`](../../../docs/expo.md#network-evidence).
 
 ## Installation
 

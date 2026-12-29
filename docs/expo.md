@@ -11,9 +11,10 @@ import * as SQLite from "expo-sqlite";
 import * as BackgroundTask from "expo-background-task";
 import * as TaskManager from "expo-task-manager";
 import NetInfo from "@react-native-community/netinfo";
+import { Reach } from "@priemskiyyy/reach";
+import { netInfo } from "@priemskiyyy/reach-netinfo";
 import { Shift, task } from "@priemskiyyy/shift";
 import { reactNativeRuntime } from "@priemskiyyy/shift-react-native";
-import { netInfo } from "@priemskiyyy/shift-netinfo";
 import { expoSqlite } from "@priemskiyyy/shift-expo-sqlite";
 import { expoBackgroundTask } from "@priemskiyyy/shift-expo-background-task";
 
@@ -32,10 +33,12 @@ export const jobs = new Shift({
     interval: { minutes: 15 },
   }),
   // The link state is the evidence a native wake can use: see "Network evidence" below.
-  network: netInfo({
-    sdk: NetInfo,
-    platform: Platform.OS,
-    reachability: "ignore",
+  network: new Reach({
+    adapter: netInfo({
+      sdk: NetInfo,
+      platform: Platform.OS,
+      internet: "ignore",
+    }),
   }),
   tasks: { sync: task({ constraints: { network: "online" }, run: () => {} }) },
 });
@@ -110,31 +113,48 @@ A debug trigger such as `triggerTaskWorkerForTestingAsync` proves the transport 
 
 ```sh
 npx expo install @react-native-community/netinfo
-pnpm add @priemskiyyy/shift-netinfo
+pnpm add @priemskiyyy/reach @priemskiyyy/reach-netinfo
 ```
 
-`netInfo({ sdk: NetInfo, platform: Platform.OS })` from `@priemskiyyy/shift-netinfo` returns a `NetworkProvider`. It reads `fetch()` and subscribes through `addEventListener`, and it keeps unknown evidence unknown. `fetch()` asks the system only until NetInfo knows a first state, and answers with the last one that it heard of after that, so evidence can be old when a change was not reported, for example while the phone slept (read in the source of NetInfo 12.0.1). A gated handler still has to expect a request that fails.
+`network` takes a `Reach` from [`@priemskiyyy/reach`](https://priemskiyyy.github.io/reach/): the one that your application has already, or one for Shift alone. Shift starts it by itself, for each opportunity with a gated job and for as long as `start()` is in effect. So a wake reads the network before any component is mounted, and also when your application never called `start()` on the Reach. Shift releases what it started and never disposes the Reach.
 
-| NetInfo says                                                         | Evidence                                  |
-| -------------------------------------------------------------------- | ----------------------------------------- |
-| `type` is `none` and `isConnected` is `false`                        | `online: false, unmetered: false`         |
-| any other report without `isConnected: true`, such as type `unknown` | `online: "unknown", unmetered: "unknown"` |
-| connected, and `isInternetReachable` is not `true`                   | `online: "unknown", unmetered: "unknown"` |
-| connected, and `isInternetReachable` is `true`                       | `online: true`, and `unmetered` below     |
+| Reach says                                                  | A task that needs `online` | A task that needs `unmetered` |
+| ----------------------------------------------------------- | -------------------------- | ----------------------------- |
+| `connected`, and the internet is `online`                   | runs                       | runs if `metered` is `false`  |
+| `connected`, on a source that does not look at the internet | runs                       | runs if `metered` is `false`  |
+| `connected`, and the internet is `unknown` or `offline`     | waits                      | waits                         |
+| `disconnected`, or a connection that is `unknown`           | waits                      | waits                         |
 
-The reachability row applies to the default `reachability: "probe"`. Pass `reachability: "ignore"` to trust the link state alone where NetInfo's reachability probe is blocked or still pending. Only an explicit `none` is offline: a reachability of `false` can be a validation that has not finished or a probe that failed, and Android reports `unknown` with `isConnected: false` for a transport NetInfo does not name.
+Pass `internet: "ignore"` to `netInfo` if network-gated jobs must run from a native wake. A cold iOS wake has no reachability verdict yet, because NetInfo falls back to a JavaScript probe there, so with the default `"reported"` the internet is `unknown` and the jobs stay queued until the app is in the foreground. The operating system only wakes the app with a connection, so the link state is the evidence that a wake can use. If your application's own Reach has to report the internet, give Shift a second one over the same NetInfo.
 
-`unmetered` follows `details.isConnectionExpensive`, and what that flag means depends on `platform`:
+What `metered` says depends on the platform. Android asks the system whether the active network is metered. NetInfo on iOS knows only that a link is cellular, so a Personal Hotspot, a metered Wi-Fi network and Low Data Mode would all look free. Reach therefore says `null` there, and a task with `constraints: { network: "unmetered" }` stays queued on iOS. If "not cellular" is enough for your app, say so yourself: Shift takes any object of the shape `ReachLike`, so a wrapper can change one fact.
 
-| `isConnectionExpensive` | Android            | iOS, web and other platforms |
-| ----------------------- | ------------------ | ---------------------------- |
-| `true`                  | `unmetered: false` | `unmetered: false`           |
-| `false`                 | `unmetered: true`  | `unmetered: "unknown"`       |
-| absent, or no `details` | `"unknown"`        | `"unknown"`                  |
+```ts
+import type { Reach } from "@priemskiyyy/reach";
+import type { NetInfoLike } from "@priemskiyyy/reach-netinfo";
+import type { ReachLike } from "@priemskiyyy/shift";
 
-Android asks the system whether the active network is metered. On iOS NetInfo sets the flag for a cellular link only, so a Personal Hotspot, a metered Wi-Fi network and Low Data Mode all read as not expensive, and on the web the flag is the data-saver preference. A task with `constraints: { network: "unmetered" }` therefore stays queued on iOS Wi-Fi. If "not cellular" is enough for your app, [wrap the provider](writing-an-adapter.md#a-network-provider) and say so yourself. A task that needs `online` or `unmetered` stays queued on `"unknown"`: see [tasks](tasks.md#constraints-and-concurrency). An app that has `expo-network` and not NetInfo writes its own provider in a few lines: [writing an adapter](writing-an-adapter.md#a-network-provider) has one.
+export const unmeteredOnWifi = (reach: Reach<NetInfoLike>): ReachLike => ({
+  start: reach.start,
+  refresh: reach.refresh,
+  state: {
+    subscribe: reach.state.subscribe,
+    get: () => {
+      const state = reach.state.get();
 
-Use `"ignore"` if network-gated jobs must run from a native wake. A cold iOS wake has no reachability verdict yet, because NetInfo falls back to a JavaScript probe there, so with the default `"probe"` the evidence reads `"unknown"` and the jobs stay queued until the app is in the foreground. The operating system only wakes the app with a connection, so the link state is the evidence a wake can use. NetInfo's own `configure()` drops every listener registered before it, so call it before the Shift starts.
+      if (state.connection.type !== "wifi") {
+        return state;
+      }
+
+      return { ...state, cost: { metered: false } };
+    },
+  },
+});
+```
+
+`reach-netinfo` maps iOS and Android only. On the web pass `browser()` from `@priemskiyyy/reach-browser`, which has no metering either. `reach-expo-network` has no `internet: "ignore"`: on iOS it never says that the internet is `online`, so gated jobs wait there unless you wrap it in the same way.
+
+Reach says what NetInfo last reported, so evidence can be old when a change was not reported, for example while the phone slept (read in the source of NetInfo 12.0.1). A gated handler still has to expect a request that fails. NetInfo's own `configure()` drops every listener registered before it, so call it before the Shift starts.
 
 ## Runtime
 
