@@ -86,7 +86,7 @@ Every package is ESM only, side-effect free and typed. The core has two runtime 
 
 The API may still change between minor versions.
 
-The core, the queue protocol and the SQLite engine are tested on a desktop, and the adapters are checked against fakes that are type-checked against the real SDKs. An iPhone 12 Pro and a Samsung Galaxy A14 ran the ten native cases in `compatibility.json`. That is one phone of each system for one day: how often a system wakes an app was not measured. See [verification](docs/verification.md).
+The core, the queue protocol and the SQLite engine are tested on a desktop, and the adapters are checked against fakes that are type-checked against the real SDKs. An iPhone 12 Pro and a Samsung Galaxy A14 ran the ten native cases in `compatibility.json`. That is one phone of each system on two days: how often a system wakes an app was not measured. See [verification](docs/verification.md).
 
 ## Development
 
