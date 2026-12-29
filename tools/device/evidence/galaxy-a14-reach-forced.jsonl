@@ -1,0 +1,10 @@
+{"at":"2026-12-29T10:27:43.706Z","launch":"51dee179","name":"mounted","data":{"appState":"active"}}
+{"at":"2026-12-29T10:27:43.713Z","launch":"51dee179","name":"case-started","data":{"case":"wake-arm"}}
+{"at":"2026-12-29T10:27:55.087Z","launch":"51dee179","name":"app-state","data":{"state":"background"}}
+{"at":"2026-12-29T10:27:55.810Z","launch":"51dee179","name":"case-finished","data":{"case":"wake-arm","pass":true,"checks":[{"claim":"the system holds the registration","pass":true,"seen":true}]}}
+{"at":"2026-12-29T10:28:02.569Z","launch":"51dee179","name":"callback-started","data":{"appState":"background","event":"3dd4026c-def7-4822-8ac4-8946592ed47e"}}
+{"at":"2026-12-29T10:28:02.889Z","launch":"51dee179","name":"note","data":{"job":"5d60b1a9-afaa-4904-8236-18c7695c4e46","label":"0","appState":"background"}}
+{"at":"2026-12-29T10:28:03.005Z","launch":"51dee179","name":"callback-finished","data":{"result":1,"appState":"background","event":"3dd4026c-def7-4822-8ac4-8946592ed47e"}}
+{"at":"2026-12-29T10:28:09.505Z","launch":"51dee179","name":"callback-started","data":{"appState":"background","event":"2aa522ad-2978-48cc-ad21-dc8a99cc432f"}}
+{"at":"2026-12-29T10:28:09.713Z","launch":"51dee179","name":"gated","data":{"job":"01047dc2-52b4-4673-bfe9-d9681e6d3e25","label":"0","appState":"background"}}
+{"at":"2026-12-29T10:28:09.790Z","launch":"51dee179","name":"callback-finished","data":{"result":1,"appState":"background","event":"2aa522ad-2978-48cc-ad21-dc8a99cc432f"}}
