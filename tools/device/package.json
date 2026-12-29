@@ -17,7 +17,7 @@
     "@priemskiyyy/shift-op-sqlite": "workspace:*",
     "@priemskiyyy/shift-react-native": "workspace:*",
     "@priemskiyyy/shift-sqlite": "workspace:*",
-    "@react-native-community/netinfo": "12.0.1",
+    "@react-native-community/netinfo": "12.1.5",
     "expo": "57.0.23",
     "expo-background-task": "57.0.21",
     "expo-crypto": "57.0.3",
