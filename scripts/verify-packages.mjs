@@ -1,6 +1,7 @@
 import { execFile, execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import {
+  access,
   copyFile,
   mkdtemp,
   mkdir,
@@ -180,6 +181,10 @@ try {
       "--no-fund",
     ],
     { cwd: consumer, stdio: "pipe", timeout: 120_000 },
+  );
+  // Noon is bundled, and its license has to go along with every copy.
+  await access(
+    join(consumer, "node_modules/@priemskiyyy/shift/dist/noon/LICENSE"),
   );
   await writeFile(
     join(consumer, "consumer.ts"),

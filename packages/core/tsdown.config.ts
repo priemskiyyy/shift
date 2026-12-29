@@ -10,4 +10,6 @@ export default defineConfig({
   sourcemap: true,
   // Only Noon is bundled. Any other package has to be a dependency.
   deps: { onlyBundle: ["@priemskiyyy/noon"] },
+  // Its license has to go along with every copy.
+  copy: [{ from: "node_modules/@priemskiyyy/noon/LICENSE", to: "dist/noon" }],
 });
