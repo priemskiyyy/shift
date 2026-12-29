@@ -39,10 +39,10 @@
     {
       "id": "ios-natural-wake",
       "status": "verified",
-      "artifact": "tools/device/evidence/iphone-12-pro.jsonl",
+      "artifact": "tools/device/evidence/iphone-12-pro-own-wake.jsonl",
       "device": "iPhone 12 Pro",
       "os": "iOS 18.3",
-      "date": "2026-12-28",
+      "date": "2026-12-29",
       "trigger": "natural"
     },
     {

@@ -1,0 +1,18 @@
+{"at":"2026-12-29T19:02:14.257Z","launch":"e1d74ca4","name":"launch","data":{"appState":"inactive"}}
+{"at":"2026-12-29T19:02:14.286Z","launch":"e1d74ca4","name":"mounted","data":{"appState":"inactive"}}
+{"at":"2026-12-29T19:02:14.289Z","launch":"e1d74ca4","name":"case-started","data":{"case":"wake-arm"}}
+{"at":"2026-12-29T19:02:14.318Z","launch":"e1d74ca4","name":"background-status","data":{"status":"ready","desired":{"enabled":true,"adapter":"expo-background-task","revision":6,"signature":"{\"registration\":\"dev.priemskiyyy.shift.evidence.jobs\",\"minutes\":15}"},"observed":{"availability":"available","registered":true,"interval":900000,"inspected":1798570934316,"expiration":"soft-only","issues":[]}}}
+{"at":"2026-12-29T19:02:14.537Z","launch":"e1d74ca4","name":"app-state","data":{"state":"active"}}
+{"at":"2026-12-29T19:02:14.573Z","launch":"e1d74ca4","name":"case-finished","data":{"case":"wake-arm","pass":true,"checks":[{"claim":"the system holds the registration","pass":true,"seen":true}]}}
+{"at":"2026-12-29T19:02:26.776Z","launch":"e1d74ca4","name":"app-state","data":{"state":"inactive"}}
+{"at":"2026-12-29T19:02:27.589Z","launch":"e1d74ca4","name":"app-state","data":{"state":"background"}}
+{"at":"2026-12-29T19:17:21.343Z","launch":"e1d74ca4","name":"callback-started","data":{"appState":"background","event":"3AE478C4-1878-493E-B482-066E25BD7D8A"}}
+{"at":"2026-12-29T19:17:21.578Z","launch":"e1d74ca4","name":"note","data":{"job":"c44501ad-c7d9-4389-9171-c98672bad83d","label":"47","appState":"background"}}
+{"at":"2026-12-29T19:17:21.638Z","launch":"e1d74ca4","name":"gated","data":{"job":"c98c163b-9311-4f55-b554-d5b4f7a7c7c8","label":"47","appState":"background"}}
+{"at":"2026-12-29T19:17:21.709Z","launch":"e1d74ca4","name":"note","data":{"job":"fff0cf61-9bce-4fc1-9ea8-b3c4cef2bb2f","label":"41","appState":"background"}}
+{"at":"2026-12-29T19:17:21.767Z","launch":"e1d74ca4","name":"gated","data":{"job":"5f4d9a94-abc0-48c0-b07b-93dc0235c37b","label":"41","appState":"background"}}
+{"at":"2026-12-29T19:17:21.819Z","launch":"e1d74ca4","name":"note","data":{"job":"49135835-8caa-48d0-82a8-fefa1260e0d0","label":"17","appState":"background"}}
+{"at":"2026-12-29T19:17:21.867Z","launch":"e1d74ca4","name":"gated","data":{"job":"77c6bb0b-54c3-4040-81b3-aa03d120c366","label":"17","appState":"background"}}
+{"at":"2026-12-29T19:17:21.909Z","launch":"e1d74ca4","name":"note","data":{"job":"2c905a99-7404-48c2-b8f6-a051616ef2e4","label":"0","appState":"background"}}
+{"at":"2026-12-29T19:17:21.958Z","launch":"e1d74ca4","name":"gated","data":{"job":"16b001c6-b5b6-4474-8dee-b2eb50d99b48","label":"0","appState":"background"}}
+{"at":"2026-12-29T19:17:21.982Z","launch":"e1d74ca4","name":"callback-finished","data":{"result":1,"appState":"background","event":"3AE478C4-1878-493E-B482-066E25BD7D8A"}}
