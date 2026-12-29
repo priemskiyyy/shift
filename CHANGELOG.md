@@ -1,6 +1,6 @@
 # Changelog
 
-## @priemskiyyy/shift 0.1.0-rc.2 - Unreleased
+## @priemskiyyy/shift 0.1.0-rc.2 - 2026-12-30
 
 - **Security:** the oldest `zod` that Shift accepts is now 4.6.6, before it was 4.1.12. Below 4.6.6, a list schema with a maximum checks every element first and keeps an issue for each bad one, so one oversized list can use up the memory ([GHSA-mrhx-c7xc-m3w5](https://github.com/advisories/GHSA-mrhx-c7xc-m3w5), high). Shift itself could not be reached this way, because none of its own schemas is a list with a maximum. Its lists without one are the parts of a key and the states of a query. They come from your code or from the database of the queue, and the new zod reads them as before. Your own schemas can be affected, such as the `input` of a task: they run on the zod that your app installs, so update that one too.
 - **Breaking:** `network` takes a `Reach` from `@priemskiyyy/reach` and no longer an object with `read` and `subscribe`. The package `@priemskiyyy/shift-netinfo` is gone. To change over, replace `netInfo({ sdk, platform, reachability: "ignore" })` from `@priemskiyyy/shift-netinfo` with `new Reach({ adapter: netInfo({ sdk, platform, internet: "ignore" }) })`, where `netInfo` comes from `@priemskiyyy/reach-netinfo`. `reachability: "probe"` was the default and is now `internet: "reported"`. You do not have to start the Reach, and Shift never disposes it.
@@ -10,6 +10,34 @@
 - **Look for `context.yield({ delay })` before you update, if you write JavaScript.** With an object it throws inside of your handler, and the job fails with `TASK_FAILED`. Without `retry` that is for good, where 0.1.0-rc.1 went on after the delay. `task()` throws at the start and `enqueue` answers `rejected`, so those are noticed at once, and this one only when the job runs. TypeScript finds each place.
 - A wrong `timing.notBefore` is named as `timing.notBefore` again. With a newer `zod`, such as 4.5.0, the message said that `notBefore` is an unknown key. What `enqueue` accepts does not change.
 - Stored jobs do not change. Shift stores milliseconds, so a database of 0.1.0-rc.1 keeps its delays, backoffs and timeouts, and a request that was enqueued with an object is recovered with the same length as a text. On iOS and Android the same jobs run in the same states of NetInfo as before.
+
+## @priemskiyyy/shift-expo-background-task 0.1.0-rc.2 - 2026-12-30
+
+- **Breaking:** `interval` is a text such as `"15m"` and no longer an object such as `{ minutes: 15 }`. The installed `@priemskiyyy/shift` reads it, so update both together.
+
+## @priemskiyyy/shift-sqlite 0.1.0-rc.2 - 2026-12-30
+
+- No change of its own. It has the version of the others.
+
+## @priemskiyyy/shift-expo-sqlite 0.1.0-rc.2 - 2026-12-30
+
+- No change of its own. It has the version of the others.
+
+## @priemskiyyy/shift-op-sqlite 0.1.0-rc.2 - 2026-12-30
+
+- No change of its own. It has the version of the others.
+
+## @priemskiyyy/shift-react-native 0.1.0-rc.2 - 2026-12-30
+
+- No change of its own. It has the version of the others.
+
+## @priemskiyyy/shift-react 0.1.0-rc.2 - 2026-12-30
+
+- No change of its own. It has the version of the others.
+
+## @priemskiyyy/shift-devtools 0.1.0-rc.2 - 2026-12-30
+
+- No change of its own. It has the version of the others.
 
 ## @priemskiyyy/shift-react-native 0.1.0-rc.1 - 2026-12-29
 

@@ -1,6 +1,6 @@
 {
   "name": "@priemskiyyy/shift-op-sqlite",
-  "version": "0.1.0-rc.1",
+  "version": "0.1.0-rc.2",
   "description": "op-sqlite for Shift: a durable transactional queue, with WAL on its modern bundled SQLite, over the op-sqlite you pass in.",
   "type": "module",
   "license": "MIT",

@@ -5,7 +5,7 @@ metadata:
   purpose: "Teach adapters that supply a transaction, a connection or a fact and no rule of the queue, are cold until asked, never guess, and are proven with the shared suite over the real thing."
   type: core
   library: "@priemskiyyy/shift"
-  library_version: "0.1.0-rc.1"
+  library_version: "0.1.0-rc.2"
 sources:
   - src/adapter.ts
   - src/types/QueueDatabase.ts
