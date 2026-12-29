@@ -5,7 +5,7 @@ Start with [getting started](docs/getting-started.md), [troubleshooting](docs/tr
 For a bug report, include:
 
 - The smallest example that reproduces the issue, ideally over `createMockRuntime()`, `createMockQueue()` and `createMockScheduler()` from `@priemskiyyy/shift/mock`.
-- The versions of every `@priemskiyyy/shift` package, of the SDKs involved (Expo, React Native, `expo-sqlite` or `op-sqlite`, `expo-background-task`, NetInfo, React) and of Node, and the platform and OS version.
+- The versions of every `@priemskiyyy/shift` package, of the SDKs involved (Expo, React Native, `expo-sqlite` or `op-sqlite`, `expo-background-task`, Reach, NetInfo, React) and of Node, and the platform and OS version.
 - The Shift options involved: the queue adapter, `limits`, `network`, `scheduler`, `installation`, and the task options that matter, such as `retry`, `owned`, `constraints` and `timeout`.
 - The job view: `state`, `counts`, `timestamps`, `effect.outcome` and `error.code`, from `job.get()` or `await job.read()`.
 - `await job.explain()`, which lists the blockers and the lease, and `jobs.diagnostics.get()` for the events around the problem.

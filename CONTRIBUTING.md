@@ -52,7 +52,7 @@ packages/adapters/<name>/
   src/<factory>.ts                 the factory; every helper with logic lives in src/utils/
   src/<factory>.test.ts            mapping, coldness, errors
   src/<factory>.contracts.ts       typecheck only, against the real SDK
-  src/conformance.test.ts          testQueueAdapter or testNetworkProvider from @priemskiyyy/shift/testing
+  src/conformance.test.ts          testQueueAdapter from @priemskiyyy/shift/testing
   src/index.test.ts                expect(Object.keys(api).sort()).toEqual([...])
   src/fake<Sdk>.fixture.ts         an in-process fake modelled on a named SDK version
   src/types/<Name>Options.ts       one type per file, next to <Name>Like.ts

@@ -1,5 +1,5 @@
 ---
-description: "Write a Shift adapter: an SDK mapping over a structural Like type, a queue adapter over the /adapter protocol, a scheduler, a network provider or a runtime, and the conformance suites for queue adapters and network providers."
+description: "Write a Shift adapter: an SDK mapping over a structural Like type, a queue adapter over the /adapter protocol, a scheduler or a runtime, and the conformance suite for queue adapters."
 ---
 
 # Writing an adapter
@@ -49,7 +49,7 @@ It names only what it calls on the SDK, copies the options it was given, and ope
 3. **Prove the structural type against the real SDK.** A `<factory>.contracts.ts` file in the package asserts that the real module extends the `Like` type, so a drifting SDK fails the build. For example, `expectTypeOf<typeof SQLite>().toExtend<ExpoSqliteLike>()`, plus a negative case that the wrong shape does not.
 4. **Copy options at construction.** Later mutation of the caller's object must not change a live adapter.
 5. **Own only what you open.** The SQLite engine opens, owns and closes its dedicated connections. An adapter never closes a client or module that the application passed in.
-6. **Keep unknown unknown.** Report `"unknown"` when the SDK cannot tell, as `netInfo` does for unmeasured reachability and a scheduler does for `registered`. Never promote it to `true` or `false`.
+6. **Keep unknown unknown.** Report `"unknown"` when the SDK cannot tell, as a scheduler does for `registered`. Never promote it to `true` or `false`.
 7. **Use the runtime, not the host.** Time, timers, randomness, identifiers and abort controllers come from `ShiftRuntime` or from the host passed to `define`.
 8. **Declare peers, not dependencies.** Peer on `@priemskiyyy/shift` for the minor you were built against, and on the SDK range you tested.
 
@@ -129,112 +129,9 @@ A `SchedulerAdapter` has a `kind`, a `signature` string and `define(host)`. `def
 
 `createMockScheduler` is the reference implementation. [`expoBackgroundTask`](https://github.com/priemskiyyy/shift/blob/main/packages/adapters/expo-background-task/src/expoBackgroundTask.ts) shows an SDK-backed one, including how it keeps one live host per native registration.
 
-## A network provider
+## A source of network evidence
 
-`NetworkProvider` is two functions: `read()` resolves a `NetworkEvidence`, `{ online, unmetered }` with each field `true`, `false` or `"unknown"`, and `subscribe(listener)` returns an unsubscribe. Shift reads before every claim of a gated job, bounded to one second, so keep `read` cheap and never throw for an unknown state. Return it. A task runs only when the field it needs is exactly `true`, so report `unmetered: true` only on a connection that is also online. The real adapter, [`netInfo`](https://github.com/priemskiyyy/shift/blob/main/packages/adapters/netinfo/src/netInfo.ts), is a handful of lines over a structural `NetInfoLike`.
-
-Any module can be the source. This is a provider over `expo-network`, for an Expo app that has it and not NetInfo. The module reports a path and no metering, so `unmetered` is always `"unknown"`. Android answers `NONE` only without an active network and validates the one it reports. iOS copies its path into `isInternetReachable`, and answers the same `NONE` when a one-shot read times out, so a read there is never offline. The provider has not run on a device:
-
-```ts
-import type { NetworkEvidence, NetworkProvider } from "@priemskiyyy/shift";
-
-type ExpoNetworkLike = {
-  getNetworkStateAsync: () => Promise<{
-    type?: string;
-    isConnected?: boolean;
-    isInternetReachable?: boolean;
-  }>;
-  addNetworkStateListener: (listener: () => void) => { remove: () => void };
-};
-
-export const expoNetwork = (
-  sdk: ExpoNetworkLike,
-  platform: string,
-): NetworkProvider => ({
-  read: async (): Promise<NetworkEvidence> => {
-    const { type, isConnected, isInternetReachable } =
-      await sdk.getNetworkStateAsync();
-
-    if (isConnected !== true) {
-      if (platform === "android" && type === "NONE") {
-        return { online: false, unmetered: false };
-      }
-
-      return { online: "unknown", unmetered: "unknown" };
-    }
-
-    if (platform === "android" && isInternetReachable !== true) {
-      return { online: "unknown", unmetered: "unknown" };
-    }
-
-    return { online: true, unmetered: "unknown" };
-  },
-  subscribe: (listener) => {
-    const subscription = sdk.addNetworkStateListener(() => listener());
-
-    return () => subscription.remove();
-  },
-});
-```
-
-Pass it `import * as Network from "expo-network"` and `Platform.OS`. On iOS a connected path is all it can say, which is what `netInfo` does with `reachability: "ignore"`.
-
-A provider is a plain object, so changing what one says is a wrapper. NetInfo cannot tell an iOS Wi-Fi network that is metered from one that is not, so `netInfo` reports `unmetered: "unknown"` there. An app that accepts "not cellular" as enough says so itself:
-
-```ts
-import type { NetworkProvider } from "@priemskiyyy/shift";
-
-export const unmeteredWhenOnline = (
-  base: NetworkProvider,
-): NetworkProvider => ({
-  ...base,
-  read: async () => {
-    const evidence = await base.read();
-
-    if (evidence.unmetered !== "unknown") {
-      return evidence;
-    }
-
-    return { ...evidence, unmetered: evidence.online };
-  },
-});
-```
-
-`testNetworkProvider` from `@priemskiyyy/shift/testing` checks the rest through your own `test` function. `create` returns the provider over a fake source, a `change` that makes the fake notify its listeners, and a `listeners` count. It checks that creating the provider subscribes to nothing, that `read` answers `true`, `false` or `"unknown"` for both fields and leaves no listener behind, that a change reaches every subscriber, and that an unsubscribe removes its own listener, once or twice, and no other.
-
-```ts
-import { test } from "vitest";
-import type { NetworkProvider } from "@priemskiyyy/shift";
-import { testNetworkProvider } from "@priemskiyyy/shift/testing";
-
-testNetworkProvider({
-  test,
-  create: () => {
-    const listeners = new Set<() => void>();
-
-    const provider: NetworkProvider = {
-      read: async () => ({ online: true, unmetered: "unknown" }),
-      subscribe: (listener) => {
-        listeners.add(listener);
-
-        return () => {
-          listeners.delete(listener);
-        };
-      },
-    };
-
-    return {
-      provider,
-      change: () => {
-        for (const listener of [...listeners]) {
-          listener();
-        }
-      },
-      listeners: () => listeners.size,
-    };
-  },
-});
-```
+Shift has no contract of its own for it. It takes a [`Reach`](https://priemskiyyy.github.io/reach/), so a module that knows the network becomes an adapter of Reach, and every other user of that Reach gets it as well. To change one fact for Shift only, [wrap the Reach](expo.md#network-evidence).
 
 ## A runtime
 

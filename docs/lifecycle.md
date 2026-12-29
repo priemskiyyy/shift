@@ -90,7 +90,9 @@ Nothing starts by itself after a launch. Call `start()` (or `run()`) on every la
 
 ## Network evidence
 
-`network` is a `NetworkProvider`: `read()` resolves `{ online, unmetered }` with each field `true`, `false` or `"unknown"`, and `subscribe(listener)` tells Shift to look again. A task with `constraints.network` runs only when the evidence for that constraint is exactly `true`. `"unknown"` stays unknown and keeps the job queued. The read is bounded to one second, and a failed read emits `CONDITION_UNAVAILABLE`. `netInfo` from `@priemskiyyy/shift-netinfo` maps NetInfo to this contract: see [Expo setup](expo.md#network-evidence).
+`network` is a `Reach` from `@priemskiyyy/reach`, or anything of the shape `ReachLike`. A task with `constraints.network` runs only when Reach says exactly what it needs: see [the table](expo.md#network-evidence). What is unknown keeps the job queued.
+
+Shift reads the state of Reach before every claim of a gated job. It asks the source itself, with `reach.refresh()`, only if the connection is not known yet, as after a cold wake, and at most once in an opportunity. Both are bounded to one second. A source that does not answer in that time, or that fails, emits `CONDITION_UNAVAILABLE`, and the opportunity goes on with the jobs that need no network. While `start()` is in effect, a change of the network makes Shift look again.
 
 ## Observation
 

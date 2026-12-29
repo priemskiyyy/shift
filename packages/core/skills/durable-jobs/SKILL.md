@@ -1,6 +1,6 @@
 ---
 name: durable-jobs
-description: "Use when an app has work that must survive a restart with @priemskiyyy/shift: declaring tasks, enqueueing jobs and handling all three answers, retries, checkpoints for long work, sending an effect that must not happen twice, one account's jobs and signing out, starting on launch, background wakes, reading a job in the UI, and testing all of it without sleeping. Not for writing a storage, scheduler or network adapter (write-adapter)."
+description: "Use when an app has work that must survive a restart with @priemskiyyy/shift: declaring tasks, enqueueing jobs and handling all three answers, retries, checkpoints for long work, sending an effect that must not happen twice, one account's jobs and signing out, starting on launch, background wakes, reading a job in the UI, and testing all of it without sleeping. Not for writing a storage or scheduler adapter (write-adapter)."
 metadata:
   purpose: "Teach that a stored job is no execution and an execution is no remote effect: every enqueue has three answers, a handler can run again at any moment and says so to the server with the effect key, and a job belongs to the owner generation it was enqueued under."
   type: core

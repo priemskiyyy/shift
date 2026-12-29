@@ -25,7 +25,7 @@ Enqueueing stores a job. It runs only when something grants an opportunity: `sta
 | Blocker                                                        | Meaning and fix                                                                                                                                                    |
 | -------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | `foreground` (`inactive`, `stopped`)                           | No foreground demand, or the application is not active. Call `start()` and check `appState`.                                                                       |
-| `network` (`preflight-required`)                               | The task needs `online` or `unmetered` evidence that is exactly `true` at claim time. `"unknown"` keeps it queued: see [Expo setup](expo.md#network-evidence).     |
+| `network` (`preflight-required`)                               | Reach has to say at claim time that the network is what the task needs. What is unknown keeps it queued: see [Expo setup](expo.md#network-evidence).               |
 | `owner` (`missing`, `paused`, `revoked`)                       | The owner generation was never activated, is paused or was revoked: see [ownership](ownership.md#generations).                                                     |
 | `installation` (`unverified`)                                  | The Shift requires an installation binding and `installation.verify()` has not run.                                                                                |
 | `task` (`unavailable`, `future-version`, `migration-required`) | The registry has no such task, the stored version is newer than the code, or no migration reaches the stored version: see [tasks](tasks.md#identity-and-versions). |
@@ -94,7 +94,7 @@ Check these in order:
 2. `background.status.get()` is not `unconfigured` (no scheduler adapter) or `uninitialized` (nothing has reconciled yet). Call `refresh()` on startup, and `enable()` from an explicit setting.
 3. The status is `ready`, and `observed.registered` is `true`. `"unknown"` means the provider could not say, and `issues` lists what the provider reported.
 4. The build is a development build or a production-like device build, not Expo Go.
-5. The job passes its gates. A task with `constraints.network` stays queued on `"unknown"` evidence, and a cold iOS wake has none unless `netInfo` uses `reachability: "ignore"`: see [Expo setup](expo.md#network-evidence).
+5. The job passes its gates. A task with `constraints.network` stays queued while the internet is `unknown`, and on a cold iOS wake it is, unless `netInfo` from `@priemskiyyy/reach-netinfo` gets `internet: "ignore"`: see [Expo setup](expo.md#network-evidence).
 
 `registered: true` is a fact about the task registration, never a delivery promise. The operating system decides when to wake the app, and it may not. Android does not run the task while the app is in the foreground. On iOS the wait begins again at every launch, so an app that is opened more often than its `interval` may never be woken: see [the scheduler](expo.md#the-backgroundtask-scheduler). A debug trigger proves the transport only. See [native scheduling](lifecycle.md#native-scheduling).
 

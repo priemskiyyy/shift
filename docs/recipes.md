@@ -11,6 +11,8 @@ Each recipe is a whole file that compiles against the published packages. They b
 A lease protects the queue's state, not the server. A request can be in flight when the app dies, the job is recovered later, and the handler sends it again. Two keys make that harmless: the `request.id` makes `enqueue()` idempotent when its answer is lost, and the `effect.key` is the idempotency key the server deduplicates on. Derive both from your own record, so the same photo can never be queued as two uploads.
 
 ```ts
+import { Reach } from "@priemskiyyy/reach";
+import { createMockNetwork, observed } from "@priemskiyyy/reach/mock";
 import { z } from "zod";
 import {
   PermanentJobError,
@@ -53,14 +55,18 @@ const uploadPhoto = task({
   },
 });
 
+const { adapter } = createMockNetwork({
+  initial: {
+    connection: { status: observed("connected") },
+    internet: { status: observed("online") },
+  },
+});
+
 export const jobs = new Shift({
   namespace: "uploads",
   runtime: createMockRuntime(),
   queue: createMockQueue(),
-  network: {
-    read: async () => ({ online: true, unmetered: "unknown" }),
-    subscribe: () => () => {},
-  },
+  network: new Reach({ adapter }),
   tasks: { uploadPhoto },
 });
 
