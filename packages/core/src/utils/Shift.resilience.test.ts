@@ -4,6 +4,7 @@ import { z } from "zod";
 import { accepted } from "src/mock/accepted";
 import { createMockQueue } from "src/mock/createMockQueue";
 import { createMockRuntime } from "src/mock/createMockRuntime";
+import { createNetwork } from "src/utils/network.fixture";
 import { createShift } from "src/utils/Shift.fixture";
 import { task } from "src/utils/task";
 
@@ -75,17 +76,14 @@ test("an extreme enqueue delay is rejected as VALIDATION, not PROTOCOL", async (
   await jobs.dispose();
 });
 
-test("a hanging network provider does not starve runnable work behind gated jobs", async () => {
+test("a source that never opens does not starve runnable work behind gated jobs", async () => {
   const runtime = createMockRuntime();
   let ran = 0;
 
   const jobs = createShift({
     namespace: "hanging-network",
     runtime,
-    network: {
-      read: () => new Promise<never>(() => {}),
-      subscribe: () => () => {},
-    },
+    network: createNetwork({ open: "held" }).network,
     tasks: {
       gated: task({ constraints: { network: "online" }, run: () => {} }),
       plain: task({

@@ -6,7 +6,7 @@ import type { PreparedTask } from "src/types/internal/PreparedTask";
 import type { Reservation } from "src/types/internal/Reservation";
 import type { ScanFlow } from "src/types/internal/ScanFlow";
 import type { LeaseToken } from "src/types/LeaseToken";
-import type { NetworkProvider } from "src/types/NetworkProvider";
+import type { ReachLike } from "src/types/ReachLike";
 import type { RunReport } from "src/types/RunReport";
 import type { SchedulerIntent } from "src/types/SchedulerIntent";
 import type { Settlement } from "src/types/Settlement";
@@ -32,7 +32,9 @@ import {
 import { countResult } from "src/utils/internal/runtime/countResult";
 import { createRunReport } from "src/utils/internal/runtime/createRunReport";
 import { ExecutionScope } from "src/utils/internal/runtime/ExecutionScope";
+import { isNetworkMet } from "src/utils/internal/runtime/isNetworkMet";
 import { migrate } from "src/utils/internal/runtime/migrate";
+import { NetworkGate } from "src/utils/internal/runtime/NetworkGate";
 import { readRefusal } from "src/utils/internal/runtime/readRefusal";
 import { Reservations } from "src/utils/internal/runtime/Reservations";
 import { reviveQuarantined } from "src/utils/internal/runtime/reviveQuarantined";
@@ -80,7 +82,7 @@ export class Runner {
 
   #definitions: Map<string, TaskDefinition>;
 
-  #network: NetworkProvider | null;
+  #network: ReachLike | null;
 
   #concurrency: number;
 
@@ -119,7 +121,7 @@ export class Runner {
   constructor(options: {
     queue: QueueClient;
     definitions: Map<string, TaskDefinition>;
-    network: NetworkProvider | null;
+    network: ReachLike | null;
     concurrency: number;
     diagnostic: (code: DiagnosticCode) => void;
   }) {
@@ -247,7 +249,7 @@ export class Runner {
         this.nudge();
         this.#arm();
       }),
-      ...(this.#network === null ? [] : [this.#network.subscribe(this.nudge)]),
+      ...(this.#network === null ? [] : [this.#watch(this.#network)]),
     ];
     this.nudge();
   };
@@ -292,6 +294,24 @@ export class Runner {
     });
   };
 
+  /** Holds the source open while foreground work is wanted, and looks again at each change. */
+  #watch = (network: ReachLike) => {
+    try {
+      const lease = network.start();
+      const unsubscribe = network.state.subscribe(this.nudge);
+
+      return () => {
+        unsubscribe();
+        lease.release();
+      };
+    } catch {
+      // A Reach that is disposed throws. The jobs that need no network still run.
+      this.#diagnostic("CONDITION_UNAVAILABLE");
+
+      return () => {};
+    }
+  };
+
   #hasEnded = (opportunity: ExecutionOpportunity, deadline: number) =>
     opportunity.signal.aborted ||
     this.#queue.runtime.monotonic() >= deadline ||
@@ -324,19 +344,19 @@ export class Runner {
       return true;
     }
 
-    if (this.#network === null || flow.networkFailed) {
+    if (flow.network === null || flow.networkFailed) {
       return false;
     }
 
     try {
-      const evidence = await withinBudget(
+      const state = await withinBudget(
         this.#queue.runtime,
-        this.#network.read(),
+        flow.network.read(),
         NETWORK_READ_TIMEOUT,
         opportunity.signal,
       );
 
-      return evidence[required] === true;
+      return isNetworkMet(required, state);
     } catch {
       flow.networkFailed = true;
       this.#diagnostic("CONDITION_UNAVAILABLE");
@@ -710,6 +730,7 @@ export class Runner {
     const flow: ScanFlow = {
       stop: false,
       rescan: false,
+      network: this.#network === null ? null : new NetworkGate(this.#network),
       networkFailed: false,
       slowMigrations: 0,
       shared: false,
@@ -810,6 +831,7 @@ export class Runner {
       }
     } finally {
       await Promise.all(active);
+      flow.network?.release();
     }
 
     report.remaining = await session.countPending();

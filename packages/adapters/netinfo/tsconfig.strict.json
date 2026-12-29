@@ -1,8 +1,0 @@
-{
-  "extends": "./tsconfig.json",
-  "compilerOptions": {
-    "customConditions": ["react-native-strict-api"]
-  },
-  "include": ["src/**/*.strict.contracts.ts"],
-  "exclude": ["node_modules", "dist"]
-}

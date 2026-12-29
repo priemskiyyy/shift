@@ -1,50 +1,47 @@
 import { expect, test } from "vitest";
-import type { NetworkProvider } from "@priemskiyyy/shift";
+import { Reach } from "@priemskiyyy/reach";
+import { createMockNetwork, observed } from "@priemskiyyy/reach/mock";
 import { createFieldApi } from "../backend/createFieldApi";
 import { createLabNetwork } from "./createLabNetwork";
 
-const createBase = () => {
-  const listeners = new Set<() => void>();
+const createFixture = () => {
+  const source = createMockNetwork({
+    initial: { connection: { status: observed("connected") } },
+  });
 
-  const base: NetworkProvider = {
-    read: async () => ({ online: true, unmetered: true }),
-    subscribe: (listener) => {
-      listeners.add(listener);
+  const base = new Reach({ adapter: source.adapter });
+  const api = createFieldApi({ latency: 0 });
 
-      return () => listeners.delete(listener);
-    },
-  };
-
-  return { base, listeners };
+  return { source, base, api, network: createLabNetwork(base, api.lab) };
 };
 
-test("the lab takes the device offline and brings it back", async () => {
-  const { base } = createBase();
-  const api = createFieldApi({ latency: 0 });
-  const network = createLabNetwork(base, api.lab);
+test("the lab takes the device offline and brings it back", () => {
+  const { base, api, network } = createFixture();
 
-  expect(await network.read()).toEqual({ online: true, unmetered: true });
+  network.start();
+  expect(network.state.get()).toBe(base.state.get());
+  expect(network.state.get().connection.status).toBe("connected");
   api.lab.set({ ...api.lab.get(), offline: true });
-  expect(await network.read()).toEqual({ online: false, unmetered: false });
+  expect(network.state.get().connection.status).toBe("disconnected");
   api.lab.set({ ...api.lab.get(), offline: false });
-  expect(await network.read()).toEqual({ online: true, unmetered: true });
+  expect(network.state.get().connection.status).toBe("connected");
 });
 
 test("a lab switch and the platform both wake Shift, and unsubscribing detaches both", () => {
-  const { base, listeners } = createBase();
-  const api = createFieldApi({ latency: 0 });
-  const network = createLabNetwork(base, api.lab);
+  const { source, api, network } = createFixture();
   let woken = 0;
 
-  const unsubscribe = network.subscribe(() => {
+  network.start();
+
+  const unsubscribe = network.state.subscribe(() => {
     woken += 1;
   });
 
   api.lab.set({ ...api.lab.get(), offline: true });
-  listeners.forEach((listener) => listener());
+  source.emit();
   expect(woken).toBe(2);
   unsubscribe();
   api.lab.set({ ...api.lab.get(), offline: false });
-  expect(listeners.size).toBe(0);
+  source.emit({ connection: { status: observed("connected") } });
   expect(woken).toBe(2);
 });

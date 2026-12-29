@@ -1,9 +1,9 @@
-import { AppState, Platform } from "react-native";
+import { AppState } from "react-native";
 import * as Crypto from "expo-crypto";
-import NetInfo from "@react-native-community/netinfo";
+import { Reach } from "@priemskiyyy/reach";
+import { browser } from "@priemskiyyy/reach-browser";
 import { Shift } from "@priemskiyyy/shift";
 import { createMockQueue } from "@priemskiyyy/shift/mock";
-import { netInfo } from "@priemskiyyy/shift-netinfo";
 import { reactNativeRuntime } from "@priemskiyyy/shift-react-native";
 import {
   CrewSession,
@@ -22,6 +22,8 @@ const records = new Map<string, string>();
 const mode: DispatchMode = "web";
 const api = createFieldApi();
 
+const network = createLabNetwork(new Reach({ adapter: browser() }), api.lab);
+
 const clock = createLabRuntime(
   reactNativeRuntime({
     appState: AppState,
@@ -35,10 +37,7 @@ export const createDispatch = (): Dispatch => {
     namespace: "dispatch-v1",
     runtime: clock.runtime,
     queue,
-    network: createLabNetwork(
-      netInfo({ sdk: NetInfo, platform: Platform.OS }),
-      api.lab,
-    ),
+    network,
     tasks: createDispatchTasks(api),
     limits: { concurrency: 2 },
   });

@@ -6,6 +6,7 @@ import { createMockQueue } from "src/mock/createMockQueue";
 import { createMockRuntime } from "src/mock/createMockRuntime";
 import { createMockScheduler } from "src/mock/createMockScheduler";
 import { RetryableJobError } from "src/utils/RetryableJobError";
+import { createNetwork, ONLINE } from "src/utils/network.fixture";
 import { createShift } from "src/utils/Shift.fixture";
 import { task } from "src/utils/task";
 
@@ -194,16 +195,13 @@ test("output contracts distinguish ordinary objects, continuations and invalid o
 
 test("preflight and initial AppState uncertainty fail closed without invoking handlers", async () => {
   const runtime = createMockRuntime();
-  let available = false;
+  const { network, source } = createNetwork();
   let calls = 0;
 
   const jobs = createShift({
     namespace: "network",
     runtime,
-    network: {
-      read: async () => ({ online: available, unmetered: "unknown" }),
-      subscribe: () => () => {},
-    },
+    network,
     tasks: {
       work: task({
         version: 1,
@@ -220,7 +218,7 @@ test("preflight and initial AppState uncertainty fail closed without invoking ha
   expect((await jobs.run()).started).toBe(0);
   runtime.setAppState("active");
   expect((await jobs.run()).started).toBe(0);
-  available = true;
+  source.emit(ONLINE);
   await jobs.start();
   await runtime.flush();
   expect(calls).toBe(1);

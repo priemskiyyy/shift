@@ -5,10 +5,11 @@ import * as BackgroundTask from "expo-background-task";
 import * as TaskManager from "expo-task-manager";
 import NetInfo from "@react-native-community/netinfo";
 import { SQLiteStorage } from "expo-sqlite/kv-store";
+import { Reach } from "@priemskiyyy/reach";
+import { netInfo } from "@priemskiyyy/reach-netinfo";
 import { Shift } from "@priemskiyyy/shift";
 import { expoBackgroundTask } from "@priemskiyyy/shift-expo-background-task";
 import { expoSqlite } from "@priemskiyyy/shift-expo-sqlite";
-import { netInfo } from "@priemskiyyy/shift-netinfo";
 import { reactNativeRuntime } from "@priemskiyyy/shift-react-native";
 import {
   CrewSession,
@@ -32,6 +33,19 @@ const clock = createLabRuntime(
 
 const mode: DispatchMode = "device";
 
+// A cold iOS wake has no reachability verdict yet, and the OS only wakes the app
+// with a connection, so the link state is the evidence the native path can use.
+const network = createLabNetwork(
+  new Reach({
+    adapter: netInfo({
+      sdk: NetInfo,
+      platform: Platform.OS,
+      internet: "ignore",
+    }),
+  }),
+  api.lab,
+);
+
 /**
  * Builds one Dispatch: the Shift and the crew session around the shared backend.
  * Native storage is SQLite, so jobs survive a restart. `createDispatch.web.ts`
@@ -51,16 +65,7 @@ export const createDispatch = () => {
       registration: { id: "dev.shift.dispatch.jobs" },
       platform: Platform.OS,
     }),
-    // A cold iOS wake has no reachability verdict yet, and the OS only wakes the app
-    // with a connection, so the link state is the evidence the native path can use.
-    network: createLabNetwork(
-      netInfo({
-        sdk: NetInfo,
-        platform: Platform.OS,
-        reachability: "ignore",
-      }),
-      api.lab,
-    ),
+    network,
     tasks: createDispatchTasks(api),
     limits: { concurrency: 2 },
   });

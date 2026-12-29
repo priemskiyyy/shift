@@ -28,7 +28,6 @@ const directories = [
   "adapters/op-sqlite",
   "adapters/expo-background-task",
   "adapters/react-native",
-  "adapters/netinfo",
 ];
 
 const temporary = await mkdtemp(join(tmpdir(), "shift-packed-"));
@@ -195,7 +194,6 @@ import { opSqlite } from "@priemskiyyy/shift-op-sqlite";
 import { sqlite } from "@priemskiyyy/shift-sqlite";
 import { expoBackgroundTask } from "@priemskiyyy/shift-expo-background-task";
 import { reactNativeRuntime } from "@priemskiyyy/shift-react-native";
-import { netInfo } from "@priemskiyyy/shift-netinfo";
 
 const jobs = new Shift({ namespace: "packed", runtime: createMockRuntime(), queue: createMockQueue(), tasks: {
   transform: task({ version: 1, input: z.string().transform(Number), output: z.string().transform(Number), run: (input) => String(input * 2) }),
@@ -218,7 +216,7 @@ if (false) {
 }
 inspector.dispose();
 await jobs.dispose();
-for (const factory of [useJob, useShift, ShiftProvider, sqlite, expoSqlite, opSqlite, expoBackgroundTask, reactNativeRuntime, netInfo]) {
+for (const factory of [useJob, useShift, ShiftProvider, sqlite, expoSqlite, opSqlite, expoBackgroundTask, reactNativeRuntime]) {
   if (typeof factory !== "function") throw new Error("Missing package export.");
 }
 console.log("Packed consumer: success");
@@ -382,7 +380,7 @@ export const Component = () => useShift().task("anything").id;
   }
 
   console.log(
-    `Nine tarballs passed publint, declaration bans and ${count} isolated consumers on TypeScript ${Object.values(COMPILERS).join(", ")}.`,
+    `Eight tarballs passed publint, declaration bans and ${count} isolated consumers on TypeScript ${Object.values(COMPILERS).join(", ")}.`,
   );
 } finally {
   await rm(temporary, { recursive: true, force: true });

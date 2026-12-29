@@ -1,18 +1,16 @@
 import { expect, test } from "vitest";
 import { z } from "zod";
 
-import type { NetworkProvider } from "src/types/NetworkProvider";
 import { accepted } from "src/mock/accepted";
 import { createMockQueue } from "src/mock/createMockQueue";
 import { createMockRuntime } from "src/mock/createMockRuntime";
 import { createMockScheduler } from "src/mock/createMockScheduler";
 import { toMilliseconds } from "src/utils/internal/options/toMilliseconds";
 import { RetryableJobError } from "src/utils/RetryableJobError";
+import { createNetwork, OFFLINE } from "src/utils/network.fixture";
 import { createShift } from "src/utils/Shift.fixture";
 import { ShiftError } from "src/utils/ShiftError";
 import { task } from "src/utils/task";
-
-type Evidence = Awaited<ReturnType<NetworkProvider["read"]>>;
 
 const stored = async (
   queue: ReturnType<typeof createMockQueue>,
@@ -47,11 +45,9 @@ test("a run drains nine jobs because the eighth claim takes the oldest-first ref
 });
 
 test("an unrunnable oldest job does not hide runnable work on the refresh turn", async () => {
-  const evidence: Evidence = { online: false, unmetered: false };
-
   const jobs = createShift({
     namespace: "refresh-prefix",
-    network: { read: async () => evidence, subscribe: () => () => {} },
+    network: createNetwork({ initial: OFFLINE }).network,
     tasks: {
       plain: task({ run: () => {} }),
       online: task({ constraints: { network: "online" }, run: () => {} }),
