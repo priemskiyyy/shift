@@ -571,10 +571,24 @@ export const mutants = [
     ],
   },
   {
+    describes: "what is no duration is refused in the words of another library",
+    file: "packages/core/src/utils/internal/options/toMilliseconds.ts",
+    find: "!is.duration(duration)",
+    replace: "false",
+    tests: ["packages/core/src/utils/internal/options/toMilliseconds.test.ts"],
+  },
+  {
+    describes: "the delay of an enqueue is not checked",
+    file: "packages/core/src/utils/internal/schema/submissionOptionsSchema.ts",
+    find: "z.custom<Duration>(is.duration)",
+    replace: "z.custom()",
+    tests: ["packages/core/src/utils/internal/options/toMilliseconds.test.ts"],
+  },
+  {
     describes: "a bad retry hint ends the run",
     file: "packages/core/src/utils/internal/runtime/classifyFailure.ts",
-    find: "durationSchema.safeParse(error.retryAfter)",
-    replace: "durationSchema.parse(error.retryAfter)",
+    find: "is.duration(error.retryAfter)",
+    replace: "error.retryAfter !== undefined",
     tests: ["packages/core/src/utils/Shift.retry.test.ts"],
   },
   {

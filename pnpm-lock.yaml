@@ -301,6 +301,10 @@ importers:
       zod:
         specifier: ^4.1.12
         version: 4.1.12
+    devDependencies:
+      '@priemskiyyy/noon':
+        specifier: 0.1.0
+        version: 0.1.0
 
   packages/devtools:
     devDependencies:
@@ -1433,6 +1437,9 @@ packages:
     resolution: {integrity: sha512-y+NCIRm2LvY4slUVWvGh1nujJ8RF/hEisIsq2mtUPgdQC4L701bq5hZGMhrpeXjACvwvO9tj5dJqhvM6TP9lbw==}
     engines: {node: '>=20'}
     hasBin: true
+
+  '@priemskiyyy/noon@0.1.0':
+    resolution: {integrity: sha512-rHITUgEl0jeWtN/AUNautT6VNV+BhIgRqTFNeL4x4sz7AA5exofj2BBAXVubmDwTdiVPrN/LSAA2UMtT0ypV2Q==}
 
   '@priemskiyyy/reach-browser@0.1.0':
     resolution: {integrity: sha512-SZodH4ZniaL7k2FG7orkml+hnP/rzpsE3aMgbX64OMuGUPxhGE36vtBLUXdm/O28yA6p/Cj2/T0ij7NrtWUx/Q==}
@@ -6444,6 +6451,8 @@ snapshots:
   '@playwright/test@1.65.1':
     dependencies:
       playwright: 1.65.1
+
+  '@priemskiyyy/noon@0.1.0': {}
 
   '@priemskiyyy/reach-browser@0.1.0(@priemskiyyy/reach@0.1.0)':
     dependencies:

@@ -108,15 +108,11 @@ test("a rejected enqueue option is named by its path, never by its value", async
   const jobs = createJobs("messages");
 
   expect(
-    await jobs
-      .task("work")
-      // @ts-expect-error "secs" is not a Duration unit.
-      .enqueue("a", { timing: { delay: { secs: 1 } } }),
+    await jobs.task("work").enqueue("a", { timing: { delay: "1 s" } }),
   ).toMatchObject({
     status: "rejected",
     error: {
-      message:
-        "The enqueue options are not valid at timing.delay (unknown secs).",
+      message: "The enqueue options are not valid at timing.delay.",
     },
   });
   await jobs.dispose();

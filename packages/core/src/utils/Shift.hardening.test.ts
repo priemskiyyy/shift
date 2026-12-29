@@ -1,3 +1,4 @@
+import type { Duration } from "@priemskiyyy/noon";
 import { expect, test } from "vitest";
 import { z } from "zod";
 
@@ -5,7 +6,6 @@ import { accepted } from "src/mock/accepted";
 import { createMockQueue } from "src/mock/createMockQueue";
 import { createMockRuntime } from "src/mock/createMockRuntime";
 import { createMockScheduler } from "src/mock/createMockScheduler";
-import { toMilliseconds } from "src/utils/internal/options/toMilliseconds";
 import { RetryableJobError } from "src/utils/RetryableJobError";
 import { createNetwork, OFFLINE } from "src/utils/network.fixture";
 import { createShift } from "src/utils/Shift.fixture";
@@ -118,13 +118,13 @@ test("a retry-after shorter than the backoff never shortens it", async () => {
         retry: {
           maxRetries: 2,
           backoff: {
-            initial: { seconds: 10 },
-            max: { seconds: 10 },
+            initial: "10s",
+            max: "10s",
             jitter: "none",
           },
         },
         run: () => {
-          throw new RetryableJobError("slow down", { seconds: 2 });
+          throw new RetryableJobError("slow down", "2s");
         },
       }),
     },
@@ -174,7 +174,7 @@ test("a retry policy without a backoff uses five seconds, doubling to a five min
 
 test("a yield delay is read as a duration and floored at one second", async () => {
   const runtime = createMockRuntime();
-  let delay = { seconds: 5 };
+  let delay: Duration = "5s";
 
   const jobs = createShift({
     namespace: "yield-delay",
@@ -194,7 +194,7 @@ test("a yield delay is read as a duration and floored at one second", async () =
     value: { timestamps: { eligible: first + 5000 } },
   });
   await runtime.advance(5000);
-  delay = { seconds: 0 };
+  delay = "0s";
 
   const second = runtime.now();
 
@@ -240,16 +240,16 @@ test("run budgets accept three and sixty seconds and refuse anything outside the
     tasks: {},
   });
 
-  await expect(
-    jobs.run({ budget: { milliseconds: 2999 } }),
-  ).rejects.toMatchObject({ code: "INVALID_CONFIGURATION" });
-  await expect(
-    jobs.run({ budget: { milliseconds: 60_001 } }),
-  ).rejects.toMatchObject({ code: "INVALID_CONFIGURATION" });
-  await expect(jobs.run({ budget: { seconds: 3 } })).resolves.toMatchObject({
+  await expect(jobs.run({ budget: "2999ms" })).rejects.toMatchObject({
+    code: "INVALID_CONFIGURATION",
+  });
+  await expect(jobs.run({ budget: "60001ms" })).rejects.toMatchObject({
+    code: "INVALID_CONFIGURATION",
+  });
+  await expect(jobs.run({ budget: "3s" })).resolves.toMatchObject({
     started: 0,
   });
-  await expect(jobs.run({ budget: { seconds: 60 } })).resolves.toMatchObject({
+  await expect(jobs.run({ budget: "60s" })).resolves.toMatchObject({
     started: 0,
   });
   await jobs.dispose();
@@ -262,9 +262,7 @@ test("a report counts the work that remains", async () => {
   });
 
   accepted(await jobs.task("work").enqueue());
-  accepted(
-    await jobs.task("work").enqueue({ timing: { delay: { hours: 1 } } }),
-  );
+  accepted(await jobs.task("work").enqueue({ timing: { delay: "1h" } }));
   expect(await jobs.run()).toMatchObject({ succeeded: 1, remaining: 1 });
   await jobs.dispose();
 });
@@ -405,7 +403,7 @@ test("a heartbeat that finds the lease replaced aborts the handler", async () =>
 
   accepted(await jobs.task("work").enqueue());
 
-  const run = jobs.run({ budget: { seconds: 30 } });
+  const run = jobs.run({ budget: "30s" });
 
   await runtime.advance(15_001);
   expect(aborted).toBe(true);
@@ -430,12 +428,6 @@ test("background control without a scheduler reports UNAVAILABLE", async () => {
     code: "UNAVAILABLE",
   });
   await jobs.dispose();
-});
-
-test("a duration refuses a negative unit even when the sum is positive", () => {
-  expect(() => toMilliseconds({ minutes: 1, seconds: -30 })).toThrow(
-    expect.objectContaining({ code: "INVALID_CONFIGURATION" }),
-  );
 });
 
 test("persisted input that no longer validates is quarantined as INVALID_INPUT", async () => {
@@ -666,7 +658,7 @@ test("a retention sweep that fails is reported as RETENTION_FAILED and does not 
         return session;
       },
     },
-    retention: { payload: { hours: 1 } },
+    retention: { payload: "1h" },
     tasks: { work: task({ run: () => {} }) },
   });
 

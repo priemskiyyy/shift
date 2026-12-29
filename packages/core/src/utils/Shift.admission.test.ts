@@ -78,7 +78,7 @@ test("a request finds its job again after its task changed its retries, its netw
       work: task({
         retry: { maxRetries: 5 },
         constraints: { network: "online" },
-        timeout: { seconds: 1 },
+        timeout: "1s",
         run,
       }),
     },
@@ -106,7 +106,7 @@ test("reusing a request id with a changed priority, effect, delay or dedupe mode
     request: { id: "same" },
     priority: 1,
     effect: { key: "charge" },
-    timing: { delay: { seconds: 5 } },
+    timing: { delay: "5s" },
     dedupe: { key: ["account"], mode: "join-pending" },
   } satisfies SubmissionOptions;
 
@@ -128,9 +128,7 @@ test("reusing a request id with a changed priority, effect, delay or dedupe mode
     await jobs.task("work").enqueue({ ...options, effect: { key: "refund" } }),
   ).toMatchObject(conflict);
   expect(
-    await jobs
-      .task("work")
-      .enqueue({ ...options, timing: { delay: { seconds: 6 } } }),
+    await jobs.task("work").enqueue({ ...options, timing: { delay: "6s" } }),
   ).toMatchObject(conflict);
   expect(
     await jobs.task("work").enqueue({

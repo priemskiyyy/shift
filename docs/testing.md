@@ -108,9 +108,7 @@ Assert the other answers directly. Here `jobs` has a task named `work` that take
 <!-- snippet: fragment -->
 
 ```ts
-const answer = await jobs
-  .task("work")
-  .enqueue({ timing: { delay: { seconds: -1 } } });
+const answer = await jobs.task("work").enqueue({ timing: { delay: "-1s" } });
 
 expect(answer).toMatchObject({
   status: "rejected",

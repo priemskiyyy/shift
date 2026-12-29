@@ -45,9 +45,7 @@ export const readRestore = async (): Promise<Check[]> => {
   const id = page.status === "ready" ? page.value.items[0]?.id : undefined;
 
   const settled =
-    id === undefined
-      ? null
-      : await jobs.job(id).wait({ timeout: { seconds: 20 } });
+    id === undefined ? null : await jobs.job(id).wait({ timeout: "20s" });
 
   await jobs.dispose();
 

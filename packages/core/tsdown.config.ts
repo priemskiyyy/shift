@@ -8,4 +8,6 @@ export default defineConfig({
   dts: true,
   clean: true,
   sourcemap: true,
+  // Only Noon is bundled. Any other package has to be a dependency.
+  deps: { onlyBundle: ["@priemskiyyy/noon"] },
 });

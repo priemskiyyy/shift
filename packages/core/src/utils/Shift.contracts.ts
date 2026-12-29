@@ -51,10 +51,8 @@ jobs.job<number>("invented");
 task({ version: 1, input: z.date(), run: () => {} });
 jobs.task("plain").enqueue({
   // @ts-expect-error relative and absolute start times are mutually exclusive.
-  timing: { delay: { seconds: 1 }, notBefore: 1000 },
+  timing: { delay: "1s", notBefore: 1000 },
 });
-// @ts-expect-error a mistyped unit is not a duration.
-jobs.run({ budget: { secs: 10 } });
 // @ts-expect-error explicit generics cannot invent an omitted input schema.
 task<z.ZodString>({ version: 1, run: () => {} });
 

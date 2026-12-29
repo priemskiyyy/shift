@@ -1,6 +1,7 @@
 import * as Crypto from "expo-crypto";
 import * as SQLite from "expo-sqlite";
 import { Shift, ShiftError, task } from "@priemskiyyy/shift";
+import type { Duration } from "@priemskiyyy/shift";
 import { expoSqlite } from "@priemskiyyy/shift-expo-sqlite";
 import { z } from "zod";
 import type { Check } from "src/cases/Check";
@@ -82,7 +83,7 @@ export const checkOwners = async (): Promise<Check[]> => {
     .task("upload")
     .enqueue({ pages: 2 }, { owner: grace });
 
-  const limit = { timeout: { seconds: 30 } };
+  const limit = { timeout: "30s" } satisfies { timeout: Duration };
   const first = await running.job.wait(limit);
   const second = await waiting.job.wait(limit);
   const third = next.status === "accepted" ? await next.job.wait(limit) : null;

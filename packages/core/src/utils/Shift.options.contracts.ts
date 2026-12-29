@@ -1,8 +1,10 @@
 import { expectTypeOf } from "vitest";
 import { z } from "zod";
 
+import type { Duration } from "src/index";
 import type { JobState } from "src/types/JobState";
 import type { JobView } from "src/types/JobView";
+import type { RetryPolicy } from "src/types/RetryPolicy";
 import type { StandardSchema } from "src/types/StandardSchema";
 import type { WaitResult } from "src/types/WaitResult";
 import { createMockQueue } from "src/mock/createMockQueue";
@@ -106,6 +108,45 @@ const dated = () => ({ input: new Date(), checkpoint: undefined });
 task({ version: 2, migrations: { 1: dated }, run: () => {} });
 // @ts-expect-error retryAfter is a Duration.
 new RetryableJobError("busy", 5);
+
+const plain = jobs.task("plain");
+const seconds = 5;
+
+export const accepted: Duration[] = [
+  "250ms",
+  "20s",
+  "1.5h",
+  "0s",
+  `${seconds}s`,
+];
+
+// For TypeScript "20 " is a number, and so is -5. Shift refuses both when it runs.
+export const letThrough: Duration[] = ["20 s", "-5s"];
+
+// @ts-expect-error a word is no duration.
+jobs.run({ budget: "soon" });
+// @ts-expect-error a number has no unit.
+jobs.run({ budget: 20 });
+// @ts-expect-error a text without a unit is no duration.
+jobs.run({ budget: "20" });
+// @ts-expect-error there is no such unit.
+jobs.run({ budget: "1w" });
+// @ts-expect-error the object of units is gone.
+jobs.run({ budget: { seconds: 20 } });
+// @ts-expect-error the same holds for a delay,
+plain.enqueue({ timing: { delay: { seconds: 5 } } });
+// @ts-expect-error for a wait,
+jobs.job("one").wait({ timeout: 5000 });
+// @ts-expect-error for the timeout of a task,
+task({ timeout: "2 minutes", run: () => {} });
+// @ts-expect-error for a continuation,
+task({ run: (_input, context) => context.yield({ delay: 1000 }) });
+
+export const policy: RetryPolicy = {
+  maxRetries: 1,
+  // @ts-expect-error and for a backoff.
+  backoff: { initial: "5", max: "5m", jitter: "none" },
+};
 
 // A hand-written Standard Schema is accepted when its input is JSON and refused when it is not.
 const dateSchema: StandardSchema<Date, string> = {

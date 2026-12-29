@@ -1,4 +1,5 @@
-import type { Duration } from "src/types/Duration";
+import type { Duration } from "@priemskiyyy/noon";
+
 import type { JobProgress } from "src/types/JobProgress";
 import type { TaskContinuation } from "src/utils/internal/tasks/TaskContinuation";
 

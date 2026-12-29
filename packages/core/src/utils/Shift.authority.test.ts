@@ -44,7 +44,7 @@ test("a long handler keeps its lease alive with a heartbeat every fifteen second
     return explanation.execution.lease.expires;
   };
 
-  const run = jobs.run({ budget: { seconds: 60 } });
+  const run = jobs.run({ budget: "60s" });
 
   await runtime.flush();
   expect(await leaseExpiry()).toBe(1_060_000);

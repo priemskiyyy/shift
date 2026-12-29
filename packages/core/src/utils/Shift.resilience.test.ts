@@ -65,7 +65,7 @@ test("an extreme enqueue delay is rejected as VALIDATION, not PROTOCOL", async (
 
   const result = await jobs
     .task("work")
-    .enqueue({ timing: { delay: { milliseconds: Number.MAX_SAFE_INTEGER } } });
+    .enqueue({ timing: { delay: `${Number.MAX_SAFE_INTEGER}ms` } });
 
   expect(result.status).toBe("rejected");
 
@@ -236,7 +236,7 @@ test("a start deadline that is not after the job becomes eligible is refused ins
 
   const beforeDelay = await jobs.task("work").enqueue({
     timing: {
-      delay: { hours: 2 },
+      delay: "2h",
       expires: { at: runtime.now() + 3_600_000 },
     },
   });

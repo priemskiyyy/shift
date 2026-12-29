@@ -203,7 +203,7 @@ test("a handler that returned is not retried as a timeout while its checkpoint i
     tasks: {
       work: task({
         version: 1,
-        timeout: { seconds: 1 },
+        timeout: "1s",
         checkpoint: z.object({ page: z.number() }),
         retry: { maxRetries: 3 },
         run: (_input, context) => {
@@ -248,7 +248,7 @@ test("a handler that keeps outlasting its budget without progress is quarantined
   const handle = accepted(await jobs.task("slow").enqueue());
 
   for (let attempt = 0; attempt < 4; attempt += 1) {
-    const run = jobs.run({ budget: { seconds: 10 } });
+    const run = jobs.run({ budget: "10s" });
 
     await runtime.advance(10_001);
     await run;

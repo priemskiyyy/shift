@@ -4,8 +4,8 @@ import type { RetryPolicy } from "@priemskiyyy/shift";
 export const RETRY: RetryPolicy = {
   maxRetries: 4,
   backoff: {
-    initial: { seconds: 2 },
-    max: { seconds: 20 },
+    initial: "2s",
+    max: "20s",
     jitter: "none",
   },
 };

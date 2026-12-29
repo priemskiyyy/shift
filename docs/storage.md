@@ -117,7 +117,7 @@ A queue is a file plus a namespace, and Shift has no export or import: a job's r
 
 ## Pruning and retention
 
-`retention: { payload: { days: 30 } }` makes Shift prune old payloads on its own: each `start()` runs a bounded sweep of up to 20 pages of 50 of the oldest settled jobs older than the window, and a failure only emits `RETENTION_FAILED` and is retried at the next start. It never runs while the Shift is only observed or run by hand.
+`retention: { payload: "30d" }` makes Shift prune old payloads on its own: each `start()` runs a bounded sweep of up to 20 pages of 50 of the oldest settled jobs older than the window, and a failure only emits `RETENTION_FAILED` and is retried at the next start. It never runs while the Shift is only observed or run by hand.
 
 `jobs.prune({ before, limit? })` removes retained payloads from succeeded, failed, cancelled and expired jobs that settled at or before `before`, in epoch milliseconds. `limit` defaults to 50 and is at most 200, so call it again until `pruned` is below `limit`. Quarantined jobs are never pruned. It keeps a small tombstone with the job's state, counts, timestamps and effect history. A succeeded job's output goes too, so its view reports `payload: "pruned"`. Submission receipts are kept, so recovery by request id still works after pruning. Shift keeps tombstones and receipts indefinitely. An application with unbounded history should plan archival and a new namespace at a reviewed boundary. Never delete a live WAL file by hand: SQLite checkpoints on its own and removes the WAL file when the last connection closes.
 

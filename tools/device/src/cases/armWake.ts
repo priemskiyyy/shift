@@ -1,3 +1,4 @@
+import type { Duration } from "@priemskiyyy/shift";
 import type { Check } from "src/cases/Check";
 import { record } from "src/journal/record";
 import type { Wake } from "src/shift/Wake";
@@ -14,7 +15,7 @@ export const armWake = async (wake: Wake): Promise<Check[]> => {
   record("background-status", status);
 
   for (let index = 0; index < WAKES; index += 1) {
-    const timing = { delay: { minutes: index * EVERY } };
+    const timing = { delay: `${index * EVERY}m` } satisfies { delay: Duration };
     const label = `${index}`;
 
     await wake.task("note").enqueue({ label }, { timing });

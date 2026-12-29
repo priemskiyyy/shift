@@ -1,4 +1,4 @@
-import type { Duration } from "src/types/Duration";
+import type { Duration } from "@priemskiyyy/noon";
 import { TIMER_LIMIT } from "src/utils/constants/limits";
 import { toMilliseconds } from "src/utils/internal/options/toMilliseconds";
 import { ShiftError } from "src/utils/ShiftError";

@@ -1,28 +1,27 @@
-import type { Duration } from "src/types/Duration";
-import { durationSchema } from "src/utils/internal/schema/durationSchema";
+import { is, ms } from "@priemskiyyy/noon";
+import type { Duration } from "@priemskiyyy/noon";
+
 import { ShiftError } from "src/utils/ShiftError";
 
 /**
  * Converts a duration to whole milliseconds, or throws `INVALID_CONFIGURATION`
- * when it cannot.
+ * when it is none.
  *
  * @example
  * ```ts
- * toMilliseconds({ minutes: 15 }); // 900000
+ * toMilliseconds("15m"); // 900000
  * ```
  */
 export const toMilliseconds = (
   duration: Duration,
   subject = "A duration",
 ): number => {
-  const parsed = durationSchema.safeParse(duration);
-
-  if (!parsed.success) {
+  if (!is.duration(duration)) {
     throw new ShiftError({
       code: "INVALID_CONFIGURATION",
-      message: `${subject} must be a Duration of finite, nonnegative units that adds up to whole milliseconds.`,
+      message: `${subject} must be a duration such as "20s": a number and then ms, s, m, h or d.`,
     });
   }
 
-  return parsed.data;
+  return ms(duration);
 };

@@ -15,7 +15,7 @@ export const finishExpiration = async (wake: Wake): Promise<Check[]> => {
 
   const states = await Promise.all(
     long.map(async ({ id, task }) => {
-      const settled = await wake.job(id).wait({ timeout: { seconds: 180 } });
+      const settled = await wake.job(id).wait({ timeout: "180s" });
       const state = settled.status === "ready" ? settled.value.state : null;
 
       return { claim: `finishes ${task.id}`, state };

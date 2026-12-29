@@ -241,7 +241,7 @@ test("a failed job whose payload was pruned still shows its error code", async (
     runtime,
     queue,
     tasks: { work },
-    retention: { payload: { hours: 1 } },
+    retention: { payload: "1h" },
   });
 
   const inspector = devtools(second);

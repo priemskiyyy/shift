@@ -73,7 +73,7 @@ test("delayed submission recovery fingerprints relative intent and retains the f
 
   const queued = jobs.task("sync").enqueue(input, {
     request: { id: "same" },
-    timing: { delay: { seconds: 10 } },
+    timing: { delay: "10s" },
   });
 
   input.value = 999;
@@ -87,7 +87,7 @@ test("delayed submission recovery fingerprints relative intent and retains the f
       .task("sync")
       .enqueue(
         { value: 1 },
-        { request: { id: "same" }, timing: { delay: { seconds: 10 } } },
+        { request: { id: "same" }, timing: { delay: "10s" } },
       ),
   );
 
@@ -100,7 +100,7 @@ test("delayed submission recovery fingerprints relative intent and retains the f
       .task("sync")
       .enqueue(
         { value: 2 },
-        { request: { id: "same" }, timing: { delay: { seconds: 10 } } },
+        { request: { id: "same" }, timing: { delay: "10s" } },
       ),
   ).toMatchObject({
     status: "rejected",
@@ -215,8 +215,8 @@ test("retries are bounded by failure count and a permanent failure vetoes them",
         retry: {
           maxRetries: 1,
           backoff: {
-            initial: { seconds: 1 },
-            max: { seconds: 1 },
+            initial: "1s",
+            max: "1s",
             jitter: "none",
           },
         },
@@ -322,7 +322,7 @@ test("uncooperative handlers retain a physical reservation after the opportunity
 
   accepted(await jobs.task("slow").enqueue());
 
-  const first = jobs.run({ budget: { seconds: 5 } });
+  const first = jobs.run({ budget: "5s" });
 
   await runtime.advance(5000);
   await first;
@@ -607,7 +607,7 @@ test("an opportunity services every runnable job even when claims race for the f
     accepted(await jobs.task("work").enqueue());
   }
 
-  const report = await jobs.run({ budget: { seconds: 30 } });
+  const report = await jobs.run({ budget: "30s" });
 
   expect(report.succeeded).toBe(8);
   expect(report.remaining).toBe(0);

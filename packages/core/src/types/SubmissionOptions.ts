@@ -1,4 +1,5 @@
-import type { Duration } from "src/types/Duration";
+import type { Duration } from "@priemskiyyy/noon";
+
 import type { Priority } from "src/types/Priority";
 
 /**
@@ -8,7 +9,7 @@ import type { Priority } from "src/types/Priority";
  * ```ts
  * await jobs.task("sync").enqueue(input, {
  *   request: { id: "sync-photos-2026-10-02" },
- *   timing: { delay: { seconds: 5 } },
+ *   timing: { delay: "5s" },
  *   priority: 1,
  *   dedupe: { key: ["photos"], mode: "join-pending" },
  * });

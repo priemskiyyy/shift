@@ -34,7 +34,7 @@ export const checkEngine = async (
 
   await first.start();
 
-  const settled = await answer.job.wait({ timeout: { seconds: 20 } });
+  const settled = await answer.job.wait({ timeout: "20s" });
   const state = settled.status === "ready" ? settled.value.state : null;
   const outside = await readJournal();
 

@@ -1,4 +1,5 @@
-import type { Duration } from "src/types/Duration";
+import type { Duration } from "@priemskiyyy/noon";
+
 import type { Migration } from "src/types/Migration";
 import type { RetryPolicy } from "src/types/RetryPolicy";
 import type { SchemaOutput } from "src/types/SchemaOutput";

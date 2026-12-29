@@ -67,7 +67,7 @@ test("a soft timeout aborts the handler once and fails a job with no retries lef
     tasks: {
       timed: task({
         version: 1,
-        timeout: { seconds: 1 },
+        timeout: "1s",
         run: (_input, context) =>
           new Promise<void>((resolve) => {
             context.signal.addEventListener("abort", () => {
@@ -104,7 +104,7 @@ test("a soft timeout counts as a failure that is retried while retries are left"
     tasks: {
       timed: task({
         version: 1,
-        timeout: { seconds: 1 },
+        timeout: "1s",
         retry: { maxRetries: 1 },
         run: (_input, context) =>
           new Promise<void>((resolve) => {
@@ -136,7 +136,7 @@ test("retry-after beyond the start deadline expires without a new invocation", a
         version: 1,
         retry: { maxRetries: 4 },
         run: () => {
-          throw new RetryableJobError("later", { hours: 1 });
+          throw new RetryableJobError("later", "1h");
         },
       }),
     },

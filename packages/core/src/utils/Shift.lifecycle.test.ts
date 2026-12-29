@@ -42,7 +42,7 @@ test("explanations show independent delivery and admission blockers without exec
   const job = accepted(
     await jobs
       .task("work")
-      .enqueue("account", { owner, timing: { delay: { minutes: 1 } } }),
+      .enqueue("account", { owner, timing: { delay: "1m" } }),
   );
 
   const blocked = [
@@ -173,14 +173,14 @@ test("waiting validates before subscribing, cleans up on timeout and disposal, a
 
   const job = accepted(await jobs.task("work").enqueue());
 
-  await expect(
-    job.wait({ timeout: { milliseconds: -1 } }),
-  ).rejects.toMatchObject({ code: "INVALID_CONFIGURATION" });
+  await expect(job.wait({ timeout: "-1ms" })).rejects.toMatchObject({
+    code: "INVALID_CONFIGURATION",
+  });
   expect(runtime.pendingTimers()).toBe(0);
 
-  const timeout = expect(
-    job.wait({ timeout: { milliseconds: 10 } }),
-  ).rejects.toMatchObject({ code: "TIMEOUT" });
+  const timeout = expect(job.wait({ timeout: "10ms" })).rejects.toMatchObject({
+    code: "TIMEOUT",
+  });
 
   await runtime.advance(10);
   await timeout;

@@ -26,7 +26,7 @@ const uploadPhoto = task({
   input: z.object({ photoId: z.string(), body: z.string() }),
   retry: { maxRetries: 5 },
   constraints: { network: "online" },
-  timeout: { minutes: 2 },
+  timeout: "2m",
   run: async ({ photoId, body }, context) => {
     const response = await fetch(`https://api.example.com/photos/${photoId}`, {
       method: "PUT",
@@ -42,9 +42,10 @@ const uploadPhoto = task({
     if (response.status === 429) {
       const retryAfter = response.headers.get("Retry-After") ?? "";
 
-      throw new RetryableJobError("Rate limited", {
-        seconds: Number.parseInt(retryAfter, 10),
-      });
+      throw new RetryableJobError(
+        "Rate limited",
+        `${Number.parseInt(retryAfter, 10)}s`,
+      );
     }
 
     if (response.status >= 400 && response.status < 500) {
@@ -82,7 +83,7 @@ export const enqueuePhoto = (photoId: string, body: string) =>
 
 - A `409` means the server already holds this upload from an earlier attempt, so the handler counts it as done.
 - A `429` becomes a `RetryableJobError`, which sets the earliest retry. A `4xx` that a retry cannot fix is a `PermanentJobError`, and anything else is thrown and retried within `maxRetries`.
-- A missing `Retry-After` parses to `NaN`, which is not a valid duration, so Shift ignores the hint and applies the backoff.
+- A missing `Retry-After` becomes `"NaNs"`, which is not a valid duration, so Shift ignores the hint and applies the backoff.
 - After an `unknown` answer, call `enqueuePhoto` again with the same arguments: the request id recovers the original job. See [tasks](tasks.md#the-three-answers).
 - Large bodies do not belong in the queue. A stored payload is at most 64 KiB, so keep a file path or an id in the input and read the file inside the handler.
 
