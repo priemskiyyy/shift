@@ -52,7 +52,7 @@ const dependencies = {
   ),
   react: "19.2.3",
   "@types/react": "19.2.17",
-  zod: "4.1.12",
+  zod: "4.6.6",
 };
 
 await rm(join(root, ".artifacts", "release"), { recursive: true, force: true });

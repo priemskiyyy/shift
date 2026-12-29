@@ -3,6 +3,7 @@ import { expect, test } from "vitest";
 import { TIMER_LIMIT } from "src/utils/constants/limits";
 import { toMilliseconds } from "src/utils/internal/options/toMilliseconds";
 import { toTimerMilliseconds } from "src/utils/internal/options/toTimerMilliseconds";
+import { parseOption } from "src/utils/internal/schema/parseOption";
 import { submissionOptionsSchema } from "src/utils/internal/schema/submissionOptionsSchema";
 
 const INVALID = expect.objectContaining({ code: "INVALID_CONFIGURATION" });
@@ -63,5 +64,23 @@ test("submission timing has one normalized shape and rejects what is no duration
     expect(
       submissionOptionsSchema.safeParse({ timing: { delay } }).success,
     ).toBe(false);
+  }
+});
+
+test("a wrong submission timing is refused at the key that is wrong", () => {
+  for (const [timing, where] of [
+    [{ notBefore: "soon" }, "timing.notBefore"],
+    [{ notBefore: undefined }, "timing.notBefore"],
+    [{ delay: "1s", notBefore: 5000 }, "timing.notBefore"],
+    [{ delay: 5 }, "timing.delay"],
+    [{ delay: "1s", secs: 1 }, "timing (unknown secs)"],
+  ]) {
+    expect(() =>
+      parseOption(
+        submissionOptionsSchema,
+        { timing },
+        { code: "VALIDATION", message: "Not valid." },
+      ),
+    ).toThrow(`Not valid at ${where}.`);
   }
 });

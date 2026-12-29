@@ -585,6 +585,20 @@ export const mutants = [
     tests: ["packages/core/src/utils/internal/options/toMilliseconds.test.ts"],
   },
   {
+    describes: "a moment that is undefined runs the job at once",
+    file: "packages/core/src/utils/internal/schema/submissionOptionsSchema.ts",
+    find: "counterSchema.exactOptional()",
+    replace: "counterSchema.optional()",
+    tests: ["packages/core/src/utils/internal/options/toMilliseconds.test.ts"],
+  },
+  {
+    describes: "a delay and a moment are taken together",
+    file: "packages/core/src/utils/internal/schema/submissionOptionsSchema.ts",
+    find: '"delay" in timing && "notBefore" in timing',
+    replace: "false",
+    tests: ["packages/core/src/utils/internal/options/toMilliseconds.test.ts"],
+  },
+  {
     describes: "a bad retry hint ends the run",
     file: "packages/core/src/utils/internal/runtime/classifyFailure.ts",
     find: "is.duration(error.retryAfter)",

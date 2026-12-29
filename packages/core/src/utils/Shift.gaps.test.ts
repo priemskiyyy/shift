@@ -341,28 +341,6 @@ test("reading a job id that was never enqueued reports missing, not an error", a
   }
 });
 
-test("an option that fails every union branch is reported at the branch that got furthest", async () => {
-  const jobs = createShift({
-    namespace: "union-issues",
-    tasks: { work: task({ run: () => {} }) },
-  });
-
-  try {
-    expect(
-      // @ts-expect-error notBefore is a timestamp; the delay branch fails shallower, at an unknown key.
-      await jobs.task("work").enqueue({ timing: { notBefore: "soon" } }),
-    ).toMatchObject({
-      status: "rejected",
-      error: {
-        code: "VALIDATION",
-        message: "The enqueue options are not valid at timing.notBefore.",
-      },
-    });
-  } finally {
-    await jobs.dispose();
-  }
-});
-
 test("a native callback is refused when the stored intent was made with other registration options", async () => {
   const runtime = createMockRuntime();
   const queue = createMockQueue();
