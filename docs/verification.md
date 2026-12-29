@@ -90,12 +90,20 @@ In the evening of the same day both phones got the build in which a duration is 
 - **iOS.** Apple's debug trigger began a wake on a cold launch in the background. The 96 jobs that were due, 48 of them gated, ran once each in 0.7 seconds. The other 196 did not change. They had become due in the eight hours before, and iOS had begun no wake in that time.
 - **Cases.** `expo-engine` and `owners` passed on both phones.
 
+That evening the [Expo example](https://github.com/priemskiyyy/shift/tree/main/examples/expo) ran on the Galaxy too, as a release build with `expo-sqlite`, `shift-react` and `shift-devtools`. Its server, the lost answer and the offline switch are simulated inside of the app. The results were read from the screen, so there is no journal:
+
+- **A report of six pages.** The server applied each page once, and the screen followed the job from queued to done.
+- **A lost answer.** The answer to page 1 was lost. The job sent page 1 again, and the server ignored it as a duplicate.
+- **Offline.** The job waited. `am force-stop` ended the process in that time, and after the next start, online, the job finished.
+- **A killed process.** `am force-stop` came 2 seconds into a report. After the start the job still stood as running, because its lease had not ended. It was done 70 seconds after it was queued, and the new process sent only pages 2 to 6.
+- **Another crew.** The crew was changed while a report ran, and the job was cancelled.
+
 ## What was never run
 
 - No other phone, and no other version of iOS or Android.
 - With the network from Reach: a wake without a network on the iPhone, a wake that iOS began by itself, and `internet: "reported"` on either phone. The build in which a duration is a text was not left waiting for such a wake of iOS.
 - Background delivery frequency, battery behavior and memory use are not measured.
-- The Expo example is bundled for iOS and Android and run in a browser. The phones ran `tools/device`, not the example, so `shift-react` and `shift-devtools` did not run on a phone.
+- The Expo example did not run on an iPhone, so `shift-react` and `shift-devtools` did not run on iOS.
 
 ## Operational limits
 
