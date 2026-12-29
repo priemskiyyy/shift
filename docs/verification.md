@@ -76,11 +76,16 @@ On 28 December 2026 a private app, [`tools/device`](https://github.com/priemskiy
 - **Wakes on Android.** The operating system began eight. Five started a new process, ran the due jobs in one or two seconds and ended. Two came while the app was open and hidden, ran one job each and hung. That is fixed in `shift-react-native` 0.1.0-rc.1: with it, the eighth found the app hidden for 17 minutes, ran four jobs and ended after 1.2 seconds. 14 forced wakes without a due job ended in one hidden process too. [What still needs a timer](expo.md#the-backgroundtask-scheduler) does not work there.
 - **Wakes on iOS.** The operating system began two, each about 16 minutes after the last launch, on a charger. One found the app hidden, ran four jobs, two of them gated by the network, and ended after 0.2 seconds. One came while the app was open in front. A cold launch was only seen with Apple's debug trigger: its jobs ran right after the view was mounted. When the trigger said that the time was up, JavaScript heard nothing, as read in the source of Expo. The soft budget ended the callback, and the queue finished both jobs later.
 
+Those wakes read NetInfo through `shift-netinfo`, which Reach has replaced since. On 29 December 2026 the same phones ran the case `wake-arm` with the network from Reach, through `reach-netinfo` with `internet: "ignore"`:
+
+- **Android.** The process was killed with `am kill`. The operating system began a wake 15 minutes after the registration, in a new process. One plain job and one gated by the network ran, and the callback ended after 0.9 seconds.
+- **iOS.** Apple's debug trigger began a wake on a cold launch in the background. Seven plain jobs and seven gated ones ran in 0.2 seconds. Six of each were queued the day before, by the build with `shift-netinfo`.
+
 ## What was never run
 
 - No wake that iOS began by itself for an app whose process was gone.
 - No other phone, and no other version of iOS or Android.
-- A network from Reach. The wakes above read NetInfo through `shift-netinfo`, which Reach has replaced since.
+- With the network from Reach: a wake without a network on the iPhone, a wake that iOS began by itself, and `internet: "reported"` on either phone. No journal holds a wake without a network on the Galaxy.
 - Background delivery frequency, battery behavior and memory use are not measured.
 - The Expo example is bundled for iOS and Android and run in a browser. The phones ran `tools/device`, not the example.
 

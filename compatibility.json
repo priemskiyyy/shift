@@ -21,10 +21,10 @@
     {
       "id": "ios-cold-start",
       "status": "verified",
-      "artifact": "tools/device/evidence/iphone-12-pro.jsonl",
+      "artifact": "tools/device/evidence/iphone-12-pro-reach.jsonl",
       "device": "iPhone 12 Pro",
       "os": "iOS 18.3",
-      "date": "2026-12-28",
+      "date": "2026-12-29",
       "trigger": "debug"
     },
     {
@@ -48,10 +48,10 @@
     {
       "id": "android-cold-start",
       "status": "verified",
-      "artifact": "tools/device/evidence/galaxy-a14.jsonl",
+      "artifact": "tools/device/evidence/galaxy-a14-reach.jsonl",
       "device": "Samsung Galaxy A14",
       "os": "Android 15",
-      "date": "2026-12-28",
+      "date": "2026-12-29",
       "trigger": "natural"
     },
     {
@@ -65,10 +65,10 @@
     {
       "id": "android-natural-wake",
       "status": "verified",
-      "artifact": "tools/device/evidence/galaxy-a14.jsonl",
+      "artifact": "tools/device/evidence/galaxy-a14-reach.jsonl",
       "device": "Samsung Galaxy A14",
       "os": "Android 15",
-      "date": "2026-12-28",
+      "date": "2026-12-29",
       "trigger": "natural"
     },
     {

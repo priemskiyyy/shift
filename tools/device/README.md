@@ -33,16 +33,19 @@ A build after a change in `packages/` needs a new bundle. Gradle does not see th
 
 ## What is in `evidence`
 
-Raw journals of 28 December 2026, one event on each line. `launch` names the process.
+Raw journals of 28 and 29 December 2026, one event on each line. `launch` names the process.
 
 | File                          | Phone                                                                                                                                                                                                 |
 | ----------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `iphone-12-pro.jsonl`         | iPhone 12 Pro, iOS 18.3                                                                                                                                                                               |
 | `galaxy-a14.jsonl`            | Samsung Galaxy A14, Android 15                                                                                                                                                                        |
 | `galaxy-a14-hidden-app.jsonl` | The same Galaxy with the fix of `shift-react-native` 0.1.0-rc.1: 14 wakes in one hidden process, forced with `cmd jobscheduler run`, that found no due job, and one from Android itself that ran four |
+| `iphone-12-pro-reach.jsonl`   | The same iPhone on 29 December, with the network from Reach                                                                                                                                           |
+| `galaxy-a14-reach.jsonl`      | The same Galaxy on 29 December, with the network from Reach                                                                                                                                           |
 
 - **Debug triggers.** On the iPhone `debug-launch` and `debug-expiration` name them, before 19:27 UTC. The wakes at 22:15 UTC, with the app open in front, and at 22:41 UTC, with the app hidden, came from iOS itself. On the Galaxy the wake at 19:26 UTC was forced over adb. Those at 19:41, 19:56, 20:14, 20:29, 20:44, 21:12, 21:42 and 22:39 UTC came from Android itself.
 - **The expiration.** Of the two debug expirations only the one at 19:26 UTC came in the middle of a callback. The one at 19:23 UTC came 3 milliseconds after its end.
 - **Cleared data.** The data of the app was cleared at 19:16 UTC on the iPhone and at 20:52 UTC on the Galaxy, so a job from before does not come back after it.
 - **Cases that failed.** `op-engine` and `carried-read` failed on the iPhone at 19:14 UTC and passed at 21:59 UTC with the fix of `shift-sqlite` 0.1.0-rc.1. The first `crash-read` on each phone failed because the case itself looked at the wrong counter: it expected a stall, and a killed process counts as an interruption.
 - **Two wakes without an end.** Those of 21:12 and 21:42 UTC on the Galaxy started and never finished. That is the bug that `shift-react-native` 0.1.0-rc.1 fixes.
+- **The journals with Reach.** The times above are of 28 December. On 29 December the wake at 10:43 UTC on the Galaxy came from Android itself, after `am kill`. The one at 10:30 UTC on the iPhone came from the debug trigger. Six of its seven pairs of jobs were queued on 28 December, by the build with `shift-netinfo`. Neither journal holds a wake without a network.
