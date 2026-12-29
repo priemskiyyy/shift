@@ -162,4 +162,4 @@ Reach says what NetInfo last reported, so evidence can be old when a change was 
 
 ## What is verified
 
-The adapters are checked against fakes that are type-checked against the real SDK modules. No device run exists yet, so no claim here is a device result: see [verification](verification.md).
+The adapters are checked against fakes that are type-checked against the real SDK modules. They also ran on two phones, an iPhone 12 Pro and a Samsung Galaxy A14: see [what was seen](verification.md#on-real-phones). Nothing is promised about how often a system wakes an app.

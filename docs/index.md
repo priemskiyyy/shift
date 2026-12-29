@@ -59,7 +59,7 @@ A queue in application code is easy to write and hard to make right:
 
 ## What Shift is not
 
-Shift does not run a handler exactly once and cannot undo a remote effect. It has no recurrence, no exact wake schedule, no transactional outbox and no remote workers. Authorization stays with your backend. [Verification](verification.md) lists what has been exercised, and native device certification is pending.
+Shift does not run a handler exactly once and cannot undo a remote effect. It has no recurrence, no exact wake schedule, no transactional outbox and no remote workers. Authorization stays with your backend. [Verification](verification.md) lists what has been exercised, also on two phones, an iPhone 12 Pro and a Samsung Galaxy A14.
 
 ## Where to go next
 

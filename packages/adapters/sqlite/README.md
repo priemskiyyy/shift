@@ -46,7 +46,7 @@ There is nothing else to set. The engine reads the source id of the SQLite it lo
 
 ## Tests
 
-The engine passes the shared conformance suite over real `node:sqlite` connections, in WAL and DELETE mode. That is desktop evidence. The `/testing` entry exports `openNodeSqlite(path)`, a real `node:sqlite` connection in a worker thread, for conformance tests only. The engine has not run in a device build, and native certification is pending: see [verification](../../../docs/verification.md).
+The engine passes the shared conformance suite over real `node:sqlite` connections, in WAL and DELETE mode. That is desktop evidence. The `/testing` entry exports `openNodeSqlite(path)`, a real `node:sqlite` connection in a worker thread, for conformance tests only. Through its two adapters the engine also ran on an iPhone 12 Pro and a Samsung Galaxy A14: see [verification](../../../docs/verification.md#on-real-phones).
 
 ## License
 

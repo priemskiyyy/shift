@@ -20,7 +20,7 @@ Use [GitHub issues](https://github.com/priemskiyyy/shift/issues) for reproducibl
 - Development on Node 22.18 or newer. CI runs the suite on Node 22.18 and Node 24.
 - Expo development builds and production-like device builds. Expo Go is not an environment for background execution.
 
-Native device certification is pending, so no device behavior is promised beyond what the [verification page](docs/verification.md) lists. If a callback never arrives on a device, check the provider's own behavior first: Shift does not control when the operating system wakes the app, and a missing native wake is not by itself a bug.
+Shift ran on two phones, an iPhone 12 Pro and a Samsung Galaxy A14. The [verification page](docs/verification.md#on-real-phones) says what was seen there, and no other phone was tried. Nothing is promised about how often a system wakes an app. If a callback never arrives on a device, check the provider's own behavior first: Shift does not control when the operating system wakes the app, and a missing native wake is not by itself a bug.
 
 If a job ran twice or a remote effect repeated, check `context.effect.key` first. A lease protects the queue's state and not a remote server, so the backend must treat the key as an idempotency key.
 
