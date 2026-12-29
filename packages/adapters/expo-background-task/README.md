@@ -61,7 +61,7 @@ An invalid value throws `INVALID_CONFIGURATION`.
 
 ## Tests
 
-The adapter runs against an in-process fake of the two modules that records every registration, and a contract file type-checks the real SDK against `ExpoBackgroundTaskLike` and `ExpoTaskManagerLike`. On 28 December 2026 Android began eight wakes on a Samsung Galaxy A14 by itself, and iOS two on an iPhone 12 Pro: see [verification](../../../docs/verification.md#on-real-phones).
+The adapter runs against an in-process fake of the two modules that records every registration, and a contract file type-checks the real SDK against `ExpoBackgroundTaskLike` and `ExpoTaskManagerLike`. The journals of 28 December 2026 hold eight wakes that Android began by itself on a Samsung Galaxy A14, and two that iOS began on an iPhone 12 Pro: see [verification](../../../docs/verification.md#on-real-phones).
 
 ## License
 
