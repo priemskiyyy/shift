@@ -150,6 +150,42 @@ const WORLD: {
     ignore: ["online"],
   },
   {
+    world: "iOS cellular",
+    platform: "ios",
+    state: {
+      type: "cellular",
+      isConnected: true,
+      isInternetReachable: true,
+      details: { isConnectionExpensive: true },
+    },
+    reported: ["online"],
+    ignore: ["online"],
+  },
+  {
+    world: "the state NetInfo starts from, before any native report",
+    platform: "ios",
+    state: {
+      type: "unknown",
+      isConnected: null,
+      isInternetReachable: null,
+      details: null,
+    },
+    reported: NOTHING,
+    ignore: NOTHING,
+  },
+  {
+    world: "Android Wi-Fi whose details omit the cost flag",
+    platform: "android",
+    state: {
+      type: "wifi",
+      isConnected: true,
+      isInternetReachable: true,
+      details: {},
+    },
+    reported: ["online"],
+    ignore: ["online"],
+  },
+  {
     world: "iOS Wi-Fi in a cold wake, probe not run yet",
     platform: "ios",
     state: {
