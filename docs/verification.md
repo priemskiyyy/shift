@@ -96,7 +96,9 @@ That evening the [Expo example](https://github.com/priemskiyyy/shift/tree/main/e
 - **A lost answer.** The answer to page 1 was lost. The job sent page 1 again, and the server ignored it as a duplicate.
 - **Offline.** The job waited. `am force-stop` ended the process in that time, and after the next start, online, the job finished.
 - **A killed process.** `am force-stop` came 2 seconds into a report. After the start the job still stood as running, because its lease had not ended. It was done 70 seconds after it was queued, and the new process sent only pages 2 to 6.
-- **Another crew.** The crew was changed while a report ran, and the job was cancelled.
+- **Another crew.** The crew was changed 2 seconds into a report. The job was cancelled, and the screen said that the crew session had ended.
+- **The kill button.** It disposes the Shift and creates the next one in the same process. It was pressed about 9 seconds into a report, which was done 4 seconds later. The server applied each page once.
+- **Background delivery.** With the switch on, the app showed the task as registered, and `dumpsys jobscheduler` listed a job for it with a delay of 15 minutes that needs a network. With the switch off, the app showed it as not registered. No wake was waited for in this app.
 
 ## What was never run
 
