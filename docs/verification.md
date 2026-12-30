@@ -100,6 +100,13 @@ Until 19:55 UTC the same evening, with that code:
 - **An expiration on iOS.** Apple's debug trigger said that the time was up 0.4 seconds after the callback began. JavaScript heard nothing, and the journal has no line until the app was opened nine seconds later. The soft budget ended the callback 19 seconds after its start, and the queue finished both jobs later.
 - **`op-sqlite` on Android.** In an app without `expo-sqlite` it loaded 3.53.4 with WAL, ran a job, and found it again after the file was reopened. Then the app with both libraries was installed over it, and `op-sqlite` opened the queue of the first one there.
 
+In the night to 30 December iOS woke the iPhone's app by itself, with the same code:
+
+- **A cold start.** The process was killed with `SIGKILL` at 19:46 UTC, with the app hidden. At 20:01 UTC iOS started a new one in the background, and the callback began 11 milliseconds after its first line in the journal. Three plain jobs and three gated ones ran, and the callback ended after 0.8 seconds.
+- **The rest of the night.** 26 more wakes came until 09:11 UTC, all in that process. The app asks for one after 15 minutes, and they came 30 to 32 minutes apart. Each ended in less than a second, and none was cut off.
+- **The jobs.** In the 27 wakes 86 plain jobs and 86 gated ones ran, each of them once. That is counted in the journal. The case `wake-read` lists 200 jobs of the queue, all succeeded, but only 10 of the 172 are among them.
+- **The conditions.** The phone was on a cable all night. Whether it was locked is not known.
+
 That evening the [Expo example](https://github.com/priemskiyyy/shift/tree/main/examples/expo) ran on the Galaxy too, as a release build with `expo-sqlite`, `shift-react` and `shift-devtools`. Its server, the lost answer and the offline switch are simulated inside of the app. The results were read from the screen, so there is no journal:
 
 - **A report of six pages.** The server applied each page once, and the screen followed the job from queued to done.
@@ -113,9 +120,9 @@ That evening the [Expo example](https://github.com/priemskiyyy/shift/tree/main/e
 ## What was never run
 
 - No other phone, and no other version of iOS or Android.
-- With the network from Reach: a wake without a network on the iPhone, a wake that iOS began by itself for an app whose process was gone, and `internet: "reported"` on either phone.
+- With the network from Reach: a wake without a network on the iPhone, and `internet: "reported"` on either phone.
 - With Reach and durations as texts: `op-sqlite` on the iPhone. Its last run there is from 28 December, and the check that picks the journal got its present form after it.
-- Background delivery frequency, battery behavior and memory use are not measured.
+- Battery behavior and memory use are not measured. How often a system wakes an app was counted in one night on one iPhone, and that promises nothing for another night or phone.
 - The Expo example did not run on an iPhone, so `shift-react` and `shift-devtools` did not run on iOS.
 
 ## Operational limits

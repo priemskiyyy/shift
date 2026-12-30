@@ -21,11 +21,11 @@
     {
       "id": "ios-cold-start",
       "status": "verified",
-      "artifact": "tools/device/evidence/iphone-12-pro-durations.jsonl",
+      "artifact": "tools/device/evidence/iphone-12-pro-night.jsonl",
       "device": "iPhone 12 Pro",
       "os": "iOS 18.3",
       "date": "2026-12-29",
-      "trigger": "debug"
+      "trigger": "natural"
     },
     {
       "id": "ios-expiration",
@@ -39,7 +39,7 @@
     {
       "id": "ios-natural-wake",
       "status": "verified",
-      "artifact": "tools/device/evidence/iphone-12-pro-own-wake.jsonl",
+      "artifact": "tools/device/evidence/iphone-12-pro-night.jsonl",
       "device": "iPhone 12 Pro",
       "os": "iOS 18.3",
       "date": "2026-12-29",
