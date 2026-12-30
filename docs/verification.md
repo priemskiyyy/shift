@@ -107,6 +107,8 @@ In the night to 30 December iOS woke the iPhone's app by itself, with the same c
 - **The jobs.** In the 27 wakes 86 plain jobs and 86 gated ones ran, each of them once. That is counted in the journal. The case `wake-read` lists 200 jobs of the queue, all succeeded, but only 10 of the 172 are among them.
 - **The conditions.** The phone was on a cable all night. Whether it was locked is not known.
 
+On 30 December at 09:22 UTC the iPhone ran `op-sqlite` with that code too. In an app without `expo-sqlite` it loaded 3.53.4 with WAL, ran a job, and found it again after the file was reopened. Then the app with both libraries was installed over it, and `op-sqlite` opened the queue of the first one there.
+
 That evening the [Expo example](https://github.com/priemskiyyy/shift/tree/main/examples/expo) ran on the Galaxy too, as a release build with `expo-sqlite`, `shift-react` and `shift-devtools`. Its server, the lost answer and the offline switch are simulated inside of the app. The results were read from the screen, so there is no journal:
 
 - **A report of six pages.** The server applied each page once, and the screen followed the job from queued to done.
@@ -121,7 +123,6 @@ That evening the [Expo example](https://github.com/priemskiyyy/shift/tree/main/e
 
 - No other phone, and no other version of iOS or Android.
 - With the network from Reach: a wake without a network on the iPhone, and `internet: "reported"` on either phone.
-- With Reach and durations as texts: `op-sqlite` on the iPhone. Its last run there is from 28 December, and the check that picks the journal got its present form after it.
 - Battery behavior and memory use are not measured. How often a system wakes an app was counted in one night on one iPhone, and that promises nothing for another night or phone.
 - The Expo example did not run on an iPhone, so `shift-react` and `shift-devtools` did not run on iOS.
 
