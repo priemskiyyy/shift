@@ -184,12 +184,19 @@ export class Runner {
     });
 
     const work = withinBudget(runtime, drain, source.budget, controller.signal)
-      .catch((error: Error) => {
+      .catch(async (error: Error) => {
         if (
           !(error instanceof ShiftError) ||
           (error.code !== "INTERRUPTED" && error.code !== "TIMEOUT")
         ) {
           throw error;
+        }
+
+        // The report ends the native callback, and the system may stop the process then. What it cut off is stored first.
+        if (source.source === "native" && source.signal.aborted) {
+          await withinBudget(runtime, settling, CLOSE_GRACE).catch(() => {
+            // A storage that does not answer leaves the job to its lease.
+          });
         }
       })
       .then(() => Object.freeze({ ...report }))
