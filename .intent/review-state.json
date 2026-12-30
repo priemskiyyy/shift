@@ -1,97 +1,87 @@
 {
   "schemaVersion": 1,
-  "baseline": "1c7f495c738fb50a9e588f6888861fdb985b916d",
+  "baseline": "8e60e29d9b5e5dacaaf535ac1c81532004b3d7d2",
   "items": {
     "skill:packages/core/skills/durable-jobs/SKILL.md": {
-      "fingerprint": "5d030dd98da2362450aee4858c2aac64440f0ee18d1797bb87883eda9199a0cb",
+      "fingerprint": "8b4668cef234abf98f3a98843007391054192d47d09ff8987c5cbd7785ea1318",
       "snapshot": {
-        "docs/lifecycle.md": "9d0552279930675456ae947239bbd8a8aeb1ec64d1a8cbf0587d33d9d72f5a4d",
+        "docs/lifecycle.md": "e4e9b41d03b0bb6ca734dc8abe67080ba8a66439f303c4266b75f3c3ee3ae3fc",
         "docs/ownership.md": "7dfe1ef520835723ff87313a890b1297c72123e56e4d28b2b9ea04a79a83139a",
-        "docs/tasks.md": "463f6bdcc958a3ae352d7b788f54639cd41e9bd0722c0e122a056ab6231b88df",
-        "docs/testing.md": "3809bdd6473f80f251cc1b4d712adbb8d513b8433ac6651df8830d98ba22088e",
-        "docs/troubleshooting.md": "d9c31c750e971f3d49114ce4f0d370ae15605fa4a355529498c61033048948c9",
-        "packages/core/skills/durable-jobs/SKILL.md": "3aa1614188212c4e39d534a6c924271b5fd16881300ba8618f05d6932ebe0838",
+        "docs/tasks.md": "aef76d9c6818163cdeea124e841ed439cb3b7423ef4874936a15bb107157cb59",
+        "docs/testing.md": "e69c37c6454264094e94ea3ca96e9e6cc02837609bd45789e4010b42a2f7d854",
+        "docs/troubleshooting.md": "f81e8bb0069ca5a04d2fbdc089a7c8e383b7fe727b5c653b6b507f70c1ef8467",
+        "packages/core/skills/durable-jobs/SKILL.md": "d32c35cffffd47c35a8680b3a9975506fad6c62d6643fcb38fa7cc1ed396003f",
         "packages/core/src/types/EnqueueResult.ts": "f7579aaafdfcbbf2b7da32ad35ae930883ea7b47ac11352e067711552a90da60",
-        "packages/core/src/types/SubmissionOptions.ts": "7adb91519baac62d2fc513ed70ddb62628cb920a919371ba7b3c272768b693dd",
+        "packages/core/src/types/SubmissionOptions.ts": "3fb482c242fd5d635252ebb7ab63a1a97743930ec899a84b7a80c0ab40f0553a",
         "packages/core/src/types/TaskContext.ts": "0a112c87fd1f71fdf56865b447ecc112c6187cbce5800847188fae2b0b6b1a4a",
-        "packages/core/src/utils/Shift.ts": "89f58171573f55f9bbc8b87eb029dd0343914e679fc3e744ac2615c439415749",
+        "packages/core/src/utils/Shift.ts": "c24308471b2bca08dc2ba4afb8b5a32f6e7f809ba3288dbee36448f94c09022b",
         "packages/core/src/utils/internal/owners/OwnerHandle.ts": "ac6699aebf9d72ef78a4963bfecddde5ed9609e4d3855a4ad3b3791ce69d6ff5",
         "packages/core/src/utils/task.ts": "86acc3a1031dde372c1928366fa31ac07f9b829481e0b6f82f9f8b22bbfa2556"
       },
-      "head": "498472a200d0562606fe2e5c6c6095b84fbc3899",
-      "outcome": "no-change",
-      "reason": "Only the place of a comment changed.",
-      "evidence": [
-        "Changed: packages/core/src/utils/Shift.ts at 498472a200d0562606fe2e5c6c6095b84fbc3899"
-      ]
+      "head": "b89a2c1af6a2b9f4c79739299b18488b519b858d",
+      "outcome": "updated",
+      "reason": "The skill writes a duration as a text: the timeout, the retry hint and timing.delay. It teaches no network constraint, so it says nothing about Reach. docs/expo.md says since then that a handler must not wait for a timer in a wake, because some Android phones fire none in a hidden app. No example of the skill does, and the skill does not say it either.",
+      "evidence": ["Read as the difference from 8e60e29 to b89a2c1."]
     },
     "skill:packages/core/skills/write-adapter/SKILL.md": {
-      "fingerprint": "b52ec0478f0e5dad5efc0ddd059c3b872d84ce09e749962f58bc72d7c94ddb57",
+      "fingerprint": "75993437ee149a2f242d787e0ccaa8a4cdb7c562cbf2a560094aae350702cac4",
       "snapshot": {
-        "docs/writing-an-adapter.md": "abcfdd018c091863db1378a0ff4af3d57510a6d32548ddc71ceab7ee7ce55e16",
-        "packages/core/skills/write-adapter/SKILL.md": "10968449a284878a9b589285d5ca8b955466d390c395520d0e8f588ff20a000c",
+        "docs/writing-an-adapter.md": "c6100c7b1152069b58ba62156ffafb8da89d6cc4a87602972ef806241062134c",
+        "packages/core/skills/write-adapter/SKILL.md": "10b67dd315950a18f586f19b848973234bbc7dd6a98267f46f6acbc087c2dd85",
         "packages/core/src/adapter.ts": "3b519f11a6ccb348885d22daf8a033fd3d7a8fe6803791806730a1245cabf38b",
-        "packages/core/src/testing/testNetworkProvider.ts": "4445654894fda792ef26e45e7b5925f7943766ae1575dd098a01c9f748810487",
         "packages/core/src/testing/testQueueAdapter.ts": "0282c266e0e5171b8e7e6c95d702ed60e4e22720e4f0dafa28eac6bf9e56d1fb",
-        "packages/core/src/types/NetworkProvider.ts": "db2f498e24574ad790056cc6a19335e17c72a572d5bce2b7b153767f468422e0",
         "packages/core/src/types/QueueDatabase.ts": "fc7093fab709d1ee36f5987e33cc0e113ece5e6dbb2ed57bc46404e0d450c711",
         "packages/core/src/types/QueueTransaction.ts": "dfc1a2e4f327f3608f36d93032d61993cc9cdd7d11e2c7149dfbe36103103927",
         "packages/core/src/types/SchedulerAdapter.ts": "65a140623d2540c045a7ab70864a67a7ed679a674c63601ee71d536d57eabeb6",
         "packages/core/src/types/ShiftRuntime.ts": "29d71cd7e05539097477badf870324377c96dfcfd144fd4e8a72aec111104013"
       },
-      "head": "1c7f495c738fb50a9e588f6888861fdb985b916d",
+      "head": "b89a2c1af6a2b9f4c79739299b18488b519b858d",
       "outcome": "updated",
-      "reason": "The skill says that jobs.candidates leaves out the jobs of a paused owner, and what a changed signature does now.",
-      "evidence": [
-        "Changed: docs/writing-an-adapter.md, packages/core/skills/write-adapter/SKILL.md, packages/core/src/types/QueueTransaction.ts at 1c7f495c738fb50a9e588f6888861fdb985b916d"
-      ]
+      "reason": "NetworkProvider and testNetworkProvider are gone. So are the section about network evidence, its mistake and both sources, and the table sends a source of network evidence to an adapter of Reach.",
+      "evidence": ["Read as the difference from 8e60e29 to b89a2c1."]
     },
     "planning:_artifacts": {
-      "fingerprint": "80e0d370fffb0252b1be1eed88a962dd662338e8cafcb2609fc38c80e0272fa8",
+      "fingerprint": "45b529a1a41da62e39ce6a8d1fbfc259fe424a9056ef6d98de9d741f49316631",
       "snapshot": {
-        "_artifacts/domain_map.yaml": "50ffbed138db140796ccd069cce3e48fe7f8eb9166c6c0700665654c55038295",
-        "_artifacts/skill_spec.md": "cb7ccb0c8f609400c4700dbd5be7bf8e0bdf1683c3615b4946af329d3494048a",
-        "_artifacts/skill_tree.yaml": "5e61aa62dc7c66bf21184e0122345d623e0b6885e316eab0dae57fb8858a999a",
-        "docs/lifecycle.md": "9d0552279930675456ae947239bbd8a8aeb1ec64d1a8cbf0587d33d9d72f5a4d",
+        "_artifacts/domain_map.yaml": "cc5f632565774f80176e3b4614e5f05d54d49a247690ae8973dffa5c749f6f48",
+        "_artifacts/skill_spec.md": "b1c7de5b39ee0796ae786bd90f9f696541a977c8ce37f6bc37242b316d4a1f76",
+        "_artifacts/skill_tree.yaml": "9b91242d9b4ea075f990b99ff236979ae9a183ea527c4a89cb5a8ece3d503ea3",
+        "docs/lifecycle.md": "e4e9b41d03b0bb6ca734dc8abe67080ba8a66439f303c4266b75f3c3ee3ae3fc",
         "docs/ownership.md": "7dfe1ef520835723ff87313a890b1297c72123e56e4d28b2b9ea04a79a83139a",
-        "docs/tasks.md": "463f6bdcc958a3ae352d7b788f54639cd41e9bd0722c0e122a056ab6231b88df",
-        "docs/testing.md": "3809bdd6473f80f251cc1b4d712adbb8d513b8433ac6651df8830d98ba22088e",
-        "docs/troubleshooting.md": "d9c31c750e971f3d49114ce4f0d370ae15605fa4a355529498c61033048948c9",
-        "docs/writing-an-adapter.md": "abcfdd018c091863db1378a0ff4af3d57510a6d32548ddc71ceab7ee7ce55e16",
-        "packages/core/skills/durable-jobs/SKILL.md": "3aa1614188212c4e39d534a6c924271b5fd16881300ba8618f05d6932ebe0838",
-        "packages/core/skills/write-adapter/SKILL.md": "10968449a284878a9b589285d5ca8b955466d390c395520d0e8f588ff20a000c",
+        "docs/tasks.md": "aef76d9c6818163cdeea124e841ed439cb3b7423ef4874936a15bb107157cb59",
+        "docs/testing.md": "e69c37c6454264094e94ea3ca96e9e6cc02837609bd45789e4010b42a2f7d854",
+        "docs/troubleshooting.md": "f81e8bb0069ca5a04d2fbdc089a7c8e383b7fe727b5c653b6b507f70c1ef8467",
+        "docs/writing-an-adapter.md": "c6100c7b1152069b58ba62156ffafb8da89d6cc4a87602972ef806241062134c",
+        "packages/core/skills/durable-jobs/SKILL.md": "d32c35cffffd47c35a8680b3a9975506fad6c62d6643fcb38fa7cc1ed396003f",
+        "packages/core/skills/write-adapter/SKILL.md": "10b67dd315950a18f586f19b848973234bbc7dd6a98267f46f6acbc087c2dd85",
         "packages/core/src/adapter.ts": "3b519f11a6ccb348885d22daf8a033fd3d7a8fe6803791806730a1245cabf38b",
-        "packages/core/src/testing/testNetworkProvider.ts": "4445654894fda792ef26e45e7b5925f7943766ae1575dd098a01c9f748810487",
         "packages/core/src/testing/testQueueAdapter.ts": "0282c266e0e5171b8e7e6c95d702ed60e4e22720e4f0dafa28eac6bf9e56d1fb",
         "packages/core/src/types/EnqueueResult.ts": "f7579aaafdfcbbf2b7da32ad35ae930883ea7b47ac11352e067711552a90da60",
-        "packages/core/src/types/NetworkProvider.ts": "db2f498e24574ad790056cc6a19335e17c72a572d5bce2b7b153767f468422e0",
         "packages/core/src/types/QueueDatabase.ts": "fc7093fab709d1ee36f5987e33cc0e113ece5e6dbb2ed57bc46404e0d450c711",
         "packages/core/src/types/QueueTransaction.ts": "dfc1a2e4f327f3608f36d93032d61993cc9cdd7d11e2c7149dfbe36103103927",
         "packages/core/src/types/SchedulerAdapter.ts": "65a140623d2540c045a7ab70864a67a7ed679a674c63601ee71d536d57eabeb6",
         "packages/core/src/types/ShiftRuntime.ts": "29d71cd7e05539097477badf870324377c96dfcfd144fd4e8a72aec111104013",
-        "packages/core/src/types/SubmissionOptions.ts": "7adb91519baac62d2fc513ed70ddb62628cb920a919371ba7b3c272768b693dd",
+        "packages/core/src/types/SubmissionOptions.ts": "3fb482c242fd5d635252ebb7ab63a1a97743930ec899a84b7a80c0ab40f0553a",
         "packages/core/src/types/TaskContext.ts": "0a112c87fd1f71fdf56865b447ecc112c6187cbce5800847188fae2b0b6b1a4a",
-        "packages/core/src/utils/Shift.ts": "89f58171573f55f9bbc8b87eb029dd0343914e679fc3e744ac2615c439415749",
+        "packages/core/src/utils/Shift.ts": "c24308471b2bca08dc2ba4afb8b5a32f6e7f809ba3288dbee36448f94c09022b",
         "packages/core/src/utils/internal/owners/OwnerHandle.ts": "ac6699aebf9d72ef78a4963bfecddde5ed9609e4d3855a4ad3b3791ce69d6ff5",
         "packages/core/src/utils/task.ts": "86acc3a1031dde372c1928366fa31ac07f9b829481e0b6f82f9f8b22bbfa2556"
       },
-      "head": "498472a200d0562606fe2e5c6c6095b84fbc3899",
-      "outcome": "no-change",
-      "reason": "Only the place of a comment changed.",
-      "evidence": [
-        "Changed: packages/core/src/utils/Shift.ts at 498472a200d0562606fe2e5c6c6095b84fbc3899"
-      ]
+      "head": "b89a2c1af6a2b9f4c79739299b18488b519b858d",
+      "outcome": "updated",
+      "reason": "The map has no network provider, suite or mistake any more. The purposes in skill_tree.yaml were older than those of the skills, and `intent maintainer sync` took them over.",
+      "evidence": ["Read as the difference from 8e60e29 to b89a2c1."]
     },
     "source:packages/adapters/sqlite/src/processChild.fixture.mjs": {
-      "fingerprint": "442dd8fe2b58e3bad044e09f3442dd753351bc9b9e6c51f7ceaf78c5165eba68",
+      "fingerprint": "7c536a2913e99e2bc97fb844eda9dc4eabe661563dbdd782a235c6dea44ef995",
       "snapshot": {
-        "packages/adapters/sqlite/src/processChild.fixture.mjs": "2e5b61ba234d2828aaaad56b874811c41515fdac89b3fba9f532588a9cacbc39"
+        "packages/adapters/sqlite/src/processChild.fixture.mjs": "763389b38c04e5e575b12756391cb646622257e6f275244a47d98db9ddaae0a4"
       },
-      "head": "9d8b368677711aa7d518128dd4636444d8150049",
+      "head": "b89a2c1af6a2b9f4c79739299b18488b519b858d",
       "outcome": "no-change",
-      "reason": "For the repository only, no skill speaks about it",
+      "reason": "Tests that write durations as texts, take the network from Reach or hold a fix. The skills say nothing against what they expect.",
       "evidence": [
-        "Changed: packages/adapters/sqlite/src/processChild.fixture.mjs at 9d8b368677711aa7d518128dd4636444d8150049"
+        "Read the names of the tests that came and went, and what changed besides the form of a duration."
       ]
     },
     "source:packages/adapters/sqlite/src/sqlite.process.test.ts": {
@@ -107,28 +97,24 @@
       ]
     },
     "source:CHANGELOG.md": {
-      "fingerprint": "06d4a9f3e0ca846f0baa2da64800f18ca5156a2462606af877b53e69e49531c9",
+      "fingerprint": "2c920c4353914ce6d5de587ce18bfe1d4e58b18eef2c7f29f82fb32fdf614fe9",
       "snapshot": {
-        "CHANGELOG.md": "29d5b2bfc05b4fecf953e4677fc41ed7e2393ab0ce397b5501ed146a5f29ad89"
+        "CHANGELOG.md": "49bf01c219d3f01c16763fa4a81e0600022d1f3e7b61b2e891ce4751ba98da99"
       },
-      "head": "2973032fe6c50d3f76e66209780627ae8ca2b16d",
+      "head": "b89a2c1af6a2b9f4c79739299b18488b519b858d",
       "outcome": "no-change",
-      "reason": "dispose() closes everything else when a scheduler adapter throws in its own dispose, and rejects with that error. The skill tells to dispose at the end and says nothing about a scheduler that throws, so it is still right.",
-      "evidence": [
-        "Changed: CHANGELOG.md at 2973032fe6c50d3f76e66209780627ae8ca2b16d"
-      ]
+      "reason": "It says for people what changed: the network from Reach, durations as texts, two phones. The skills say the same or do not speak about it.",
+      "evidence": ["Read as the difference from 8e60e29 to b89a2c1."]
     },
     "source:packages/core/src/laws/Race.fixture.ts": {
-      "fingerprint": "2b6252cac7ad4da5bd9bc61a8192805117263953ccd03cbc6240c0a12fc7ff64",
+      "fingerprint": "7eb0e83a7c6fe56b4c4bccbc82b6c24962827a590a6cb976e7f8dd4fcb626261",
       "snapshot": {
-        "packages/core/src/laws/Race.fixture.ts": "2115bf9fb0e695ca351afde65de33faeefb89c4273d70e099176d7d97baf3533"
+        "packages/core/src/laws/Race.fixture.ts": "f2228b31ee8ad983a9c327198b85b750105b418aa770251509a2b74c8019354b"
       },
-      "head": "b73ace8bbb59ea081cdb118b009551e2a3b32f5c",
+      "head": "b89a2c1af6a2b9f4c79739299b18488b519b858d",
       "outcome": "no-change",
-      "reason": "durable-jobs says that the signal of a handler aborts when its owner signs out and that dispose ends a Shift. Both are kept now also when an answer of storage is lost and when a handler disposes inside of a dispose, and neither rule changes.",
-      "evidence": [
-        "Changed: packages/core/src/laws/Race.fixture.ts at b73ace8bbb59ea081cdb118b009551e2a3b32f5c"
-      ]
+      "reason": "Tests of the repository. The behavior they hold, a sign-out and a dispose that are heard whole, is what durable-jobs says.",
+      "evidence": ["Read as the difference from 8e60e29 to b89a2c1."]
     },
     "source:packages/core/src/laws/createLossyQueue.fixture.ts": {
       "fingerprint": "b8cf4ab1e1a1e2316c41dfa4a6f547a330bf6f7fef052a194537ba4ac3bf3df1",
@@ -203,16 +189,14 @@
       ]
     },
     "source:scripts/mutants.mjs": {
-      "fingerprint": "a1c239c5436d2ab8e0bead4f552d0da170a8aa76c5bfbbb0ba2b98b261bc6f41",
+      "fingerprint": "d63fa57894f035b87c3750d458828fb4802309b6849ae3cd5076e3842cd4e82a",
       "snapshot": {
-        "scripts/mutants.mjs": "c10b25b4d05622f64a64995ff0356b1625dda04cb446777facf2b9178683a115"
+        "scripts/mutants.mjs": "fe7c7a1c0cc0467d4044c54cdea46cfce7be0094ea454b4af5e628925587cd59"
       },
-      "head": "2973032fe6c50d3f76e66209780627ae8ca2b16d",
-      "outcome": "no-change",
-      "reason": "dispose() closes everything else when a scheduler adapter throws in its own dispose, and rejects with that error. The skill tells to dispose at the end and says nothing about a scheduler that throws, so it is still right.",
-      "evidence": [
-        "Changed: scripts/mutants.mjs at 2973032fe6c50d3f76e66209780627ae8ca2b16d"
-      ]
+      "head": "b89a2c1af6a2b9f4c79739299b18488b519b858d",
+      "outcome": "out-of-scope",
+      "reason": "A tool of the repository, which no skill describes.",
+      "evidence": ["Read as the difference from 8e60e29 to b89a2c1."]
     },
     "source:packages/core/src/utils/internal/scheduling/BackgroundController.ts": {
       "fingerprint": "ba265f4d4f6c7dae245c22c667c33b8be79a34114f194c64dd66ea212e71b6d2",
@@ -225,6 +209,1898 @@
       "evidence": [
         "Changed: packages/core/src/utils/internal/scheduling/BackgroundController.ts at 2973032fe6c50d3f76e66209780627ae8ca2b16d"
       ]
+    },
+    "source:CONTRIBUTING.md": {
+      "fingerprint": "1f186b3044a74b0e9bf9aecfc81cd0918816928f4c0cf72d3feaa2ff7fab3235",
+      "snapshot": {
+        "CONTRIBUTING.md": "17b19d381c41075b9ad34a991c1bc987d7bf14677e11a22ff4a9c549fd28d16c"
+      },
+      "head": "b89a2c1af6a2b9f4c79739299b18488b519b858d",
+      "outcome": "no-change",
+      "reason": "It says for people what changed: the network from Reach, durations as texts, two phones. The skills say the same or do not speak about it.",
+      "evidence": ["Read as the difference from 8e60e29 to b89a2c1."]
+    },
+    "source:README.md": {
+      "fingerprint": "fa5eb0570159f0c61bf415a5bed5daa0a379b3fd720e2c64a944b313b42efac3",
+      "snapshot": {
+        "README.md": "3711f05289c58a124b568f02038fec0c0af72ba183347e6051f44b6ac59afef2"
+      },
+      "head": "b89a2c1af6a2b9f4c79739299b18488b519b858d",
+      "outcome": "no-change",
+      "reason": "It says for people what changed: the network from Reach, durations as texts, two phones. The skills say the same or do not speak about it.",
+      "evidence": ["Read as the difference from 8e60e29 to b89a2c1."]
+    },
+    "source:RELEASING.md": {
+      "fingerprint": "5cae7e651594931438fea35ffac1a209de907012b24d1128ee9738ff84206b54",
+      "snapshot": {
+        "RELEASING.md": "b7a94b4d840fe37db13e29962f3498632f984b6a91398d43754438417e1f09df"
+      },
+      "head": "b89a2c1af6a2b9f4c79739299b18488b519b858d",
+      "outcome": "no-change",
+      "reason": "It says for people what changed: the network from Reach, durations as texts, two phones. The skills say the same or do not speak about it.",
+      "evidence": ["Read as the difference from 8e60e29 to b89a2c1."]
+    },
+    "source:SUPPORT.md": {
+      "fingerprint": "fcb1d8fe7c408e2e81f48dbf532a0ebcff4372eea9311f089a74b679dec11bc0",
+      "snapshot": {
+        "SUPPORT.md": "ab112dfa1b43267982b9d5fe7b30eca3e6c670ee05a373bb6be60db8a10cc1b4"
+      },
+      "head": "b89a2c1af6a2b9f4c79739299b18488b519b858d",
+      "outcome": "no-change",
+      "reason": "It says for people what changed: the network from Reach, durations as texts, two phones. The skills say the same or do not speak about it.",
+      "evidence": ["Read as the difference from 8e60e29 to b89a2c1."]
+    },
+    "source:compatibility.json": {
+      "fingerprint": "e703ab386b00001ad78dcf56c8b0adc71306dab625b0bc50d2e0cb13e7d6ea64",
+      "snapshot": {
+        "compatibility.json": "c4ae7f09f7df04963a57752fa120f4f45d114c147901bf80299e44b887a57368"
+      },
+      "head": "b89a2c1af6a2b9f4c79739299b18488b519b858d",
+      "outcome": "out-of-scope",
+      "reason": "What ran on phones. No skill claims a phone.",
+      "evidence": ["Read as the difference from 8e60e29 to b89a2c1."]
+    },
+    "source:docs/api.md": {
+      "fingerprint": "2e2492db03813ed9a575a11a4e399c6eead28efad9fde475e846afc26e93070b",
+      "snapshot": {
+        "docs/api.md": "834b34cec844c9587c5da01ca369252eabc59ce2d19fa7e01c65742099827f76"
+      },
+      "head": "b89a2c1af6a2b9f4c79739299b18488b519b858d",
+      "outcome": "no-change",
+      "reason": "A page that no skill names as its source. It says the network from Reach and durations as texts, as the skills do.",
+      "evidence": ["Read as the difference from 8e60e29 to b89a2c1."]
+    },
+    "source:docs/expo.md": {
+      "fingerprint": "a03a7f6ac51de458a55044653022bf8d8d389984964c2c87ecc811892c6428ca",
+      "snapshot": {
+        "docs/expo.md": "cf9d7e9d7f296efac326b9b62973b5827ab4f355bab368d3d0d8e7322b6a162b"
+      },
+      "head": "b89a2c1af6a2b9f4c79739299b18488b519b858d",
+      "outcome": "no-change",
+      "reason": "A page that no skill names as its source. It says the network from Reach and durations as texts, as the skills do.",
+      "evidence": ["Read as the difference from 8e60e29 to b89a2c1."]
+    },
+    "source:docs/index.md": {
+      "fingerprint": "5b6d61ad69ffa6e417a8e42efabe92fd1b5099d4b25da89077d6933b50d06be4",
+      "snapshot": {
+        "docs/index.md": "cc1616cd07e5b77bc1d48c1ddb8451442e0b704c3d18d578ee624a3dd724aa33"
+      },
+      "head": "b89a2c1af6a2b9f4c79739299b18488b519b858d",
+      "outcome": "no-change",
+      "reason": "A page that no skill names as its source. It says the network from Reach and durations as texts, as the skills do.",
+      "evidence": ["Read as the difference from 8e60e29 to b89a2c1."]
+    },
+    "source:docs/internals/architecture.md": {
+      "fingerprint": "902ffdac472fe4d636c12b532b342f80cc76a18baf32fe74d1b8de85978b06cf",
+      "snapshot": {
+        "docs/internals/architecture.md": "a362236466cfe46721af544becfd6a056c915de3acfedfebfd9dfbfcca51314d"
+      },
+      "head": "b89a2c1af6a2b9f4c79739299b18488b519b858d",
+      "outcome": "no-change",
+      "reason": "A page that no skill names as its source. It says the network from Reach and durations as texts, as the skills do.",
+      "evidence": ["Read as the difference from 8e60e29 to b89a2c1."]
+    },
+    "source:docs/recipes.md": {
+      "fingerprint": "8ca88b70acb34e21dea716f7a3356e1ff62abbe45d8dd1947b034ddcbea640fa",
+      "snapshot": {
+        "docs/recipes.md": "1a13af86af09511405ec7e3697fa453d591c1aec64882ca9d072ab5a3071d1d2"
+      },
+      "head": "b89a2c1af6a2b9f4c79739299b18488b519b858d",
+      "outcome": "no-change",
+      "reason": "A page that no skill names as its source. It says the network from Reach and durations as texts, as the skills do.",
+      "evidence": ["Read as the difference from 8e60e29 to b89a2c1."]
+    },
+    "source:docs/storage.md": {
+      "fingerprint": "9335a981a1d13cbd0215f58d6f8ee2848f4ac3f1b4c9e78eb648db55a0870c46",
+      "snapshot": {
+        "docs/storage.md": "6727a315ef2f79737dc1decc1f1e431394f77deb2b90052cf859c999b41db442"
+      },
+      "head": "b89a2c1af6a2b9f4c79739299b18488b519b858d",
+      "outcome": "no-change",
+      "reason": "A page that no skill names as its source. It says the network from Reach and durations as texts, as the skills do.",
+      "evidence": ["Read as the difference from 8e60e29 to b89a2c1."]
+    },
+    "source:docs/verification.md": {
+      "fingerprint": "db271fc512acdc3160943faef9e45b9e4b7cc825e523e7be82aff6d6b5656cf8",
+      "snapshot": {
+        "docs/verification.md": "add897e2ed7d2229377e12606205e5a1cb2f8cba71c5398b5eea17e2472565de"
+      },
+      "head": "b89a2c1af6a2b9f4c79739299b18488b519b858d",
+      "outcome": "no-change",
+      "reason": "A page that no skill names as its source. It says the network from Reach and durations as texts, as the skills do.",
+      "evidence": ["Read as the difference from 8e60e29 to b89a2c1."]
+    },
+    "source:eslint.config.js": {
+      "fingerprint": "474da5160cef13135c7a2fc66b31ecbdb3afcca1b29cc8ac7bf80b946e3bb263",
+      "snapshot": {
+        "eslint.config.js": "1e01befe6789f35362d11c8091f5c5318f0ccb59b370478e92eb551cef5a1618"
+      },
+      "head": "b89a2c1af6a2b9f4c79739299b18488b519b858d",
+      "outcome": "out-of-scope",
+      "reason": "A tool of the repository, which no skill describes.",
+      "evidence": ["Read as the difference from 8e60e29 to b89a2c1."]
+    },
+    "source:evals/outbox/solution/src/createOutbox.ts": {
+      "fingerprint": "19cc837669749c09c37d2f89cd87e47251ccdc6e7722fed8a24834955ece3d5a",
+      "snapshot": {
+        "evals/outbox/solution/src/createOutbox.ts": "2890140eed59a504ea7928978ae65e5c5d4ea594ddc4418a9b17c5fc757cbe4b"
+      },
+      "head": "b89a2c1af6a2b9f4c79739299b18488b519b858d",
+      "outcome": "out-of-scope",
+      "reason": "An example for people or the solution of an eval. It uses the same API as the skills, a Reach and durations as texts.",
+      "evidence": ["Read as the difference from 8e60e29 to b89a2c1."]
+    },
+    "source:examples/README.md": {
+      "fingerprint": "8046aa71843f54c3397302ea4801cbc722b37c4e33244839e22950b18cb8a797",
+      "snapshot": {
+        "examples/README.md": "5dc81290ebca5ca02f78ce1ad1a72577bfa3e93849830f28472e6c3009788bda"
+      },
+      "head": "b89a2c1af6a2b9f4c79739299b18488b519b858d",
+      "outcome": "out-of-scope",
+      "reason": "An example for people or the solution of an eval. It uses the same API as the skills, a Reach and durations as texts.",
+      "evidence": ["Read as the difference from 8e60e29 to b89a2c1."]
+    },
+    "source:examples/expo/README.md": {
+      "fingerprint": "61789c3e1065d7ed36766e75c641e2f78e98e3083ae5ac1ca4110612ac3ba990",
+      "snapshot": {
+        "examples/expo/README.md": "d3a60ad093417057c57a578d860fb5613dfab884b23013399fe41c67d827fbe5"
+      },
+      "head": "b89a2c1af6a2b9f4c79739299b18488b519b858d",
+      "outcome": "out-of-scope",
+      "reason": "An example for people or the solution of an eval. It uses the same API as the skills, a Reach and durations as texts.",
+      "evidence": ["Read as the difference from 8e60e29 to b89a2c1."]
+    },
+    "source:examples/expo/src/shift/createDispatch.ts": {
+      "fingerprint": "638e302351a7b84ae092a3d71981ca93618ce8dcfe568a3963baee37a8ead562",
+      "snapshot": {
+        "examples/expo/src/shift/createDispatch.ts": "c731e21372f3c0e3b6c84a09a36859d5c53cd5b181150beab94e855de987224d"
+      },
+      "head": "b89a2c1af6a2b9f4c79739299b18488b519b858d",
+      "outcome": "out-of-scope",
+      "reason": "An example for people or the solution of an eval. It uses the same API as the skills, a Reach and durations as texts.",
+      "evidence": ["Read as the difference from 8e60e29 to b89a2c1."]
+    },
+    "source:examples/expo/src/shift/createDispatch.web.ts": {
+      "fingerprint": "601753cff86f8486ec47ef321caf448aaf8af5a11e165f09a89ed97e3e974673",
+      "snapshot": {
+        "examples/expo/src/shift/createDispatch.web.ts": "21764937e63deb19150f7623255fe04dd769f6d5e20d7d2d533ccc7f044583f2"
+      },
+      "head": "b89a2c1af6a2b9f4c79739299b18488b519b858d",
+      "outcome": "out-of-scope",
+      "reason": "An example for people or the solution of an eval. It uses the same API as the skills, a Reach and durations as texts.",
+      "evidence": ["Read as the difference from 8e60e29 to b89a2c1."]
+    },
+    "source:examples/shared/src/constants/RETRY.ts": {
+      "fingerprint": "143cca1afcc79171a464200f094a8fb0cc6ef8b7a2ceb759985cc48a6e0ebc70",
+      "snapshot": {
+        "examples/shared/src/constants/RETRY.ts": "5625f637346244fd9db3068912a7d0494a3ba6935d6c67be65728cd7ed047207"
+      },
+      "head": "b89a2c1af6a2b9f4c79739299b18488b519b858d",
+      "outcome": "out-of-scope",
+      "reason": "An example for people or the solution of an eval. It uses the same API as the skills, a Reach and durations as texts.",
+      "evidence": ["Read as the difference from 8e60e29 to b89a2c1."]
+    },
+    "source:examples/shared/src/network/createLabNetwork.test.ts": {
+      "fingerprint": "35ed13adf2e23c2a5b8e35d88bcf0b81fcf14b86f6182db57cf8023c2557dfe6",
+      "snapshot": {
+        "examples/shared/src/network/createLabNetwork.test.ts": "b62f1cd5726effe15687db688f0b2ae0f31816d6f4c5357dc57088008e653bd4"
+      },
+      "head": "b89a2c1af6a2b9f4c79739299b18488b519b858d",
+      "outcome": "out-of-scope",
+      "reason": "An example for people or the solution of an eval. It uses the same API as the skills, a Reach and durations as texts.",
+      "evidence": ["Read as the difference from 8e60e29 to b89a2c1."]
+    },
+    "source:examples/shared/src/network/createLabNetwork.ts": {
+      "fingerprint": "7a53ab6255e09843fa6c8622054d61d49e3153da9f9ba047daeab69400df540a",
+      "snapshot": {
+        "examples/shared/src/network/createLabNetwork.ts": "945704a0758a6efded3c23c33b57d506fc274fde78451437816a568f19d5726d"
+      },
+      "head": "b89a2c1af6a2b9f4c79739299b18488b519b858d",
+      "outcome": "out-of-scope",
+      "reason": "An example for people or the solution of an eval. It uses the same API as the skills, a Reach and durations as texts.",
+      "evidence": ["Read as the difference from 8e60e29 to b89a2c1."]
+    },
+    "source:examples/shared/src/tasks/createDispatchTasks.test.ts": {
+      "fingerprint": "4a9c4f46e6e19444c01b2b70737e17fb99e1dccb2b3f02b26ea243aad4e62b21",
+      "snapshot": {
+        "examples/shared/src/tasks/createDispatchTasks.test.ts": "976b004d5d8e5013346eff7392a34cd392d4f51f4a708b4f21745bc86b8a22c7"
+      },
+      "head": "b89a2c1af6a2b9f4c79739299b18488b519b858d",
+      "outcome": "out-of-scope",
+      "reason": "An example for people or the solution of an eval. It uses the same API as the skills, a Reach and durations as texts.",
+      "evidence": ["Read as the difference from 8e60e29 to b89a2c1."]
+    },
+    "source:packages/adapters/expo-background-task/README.md": {
+      "fingerprint": "b3315affdce06a4106c7104ef51898f9ea85bb80941d1f0950a9fc186ebf741c",
+      "snapshot": {
+        "packages/adapters/expo-background-task/README.md": "62aec4caaacc22aac13052abc7bdceed4d3713b657882bfad55c3e15b3e8b1f3"
+      },
+      "head": "b89a2c1af6a2b9f4c79739299b18488b519b858d",
+      "outcome": "no-change",
+      "reason": "It says for people what changed: the network from Reach, durations as texts, two phones. The skills say the same or do not speak about it.",
+      "evidence": ["Read as the difference from 8e60e29 to b89a2c1."]
+    },
+    "source:packages/adapters/expo-background-task/src/expoBackgroundTask.test.ts": {
+      "fingerprint": "09bb7d4e3f9f4b4a38416e0ad4e89999d1db0aa77574d065fc8bae222e040c23",
+      "snapshot": {
+        "packages/adapters/expo-background-task/src/expoBackgroundTask.test.ts": "0025ac613c15a38b10f5d13cd4e6ddc9e22fc9dd74e7d8ae4f5f6bc15a9a5294"
+      },
+      "head": "b89a2c1af6a2b9f4c79739299b18488b519b858d",
+      "outcome": "no-change",
+      "reason": "Tests that write durations as texts, take the network from Reach or hold a fix. The skills say nothing against what they expect.",
+      "evidence": [
+        "Read the names of the tests that came and went, and what changed besides the form of a duration."
+      ]
+    },
+    "source:packages/adapters/expo-sqlite/README.md": {
+      "fingerprint": "26c6de244e1dee6de72fbbc76a47ca5a6d92763b4c0280b396bbe41439b5b4cb",
+      "snapshot": {
+        "packages/adapters/expo-sqlite/README.md": "c4a7235f1d310732cb3bca4698a37ab7bae80b71651f55486569bf0709c52643"
+      },
+      "head": "b89a2c1af6a2b9f4c79739299b18488b519b858d",
+      "outcome": "no-change",
+      "reason": "It says for people what changed: the network from Reach, durations as texts, two phones. The skills say the same or do not speak about it.",
+      "evidence": ["Read as the difference from 8e60e29 to b89a2c1."]
+    },
+    "source:packages/adapters/expo-sqlite/src/fakeExpoSqlite.fixture.ts": {
+      "fingerprint": "713000a668692108541fb60fc9b8dce29c3a7368d78b17189cb727fefad843b8",
+      "snapshot": {
+        "packages/adapters/expo-sqlite/src/fakeExpoSqlite.fixture.ts": "4f39012570378ec04996b53bfa9ece9c1c95905cd12c87f89da582c3d9fdebce"
+      },
+      "head": "b89a2c1af6a2b9f4c79739299b18488b519b858d",
+      "outcome": "no-change",
+      "reason": "Tests that write durations as texts, take the network from Reach or hold a fix. The skills say nothing against what they expect.",
+      "evidence": [
+        "Read the names of the tests that came and went, and what changed besides the form of a duration."
+      ]
+    },
+    "source:packages/adapters/netinfo/LICENSE": {
+      "fingerprint": "55586e969de62317258e9a0783aeb2d4a5dc856f0cb792dad0e11775454f555b",
+      "snapshot": {
+        "packages/adapters/netinfo/LICENSE": null
+      },
+      "head": "b89a2c1af6a2b9f4c79739299b18488b519b858d",
+      "outcome": "no-change",
+      "reason": "shift-netinfo is gone, and Reach takes its place. No skill named the package.",
+      "evidence": ["The files are deleted, and no skill has the word NetInfo."]
+    },
+    "source:packages/adapters/netinfo/README.md": {
+      "fingerprint": "f2f165fde7121e2a565a73423363ca41b90b29bbbdd30e4ae3d599d09cbecdd2",
+      "snapshot": {
+        "packages/adapters/netinfo/README.md": null
+      },
+      "head": "b89a2c1af6a2b9f4c79739299b18488b519b858d",
+      "outcome": "no-change",
+      "reason": "shift-netinfo is gone, and Reach takes its place. No skill named the package.",
+      "evidence": ["The files are deleted, and no skill has the word NetInfo."]
+    },
+    "source:packages/adapters/netinfo/src/conformance.test.ts": {
+      "fingerprint": "6e83a8ef0c1663f1de07d4657b53868680776dd9eb91785210559b8c37d872d8",
+      "snapshot": {
+        "packages/adapters/netinfo/src/conformance.test.ts": null
+      },
+      "head": "b89a2c1af6a2b9f4c79739299b18488b519b858d",
+      "outcome": "no-change",
+      "reason": "shift-netinfo is gone, and Reach takes its place. No skill named the package.",
+      "evidence": ["The files are deleted, and no skill has the word NetInfo."]
+    },
+    "source:packages/adapters/netinfo/src/fakeNetInfo.fixture.ts": {
+      "fingerprint": "15b6699d64c83974c64c5ef1e1cd34e45448d6f0c7cdaa4899d479b7f27401e1",
+      "snapshot": {
+        "packages/adapters/netinfo/src/fakeNetInfo.fixture.ts": null
+      },
+      "head": "b89a2c1af6a2b9f4c79739299b18488b519b858d",
+      "outcome": "no-change",
+      "reason": "shift-netinfo is gone, and Reach takes its place. No skill named the package.",
+      "evidence": ["The files are deleted, and no skill has the word NetInfo."]
+    },
+    "source:packages/adapters/netinfo/src/index.test.ts": {
+      "fingerprint": "38ea9d5eb341cbf09fffa849aa25c7ef83f2d578577fe7ce9aa8794470e565f7",
+      "snapshot": {
+        "packages/adapters/netinfo/src/index.test.ts": null
+      },
+      "head": "b89a2c1af6a2b9f4c79739299b18488b519b858d",
+      "outcome": "no-change",
+      "reason": "shift-netinfo is gone, and Reach takes its place. No skill named the package.",
+      "evidence": ["The files are deleted, and no skill has the word NetInfo."]
+    },
+    "source:packages/adapters/netinfo/src/index.ts": {
+      "fingerprint": "1b4838773d7872193b148d3d438c26141292bde0edc7cc6f2048cfe4f1cecb29",
+      "snapshot": {
+        "packages/adapters/netinfo/src/index.ts": null
+      },
+      "head": "b89a2c1af6a2b9f4c79739299b18488b519b858d",
+      "outcome": "no-change",
+      "reason": "shift-netinfo is gone, and Reach takes its place. No skill named the package.",
+      "evidence": ["The files are deleted, and no skill has the word NetInfo."]
+    },
+    "source:packages/adapters/netinfo/src/mapping.world.test.ts": {
+      "fingerprint": "66c864e205132220d4b9b6d57b0f07eb55300d40c477ef49d8bf855cb6c411ac",
+      "snapshot": {
+        "packages/adapters/netinfo/src/mapping.world.test.ts": null
+      },
+      "head": "b89a2c1af6a2b9f4c79739299b18488b519b858d",
+      "outcome": "no-change",
+      "reason": "shift-netinfo is gone, and Reach takes its place. No skill named the package.",
+      "evidence": ["The files are deleted, and no skill has the word NetInfo."]
+    },
+    "source:packages/adapters/netinfo/src/netInfo.contracts.ts": {
+      "fingerprint": "b4abe7cb68ea6cabf0fa2ba91c6bab3c724ace954dbe6448d4d3aaf2f5224523",
+      "snapshot": {
+        "packages/adapters/netinfo/src/netInfo.contracts.ts": null
+      },
+      "head": "b89a2c1af6a2b9f4c79739299b18488b519b858d",
+      "outcome": "no-change",
+      "reason": "shift-netinfo is gone, and Reach takes its place. No skill named the package.",
+      "evidence": ["The files are deleted, and no skill has the word NetInfo."]
+    },
+    "source:packages/adapters/netinfo/src/netInfo.strict.contracts.ts": {
+      "fingerprint": "f5fde908d8d7a8a934c7bc4fb95dd1cca861d4f4d58015b27ad8e55f69264ac9",
+      "snapshot": {
+        "packages/adapters/netinfo/src/netInfo.strict.contracts.ts": null
+      },
+      "head": "b89a2c1af6a2b9f4c79739299b18488b519b858d",
+      "outcome": "no-change",
+      "reason": "shift-netinfo is gone, and Reach takes its place. No skill named the package.",
+      "evidence": ["The files are deleted, and no skill has the word NetInfo."]
+    },
+    "source:packages/adapters/netinfo/src/netInfo.test.ts": {
+      "fingerprint": "80d510d13e49acca62cbb34f1d7094ca20f48813d08125b3ceb269ed006ce103",
+      "snapshot": {
+        "packages/adapters/netinfo/src/netInfo.test.ts": null
+      },
+      "head": "b89a2c1af6a2b9f4c79739299b18488b519b858d",
+      "outcome": "no-change",
+      "reason": "shift-netinfo is gone, and Reach takes its place. No skill named the package.",
+      "evidence": ["The files are deleted, and no skill has the word NetInfo."]
+    },
+    "source:packages/adapters/netinfo/src/netInfo.ts": {
+      "fingerprint": "928440253a460197b8bf795740e50f2f31572552cf262e14560605b08699d6af",
+      "snapshot": {
+        "packages/adapters/netinfo/src/netInfo.ts": null
+      },
+      "head": "b89a2c1af6a2b9f4c79739299b18488b519b858d",
+      "outcome": "no-change",
+      "reason": "shift-netinfo is gone, and Reach takes its place. No skill named the package.",
+      "evidence": ["The files are deleted, and no skill has the word NetInfo."]
+    },
+    "source:packages/adapters/netinfo/src/types/NetInfoLike.ts": {
+      "fingerprint": "ef157e4b535a6f56ede5c0a63f8a7c269b964e0274484c52af8ac16ca388a4b3",
+      "snapshot": {
+        "packages/adapters/netinfo/src/types/NetInfoLike.ts": null
+      },
+      "head": "b89a2c1af6a2b9f4c79739299b18488b519b858d",
+      "outcome": "no-change",
+      "reason": "shift-netinfo is gone, and Reach takes its place. No skill named the package.",
+      "evidence": ["The files are deleted, and no skill has the word NetInfo."]
+    },
+    "source:packages/adapters/netinfo/src/types/NetInfoOptions.ts": {
+      "fingerprint": "0645e9eea438385389f35d96da328295acef04fb287e40caaf937836c733d287",
+      "snapshot": {
+        "packages/adapters/netinfo/src/types/NetInfoOptions.ts": null
+      },
+      "head": "b89a2c1af6a2b9f4c79739299b18488b519b858d",
+      "outcome": "no-change",
+      "reason": "shift-netinfo is gone, and Reach takes its place. No skill named the package.",
+      "evidence": ["The files are deleted, and no skill has the word NetInfo."]
+    },
+    "source:packages/adapters/netinfo/src/types/NetInfoStateLike.ts": {
+      "fingerprint": "7fe238ac42bb6c35204f40a6eb42c3e83b9f7b81f0aef2df1427372d7ca03c5e",
+      "snapshot": {
+        "packages/adapters/netinfo/src/types/NetInfoStateLike.ts": null
+      },
+      "head": "b89a2c1af6a2b9f4c79739299b18488b519b858d",
+      "outcome": "no-change",
+      "reason": "shift-netinfo is gone, and Reach takes its place. No skill named the package.",
+      "evidence": ["The files are deleted, and no skill has the word NetInfo."]
+    },
+    "source:packages/adapters/netinfo/src/types/internal/NetInfoProfile.ts": {
+      "fingerprint": "d0167aa2821b7e96adcec853e72da81902e0e0aeb7c732337af08826dda0cf3c",
+      "snapshot": {
+        "packages/adapters/netinfo/src/types/internal/NetInfoProfile.ts": null
+      },
+      "head": "b89a2c1af6a2b9f4c79739299b18488b519b858d",
+      "outcome": "no-change",
+      "reason": "shift-netinfo is gone, and Reach takes its place. No skill named the package.",
+      "evidence": ["The files are deleted, and no skill has the word NetInfo."]
+    },
+    "source:packages/adapters/netinfo/src/utils/constants/evidence.ts": {
+      "fingerprint": "080262ff6b961c36ab56b822e789540f72cc2c89dfa99d6eaf478ab4c0d0dc6c",
+      "snapshot": {
+        "packages/adapters/netinfo/src/utils/constants/evidence.ts": null
+      },
+      "head": "b89a2c1af6a2b9f4c79739299b18488b519b858d",
+      "outcome": "no-change",
+      "reason": "shift-netinfo is gone, and Reach takes its place. No skill named the package.",
+      "evidence": ["The files are deleted, and no skill has the word NetInfo."]
+    },
+    "source:packages/adapters/netinfo/src/utils/readNetInfoEvidence.ts": {
+      "fingerprint": "6d75b7f64db975edb43f230a587b7e8a736f16f8fcd1cadf321f3c20c05704c0",
+      "snapshot": {
+        "packages/adapters/netinfo/src/utils/readNetInfoEvidence.ts": null
+      },
+      "head": "b89a2c1af6a2b9f4c79739299b18488b519b858d",
+      "outcome": "no-change",
+      "reason": "shift-netinfo is gone, and Reach takes its place. No skill named the package.",
+      "evidence": ["The files are deleted, and no skill has the word NetInfo."]
+    },
+    "source:packages/adapters/netinfo/src/utils/readNetInfoUnmetered.ts": {
+      "fingerprint": "c12f074ca64068c705238ecae3606ad3d74749bb907529619f140601a99b28ab",
+      "snapshot": {
+        "packages/adapters/netinfo/src/utils/readNetInfoUnmetered.ts": null
+      },
+      "head": "b89a2c1af6a2b9f4c79739299b18488b519b858d",
+      "outcome": "no-change",
+      "reason": "shift-netinfo is gone, and Reach takes its place. No skill named the package.",
+      "evidence": ["The files are deleted, and no skill has the word NetInfo."]
+    },
+    "source:packages/adapters/netinfo/tsconfig.json": {
+      "fingerprint": "1457c76c0b20777d04f990c5ac00d6463dd872d3cb346f4f7d0db6be542216fe",
+      "snapshot": {
+        "packages/adapters/netinfo/tsconfig.json": null
+      },
+      "head": "b89a2c1af6a2b9f4c79739299b18488b519b858d",
+      "outcome": "no-change",
+      "reason": "shift-netinfo is gone, and Reach takes its place. No skill named the package.",
+      "evidence": ["The files are deleted, and no skill has the word NetInfo."]
+    },
+    "source:packages/adapters/netinfo/tsconfig.strict.json": {
+      "fingerprint": "9c9c0f7e66566ce3c80c4a4a4371dba90e5fe4912dd54c184084b6d15a44979c",
+      "snapshot": {
+        "packages/adapters/netinfo/tsconfig.strict.json": null
+      },
+      "head": "b89a2c1af6a2b9f4c79739299b18488b519b858d",
+      "outcome": "no-change",
+      "reason": "shift-netinfo is gone, and Reach takes its place. No skill named the package.",
+      "evidence": ["The files are deleted, and no skill has the word NetInfo."]
+    },
+    "source:packages/adapters/netinfo/tsdown.config.ts": {
+      "fingerprint": "4db845f962c9589430e28e004eb534387a4698e90fa7d4a288e178791f07581e",
+      "snapshot": {
+        "packages/adapters/netinfo/tsdown.config.ts": null
+      },
+      "head": "b89a2c1af6a2b9f4c79739299b18488b519b858d",
+      "outcome": "no-change",
+      "reason": "shift-netinfo is gone, and Reach takes its place. No skill named the package.",
+      "evidence": ["The files are deleted, and no skill has the word NetInfo."]
+    },
+    "source:packages/adapters/op-sqlite/README.md": {
+      "fingerprint": "4240948b9c54cc84ec4361b39647a27e74f350b637f80a37ce80e0cf8f08edc3",
+      "snapshot": {
+        "packages/adapters/op-sqlite/README.md": "b11792e337a8d89d22225b2ac97783bb501d3ac4062cfcb162613e15c8fc6ec9"
+      },
+      "head": "b89a2c1af6a2b9f4c79739299b18488b519b858d",
+      "outcome": "no-change",
+      "reason": "It says for people what changed: the network from Reach, durations as texts, two phones. The skills say the same or do not speak about it.",
+      "evidence": ["Read as the difference from 8e60e29 to b89a2c1."]
+    },
+    "source:packages/adapters/react-native/README.md": {
+      "fingerprint": "cf341d1db755a233d316f64c84509412a4ca06fd29e7435644a6b9f9ab89b9f9",
+      "snapshot": {
+        "packages/adapters/react-native/README.md": "553290a68cc2d2e75407a099583cc376980ff061180be9e4d6bc0626f12d037b"
+      },
+      "head": "b89a2c1af6a2b9f4c79739299b18488b519b858d",
+      "outcome": "no-change",
+      "reason": "It says for people what changed: the network from Reach, durations as texts, two phones. The skills say the same or do not speak about it.",
+      "evidence": ["Read as the difference from 8e60e29 to b89a2c1."]
+    },
+    "source:packages/adapters/react-native/src/reactNativeRuntime.test.ts": {
+      "fingerprint": "74ea2e9cf6f94fb78619e229be2f96aec4df908d567f2b1b5baea9b421efb936",
+      "snapshot": {
+        "packages/adapters/react-native/src/reactNativeRuntime.test.ts": "9d44951a18d1e823bbd9f5a242359169a73e7d960e12f1c59f7f6e91ab8ce452"
+      },
+      "head": "b89a2c1af6a2b9f4c79739299b18488b519b858d",
+      "outcome": "no-change",
+      "reason": "Tests that write durations as texts, take the network from Reach or hold a fix. The skills say nothing against what they expect.",
+      "evidence": [
+        "Read the names of the tests that came and went, and what changed besides the form of a duration."
+      ]
+    },
+    "source:packages/adapters/react-native/src/reactNativeRuntime.ts": {
+      "fingerprint": "516819b45eb15b774a67da48610d707eba3ce1fde927bff2b9a227b0eead13cc",
+      "snapshot": {
+        "packages/adapters/react-native/src/reactNativeRuntime.ts": "c2d70aac8270ed82b539796449edea7bb6d4688fc00c113f5fd1886f6bd5bfe3"
+      },
+      "head": "b89a2c1af6a2b9f4c79739299b18488b519b858d",
+      "outcome": "no-change",
+      "reason": "The runtime yields with an idle callback too. write-adapter tells to spread an existing runtime, which takes this along.",
+      "evidence": ["Read as the difference from 8e60e29 to b89a2c1."]
+    },
+    "source:packages/adapters/sqlite/README.md": {
+      "fingerprint": "d1200963004ffa4f49644b4c6fcf1c26a5eee1613ccc7debc46e87566a5b6756",
+      "snapshot": {
+        "packages/adapters/sqlite/README.md": "0440b486b722b941f166c343cdafa816a66d8f4b487cb78b96657c5678cb795f"
+      },
+      "head": "b89a2c1af6a2b9f4c79739299b18488b519b858d",
+      "outcome": "no-change",
+      "reason": "It says for people what changed: the network from Reach, durations as texts, two phones. The skills say the same or do not speak about it.",
+      "evidence": ["Read as the difference from 8e60e29 to b89a2c1."]
+    },
+    "source:packages/adapters/sqlite/src/fakeNodeSqlite.fixture.ts": {
+      "fingerprint": "e8d3411dd50aad26ab07bbf6beb2e7bdb0713150c3709afad9f0ef4c0b6b3cad",
+      "snapshot": {
+        "packages/adapters/sqlite/src/fakeNodeSqlite.fixture.ts": "c8b2012ad3341d65b64952180d818c2a8d87938a88e1ad478a1061fc4438a722"
+      },
+      "head": "b89a2c1af6a2b9f4c79739299b18488b519b858d",
+      "outcome": "no-change",
+      "reason": "Tests that write durations as texts, take the network from Reach or hold a fix. The skills say nothing against what they expect.",
+      "evidence": [
+        "Read the names of the tests that came and went, and what changed besides the form of a duration."
+      ]
+    },
+    "source:packages/adapters/sqlite/src/laws/World.fixture.ts": {
+      "fingerprint": "0919ce30665f89de0de8093410989c0d24a3ed146e80f01e39d18faeed16b301",
+      "snapshot": {
+        "packages/adapters/sqlite/src/laws/World.fixture.ts": "6dcde462050a27059d63633fe3635d370bb92ea58340c298380429b0fb635240"
+      },
+      "head": "b89a2c1af6a2b9f4c79739299b18488b519b858d",
+      "outcome": "no-change",
+      "reason": "Tests that write durations as texts, take the network from Reach or hold a fix. The skills say nothing against what they expect.",
+      "evidence": [
+        "Read the names of the tests that came and went, and what changed besides the form of a duration."
+      ]
+    },
+    "source:packages/adapters/sqlite/src/rc1.fixture.ts": {
+      "fingerprint": "7e4b54669f28b8f1643ffaf69d9aaa3673dbbfed4d539c1a4f701d80398f837a",
+      "snapshot": {
+        "packages/adapters/sqlite/src/rc1.fixture.ts": "11b1c37ff0e87e938ce3134af0177ce00963bced50e68d737454e72b17d80c21"
+      },
+      "head": "b89a2c1af6a2b9f4c79739299b18488b519b858d",
+      "outcome": "no-change",
+      "reason": "Tests that write durations as texts, take the network from Reach or hold a fix. The skills say nothing against what they expect.",
+      "evidence": [
+        "Read the names of the tests that came and went, and what changed besides the form of a duration."
+      ]
+    },
+    "source:packages/adapters/sqlite/src/sqlite.journal.test.ts": {
+      "fingerprint": "da577a6ea9273ed1fa148833c759b027e38db925ac4f759e2234ae4c34aa8183",
+      "snapshot": {
+        "packages/adapters/sqlite/src/sqlite.journal.test.ts": "5b38f04b8b13019bba4015b9698909ea0a143310ce0571774ddd09b389a9dcc7"
+      },
+      "head": "b89a2c1af6a2b9f4c79739299b18488b519b858d",
+      "outcome": "no-change",
+      "reason": "Tests that write durations as texts, take the network from Reach or hold a fix. The skills say nothing against what they expect.",
+      "evidence": [
+        "Read the names of the tests that came and went, and what changed besides the form of a duration."
+      ]
+    },
+    "source:packages/adapters/sqlite/src/sqlite.rc1.test.ts": {
+      "fingerprint": "cbabe57270d6acc13976afc227c7ea684a7506c4fad5efc67a76efd36185ccd5",
+      "snapshot": {
+        "packages/adapters/sqlite/src/sqlite.rc1.test.ts": "bef5f722559c947d00d2ee8371e722cf12b390d0287b8db1f786e56d2eb7aa39"
+      },
+      "head": "b89a2c1af6a2b9f4c79739299b18488b519b858d",
+      "outcome": "no-change",
+      "reason": "Tests that write durations as texts, take the network from Reach or hold a fix. The skills say nothing against what they expect.",
+      "evidence": [
+        "Read the names of the tests that came and went, and what changed besides the form of a duration."
+      ]
+    },
+    "source:packages/adapters/sqlite/src/utils/applyConnectionSettings.ts": {
+      "fingerprint": "2b038c8e82526430226ed4c55e5b6297bf27794f3daa9ed138524249160e1f81",
+      "snapshot": {
+        "packages/adapters/sqlite/src/utils/applyConnectionSettings.ts": "5524a39bdb8d083690b0f9587d4e155cdbd8bf454a36e8a475d7a6e004aac664"
+      },
+      "head": "b89a2c1af6a2b9f4c79739299b18488b519b858d",
+      "outcome": "no-change",
+      "reason": "The engine picks its journal by the source id and not by the version. write-adapter maps a driver and leaves the journal to the engine.",
+      "evidence": ["Read as the difference from 8e60e29 to b89a2c1."]
+    },
+    "source:packages/adapters/sqlite/src/utils/isWalSafe.test.ts": {
+      "fingerprint": "69ab2c189bc676aaab521c88a5caae83ab48e50e21ca7bdcac4697d33727258e",
+      "snapshot": {
+        "packages/adapters/sqlite/src/utils/isWalSafe.test.ts": "4336a5c3e311fec07ff531a72aed2089c19f4bbeacae4e070ab602c92b304ef0"
+      },
+      "head": "b89a2c1af6a2b9f4c79739299b18488b519b858d",
+      "outcome": "no-change",
+      "reason": "Tests that write durations as texts, take the network from Reach or hold a fix. The skills say nothing against what they expect.",
+      "evidence": [
+        "Read the names of the tests that came and went, and what changed besides the form of a duration."
+      ]
+    },
+    "source:packages/adapters/sqlite/src/utils/isWalSafe.ts": {
+      "fingerprint": "18a4d0c499c5bb0e29483ff90bc5c073705e2f8592feab108c3592f31d686a51",
+      "snapshot": {
+        "packages/adapters/sqlite/src/utils/isWalSafe.ts": "d4dbd3d1b58e95495e86a312671ec290d3ef1ff455404b4a7ffb1b347a792229"
+      },
+      "head": "b89a2c1af6a2b9f4c79739299b18488b519b858d",
+      "outcome": "no-change",
+      "reason": "The engine picks its journal by the source id and not by the version. write-adapter maps a driver and leaves the journal to the engine.",
+      "evidence": ["Read as the difference from 8e60e29 to b89a2c1."]
+    },
+    "source:packages/core/README.md": {
+      "fingerprint": "1437e7ed823be03708ba788dcd3573b5a833edf6b9a7da282625eee64a10af18",
+      "snapshot": {
+        "packages/core/README.md": "f6c87062ccf786a47bb17f0313ea24789d9b3536588dfbd61e0ed1b009e03f7f"
+      },
+      "head": "b89a2c1af6a2b9f4c79739299b18488b519b858d",
+      "outcome": "no-change",
+      "reason": "It says for people what changed: the network from Reach, durations as texts, two phones. The skills say the same or do not speak about it.",
+      "evidence": ["Read as the difference from 8e60e29 to b89a2c1."]
+    },
+    "source:packages/core/src/index.test.ts": {
+      "fingerprint": "e6ec649716a87b5c779749af4ac2865e6bef438e685d738e6ae7fa6a04a572ff",
+      "snapshot": {
+        "packages/core/src/index.test.ts": "94b726b65db97ae928e4bebc36f8f19d303db9894cec4a03b4217afd423f0acc"
+      },
+      "head": "b89a2c1af6a2b9f4c79739299b18488b519b858d",
+      "outcome": "no-change",
+      "reason": "Tests that write durations as texts, take the network from Reach or hold a fix. The skills say nothing against what they expect.",
+      "evidence": [
+        "Read the names of the tests that came and went, and what changed besides the form of a duration."
+      ]
+    },
+    "source:packages/core/src/index.ts": {
+      "fingerprint": "adb53a02c9c85e039b08591614b59c59cd8f1a1fd4f90e8c4a7da7e7208781bd",
+      "snapshot": {
+        "packages/core/src/index.ts": "a85178ba80cab391e06cab17c7eb881095f00156c929a65b1ac806df3f1616b9"
+      },
+      "head": "b89a2c1af6a2b9f4c79739299b18488b519b858d",
+      "outcome": "updated",
+      "reason": "A duration is a text, and durable-jobs writes each one so. What a wrong option says is in no skill.",
+      "evidence": ["Read as the difference from 8e60e29 to b89a2c1."]
+    },
+    "source:packages/core/src/mock/createMockScheduler.ts": {
+      "fingerprint": "87fade8708859627cddc088c2f8da98aa31d5ac6b042db90af936c6bfd17b98e",
+      "snapshot": {
+        "packages/core/src/mock/createMockScheduler.ts": "879eaf292c75806e43207a9864735b1fe10169a66950f9d5a7d614ea59cc22af"
+      },
+      "head": "b89a2c1af6a2b9f4c79739299b18488b519b858d",
+      "outcome": "updated",
+      "reason": "A duration is a text, and durable-jobs writes each one so. What a wrong option says is in no skill.",
+      "evidence": ["Read as the difference from 8e60e29 to b89a2c1."]
+    },
+    "source:packages/core/src/testing.ts": {
+      "fingerprint": "743167afac25f36b41759fd1c4678baa9da7e117699d21d16496e98efe544f34",
+      "snapshot": {
+        "packages/core/src/testing.ts": "d85f1418e67db2ec60cc4cbd357947dd24c90b7e37cf480598bbe651d11c7ed7"
+      },
+      "head": "b89a2c1af6a2b9f4c79739299b18488b519b858d",
+      "outcome": "updated",
+      "reason": "The network provider, its types and its suite are gone, and write-adapter does not teach them any more.",
+      "evidence": ["Read as the difference from 8e60e29 to b89a2c1."]
+    },
+    "source:packages/core/src/testing/testNetworkProvider.test.ts": {
+      "fingerprint": "bc291d408ef945e55e80fccf930bd41b0279c1ffa65956c28754e4d886f3280c",
+      "snapshot": {
+        "packages/core/src/testing/testNetworkProvider.test.ts": null
+      },
+      "head": "b89a2c1af6a2b9f4c79739299b18488b519b858d",
+      "outcome": "updated",
+      "reason": "The network provider, its types and its suite are gone, and write-adapter does not teach them any more.",
+      "evidence": ["Read as the difference from 8e60e29 to b89a2c1."]
+    },
+    "source:packages/core/src/testing/testNetworkProvider.ts": {
+      "fingerprint": "42a4b4331d55b68ccbd1e6ef5e69706ed433984f603ac7c9b59f42c085aa7dfd",
+      "snapshot": {
+        "packages/core/src/testing/testNetworkProvider.ts": null
+      },
+      "head": "b89a2c1af6a2b9f4c79739299b18488b519b858d",
+      "outcome": "updated",
+      "reason": "The network provider, its types and its suite are gone, and write-adapter does not teach them any more.",
+      "evidence": ["Read as the difference from 8e60e29 to b89a2c1."]
+    },
+    "source:packages/core/src/testing/types/NetworkProviderHarness.ts": {
+      "fingerprint": "ea0a9b49f628e29120a38e7fc3442fe6e742ca7565daada1c32a8bdfdba86fe7",
+      "snapshot": {
+        "packages/core/src/testing/types/NetworkProviderHarness.ts": null
+      },
+      "head": "b89a2c1af6a2b9f4c79739299b18488b519b858d",
+      "outcome": "updated",
+      "reason": "The network provider, its types and its suite are gone, and write-adapter does not teach them any more.",
+      "evidence": ["Read as the difference from 8e60e29 to b89a2c1."]
+    },
+    "source:packages/core/src/types/Duration.ts": {
+      "fingerprint": "2dc223e1b387e8c6b454c6d5d4df567694a3ef399199752683b9941a64229be4",
+      "snapshot": {
+        "packages/core/src/types/Duration.ts": null
+      },
+      "head": "b89a2c1af6a2b9f4c79739299b18488b519b858d",
+      "outcome": "updated",
+      "reason": "A duration is a text, and durable-jobs writes each one so. What a wrong option says is in no skill.",
+      "evidence": ["Read as the difference from 8e60e29 to b89a2c1."]
+    },
+    "source:packages/core/src/types/NetworkEvidence.ts": {
+      "fingerprint": "3a17ff9f02f77a0c5f78735730cfca47fb3f39789bd18982ad9d1ae7a25eb61a",
+      "snapshot": {
+        "packages/core/src/types/NetworkEvidence.ts": null
+      },
+      "head": "b89a2c1af6a2b9f4c79739299b18488b519b858d",
+      "outcome": "updated",
+      "reason": "The network provider, its types and its suite are gone, and write-adapter does not teach them any more.",
+      "evidence": ["Read as the difference from 8e60e29 to b89a2c1."]
+    },
+    "source:packages/core/src/types/NetworkProvider.ts": {
+      "fingerprint": "0800ace8d73f44475b67220af02e8ee1cd959331f6b3d65ad15e562c0f6de4ea",
+      "snapshot": {
+        "packages/core/src/types/NetworkProvider.ts": null
+      },
+      "head": "b89a2c1af6a2b9f4c79739299b18488b519b858d",
+      "outcome": "updated",
+      "reason": "The network provider, its types and its suite are gone, and write-adapter does not teach them any more.",
+      "evidence": ["Read as the difference from 8e60e29 to b89a2c1."]
+    },
+    "source:packages/core/src/types/ReachLike.contracts.ts": {
+      "fingerprint": "10df359595ee797ee2d8db8ef1c7a15a514ccc4c0d64ff2370d983a5ab0d9f01",
+      "snapshot": {
+        "packages/core/src/types/ReachLike.contracts.ts": "d3315c273791d01acc2206241c5e878904047a25e534241ba460c7eaf2890807"
+      },
+      "head": "b89a2c1af6a2b9f4c79739299b18488b519b858d",
+      "outcome": "no-change",
+      "reason": "How Shift asks a Reach. write-adapter says that `network` takes a Reach, and durable-jobs teaches no network constraint.",
+      "evidence": ["Read as the difference from 8e60e29 to b89a2c1."]
+    },
+    "source:packages/core/src/types/ReachLike.ts": {
+      "fingerprint": "99ef1305127f27b43cdf8dc448614f84b107c765adb25316441c45655ec635a3",
+      "snapshot": {
+        "packages/core/src/types/ReachLike.ts": "dc834083aa3d952c68d234ee515fd2f1e8595cb1fd4240c3dc83181e63663cbd"
+      },
+      "head": "b89a2c1af6a2b9f4c79739299b18488b519b858d",
+      "outcome": "no-change",
+      "reason": "How Shift asks a Reach. write-adapter says that `network` takes a Reach, and durable-jobs teaches no network constraint.",
+      "evidence": ["Read as the difference from 8e60e29 to b89a2c1."]
+    },
+    "source:packages/core/src/types/ReachStateLike.ts": {
+      "fingerprint": "e3ca36d3cf84be8bee16312fe56c6fb917b0a0667a4e3ae34d276e75b65e5d92",
+      "snapshot": {
+        "packages/core/src/types/ReachStateLike.ts": "34cb45822e950eed18522894ff79cff8af987498886a8e1a96475c685597d718"
+      },
+      "head": "b89a2c1af6a2b9f4c79739299b18488b519b858d",
+      "outcome": "no-change",
+      "reason": "How Shift asks a Reach. write-adapter says that `network` takes a Reach, and durable-jobs teaches no network constraint.",
+      "evidence": ["Read as the difference from 8e60e29 to b89a2c1."]
+    },
+    "source:packages/core/src/types/RetryPolicy.ts": {
+      "fingerprint": "ab4c242496ccb8cb4cb453b37bf9ce218167dcd333d0fdf3ebcab08145e932e1",
+      "snapshot": {
+        "packages/core/src/types/RetryPolicy.ts": "f1f52ab99d1da50ca8b017ac4f20dd004a95f103b4a3f56b7d45a3b07e3e0d39"
+      },
+      "head": "b89a2c1af6a2b9f4c79739299b18488b519b858d",
+      "outcome": "updated",
+      "reason": "A duration is a text, and durable-jobs writes each one so. What a wrong option says is in no skill.",
+      "evidence": ["Read as the difference from 8e60e29 to b89a2c1."]
+    },
+    "source:packages/core/src/types/RunReport.ts": {
+      "fingerprint": "d709e2ce531a0b8009a7220276a6b7cb9d444b8f0434dc5520d3b83cec84b8d3",
+      "snapshot": {
+        "packages/core/src/types/RunReport.ts": "fd93e6c5d5cdea2ef6fb34309a24e8e9318bb5cbd18812aaf7018fb8b1dc7b37"
+      },
+      "head": "b89a2c1af6a2b9f4c79739299b18488b519b858d",
+      "outcome": "updated",
+      "reason": "A duration is a text, and durable-jobs writes each one so. What a wrong option says is in no skill.",
+      "evidence": ["Read as the difference from 8e60e29 to b89a2c1."]
+    },
+    "source:packages/core/src/types/ShiftOptions.ts": {
+      "fingerprint": "4caf1decd28e7e7bf2fd4af87d68f03de1ce944970f036354ca51a057568a2bd",
+      "snapshot": {
+        "packages/core/src/types/ShiftOptions.ts": "b77a2a4d1dc94c1b4c299d1f34ccd4e31b1b42433c9bbef249aef0497059ff44"
+      },
+      "head": "b89a2c1af6a2b9f4c79739299b18488b519b858d",
+      "outcome": "updated",
+      "reason": "A duration is a text, and durable-jobs writes each one so. What a wrong option says is in no skill.",
+      "evidence": ["Read as the difference from 8e60e29 to b89a2c1."]
+    },
+    "source:packages/core/src/types/TaskContextBase.ts": {
+      "fingerprint": "904011d49ec07ad120268455583b07e21e67927491ee8e75b67816e92b626317",
+      "snapshot": {
+        "packages/core/src/types/TaskContextBase.ts": "3d0c67e1ebd7e4b6794b64ecf6ea792cba965d318e9f0e6fd52db7a84bc850ff"
+      },
+      "head": "b89a2c1af6a2b9f4c79739299b18488b519b858d",
+      "outcome": "updated",
+      "reason": "A duration is a text, and durable-jobs writes each one so. What a wrong option says is in no skill.",
+      "evidence": ["Read as the difference from 8e60e29 to b89a2c1."]
+    },
+    "source:packages/core/src/types/TaskOptions.ts": {
+      "fingerprint": "179b46f97dea659d23bdb03cda091f576955bd0e0161b8f1dbfbaaa44a22e44c",
+      "snapshot": {
+        "packages/core/src/types/TaskOptions.ts": "1f045f4b699e38dd00cad26f3bfcf3693179dcf5b5fbe9e9b2384abeeb22f1b6"
+      },
+      "head": "b89a2c1af6a2b9f4c79739299b18488b519b858d",
+      "outcome": "updated",
+      "reason": "A duration is a text, and durable-jobs writes each one so. What a wrong option says is in no skill.",
+      "evidence": ["Read as the difference from 8e60e29 to b89a2c1."]
+    },
+    "source:packages/core/src/types/WaitResult.ts": {
+      "fingerprint": "c35ce2468cdfc7e3608c471e8d7d6adf5b52603b79a028159d69734bd656ff2e",
+      "snapshot": {
+        "packages/core/src/types/WaitResult.ts": "bb755309277fe600184ef2ab3d25cf609b02bee17c911b53f191d654fb59e6ba"
+      },
+      "head": "b89a2c1af6a2b9f4c79739299b18488b519b858d",
+      "outcome": "updated",
+      "reason": "A duration is a text, and durable-jobs writes each one so. What a wrong option says is in no skill.",
+      "evidence": ["Read as the difference from 8e60e29 to b89a2c1."]
+    },
+    "source:packages/core/src/types/internal/ScanFlow.ts": {
+      "fingerprint": "ca79fd294bbeaf89b06e55d355ba15e45cfac11233cc7882d0ab7073f41b6844",
+      "snapshot": {
+        "packages/core/src/types/internal/ScanFlow.ts": "7510b34b65df537a327b76e9e861383eaa9745b827bb7745ab4ebdc1b96d2291"
+      },
+      "head": "b89a2c1af6a2b9f4c79739299b18488b519b858d",
+      "outcome": "no-change",
+      "reason": "How Shift asks a Reach. write-adapter says that `network` takes a Reach, and durable-jobs teaches no network constraint.",
+      "evidence": ["Read as the difference from 8e60e29 to b89a2c1."]
+    },
+    "source:packages/core/src/utils/RetryableJobError.ts": {
+      "fingerprint": "2e00f546169354a48719067c9cab7656034bf1d819ecc2b63b8b808781ac0a82",
+      "snapshot": {
+        "packages/core/src/utils/RetryableJobError.ts": "c42f132bdbbe141a7cd15c4a381f52360697c952e05abe26f67db16b963972f2"
+      },
+      "head": "b89a2c1af6a2b9f4c79739299b18488b519b858d",
+      "outcome": "updated",
+      "reason": "A duration is a text, and durable-jobs writes each one so. What a wrong option says is in no skill.",
+      "evidence": ["Read as the difference from 8e60e29 to b89a2c1."]
+    },
+    "source:packages/core/src/utils/Shift.admission.test.ts": {
+      "fingerprint": "d459055b5c1d2899693e060e7c6d673546e31cd0c0d20ada6921fb9fe6b9f332",
+      "snapshot": {
+        "packages/core/src/utils/Shift.admission.test.ts": "9772fee8f615c46ad9fe49131689b93e6dc758474f4bad70bc8db3da0d59d237"
+      },
+      "head": "b89a2c1af6a2b9f4c79739299b18488b519b858d",
+      "outcome": "no-change",
+      "reason": "Tests that write durations as texts, take the network from Reach or hold a fix. The skills say nothing against what they expect.",
+      "evidence": [
+        "Read the names of the tests that came and went, and what changed besides the form of a duration."
+      ]
+    },
+    "source:packages/core/src/utils/Shift.authority.test.ts": {
+      "fingerprint": "f87547149fe4d75e85eec60eb376dd1cb64912c8c9fca25f0a3ac9f15bf04fdb",
+      "snapshot": {
+        "packages/core/src/utils/Shift.authority.test.ts": "0f2c76b3ec6dc38d259a4c527dc0c81a12077e0552eefec8378aec86987c1712"
+      },
+      "head": "b89a2c1af6a2b9f4c79739299b18488b519b858d",
+      "outcome": "no-change",
+      "reason": "Tests that write durations as texts, take the network from Reach or hold a fix. The skills say nothing against what they expect.",
+      "evidence": [
+        "Read the names of the tests that came and went, and what changed besides the form of a duration."
+      ]
+    },
+    "source:packages/core/src/utils/Shift.configuration.test.ts": {
+      "fingerprint": "c0e9ad80ebc187ce5db949e788e04175fe8a09f6192166111b37fd0cb121965a",
+      "snapshot": {
+        "packages/core/src/utils/Shift.configuration.test.ts": "f9fd730efc4567242afe98aee637b03f41a7d08e2b7174f9c0a738d01159d469"
+      },
+      "head": "b89a2c1af6a2b9f4c79739299b18488b519b858d",
+      "outcome": "no-change",
+      "reason": "Tests that write durations as texts, take the network from Reach or hold a fix. The skills say nothing against what they expect.",
+      "evidence": [
+        "Read the names of the tests that came and went, and what changed besides the form of a duration."
+      ]
+    },
+    "source:packages/core/src/utils/Shift.contracts.ts": {
+      "fingerprint": "c844594815e74cfa59cdb8c1c9f370eee9c9b05b669e011e8f16f636d900ce9c",
+      "snapshot": {
+        "packages/core/src/utils/Shift.contracts.ts": "37201a32e42c322f2da27b480eac0d9300818b88dc500ed6448f1e452ceebf5b"
+      },
+      "head": "b89a2c1af6a2b9f4c79739299b18488b519b858d",
+      "outcome": "no-change",
+      "reason": "Tests that write durations as texts, take the network from Reach or hold a fix. The skills say nothing against what they expect.",
+      "evidence": [
+        "Read the names of the tests that came and went, and what changed besides the form of a duration."
+      ]
+    },
+    "source:packages/core/src/utils/Shift.edgeCases.test.ts": {
+      "fingerprint": "fdd23654411c5944a06244f1a9b04bd12ec9225b4163233fe696ef0d760cc2f8",
+      "snapshot": {
+        "packages/core/src/utils/Shift.edgeCases.test.ts": "50ed2c9248de3aba3e43c56fd6f27debdfd925bf1ab5a9dc5ef3a03c4e736a32"
+      },
+      "head": "b89a2c1af6a2b9f4c79739299b18488b519b858d",
+      "outcome": "no-change",
+      "reason": "Tests that write durations as texts, take the network from Reach or hold a fix. The skills say nothing against what they expect.",
+      "evidence": [
+        "Read the names of the tests that came and went, and what changed besides the form of a duration."
+      ]
+    },
+    "source:packages/core/src/utils/Shift.errors.test.ts": {
+      "fingerprint": "6ddcf40d48e16cebd8e2ef585fc00b90b1114668c545f38097b98b3b860f29ca",
+      "snapshot": {
+        "packages/core/src/utils/Shift.errors.test.ts": "849f6a072df4fa24e9a3240a6a3fbaa0af75392a366f7b8707a508730a7a5638"
+      },
+      "head": "b89a2c1af6a2b9f4c79739299b18488b519b858d",
+      "outcome": "no-change",
+      "reason": "Tests that write durations as texts, take the network from Reach or hold a fix. The skills say nothing against what they expect.",
+      "evidence": [
+        "Read the names of the tests that came and went, and what changed besides the form of a duration."
+      ]
+    },
+    "source:packages/core/src/utils/Shift.failures.test.ts": {
+      "fingerprint": "3c9a522a7be0eaf1adcf84ac1afec12f53e9b32688aadfebff0d977e32618488",
+      "snapshot": {
+        "packages/core/src/utils/Shift.failures.test.ts": "8cf51887e6972cb7a17de0044ad1dd7be2e05af20718cd2ec858621a112f326c"
+      },
+      "head": "b89a2c1af6a2b9f4c79739299b18488b519b858d",
+      "outcome": "no-change",
+      "reason": "Tests that write durations as texts, take the network from Reach or hold a fix. The skills say nothing against what they expect.",
+      "evidence": [
+        "Read the names of the tests that came and went, and what changed besides the form of a duration."
+      ]
+    },
+    "source:packages/core/src/utils/Shift.gaps.test.ts": {
+      "fingerprint": "ca987231798cde0f040bdfb264b232a13ff64ef6b41e6a7bbe83de386075bb1b",
+      "snapshot": {
+        "packages/core/src/utils/Shift.gaps.test.ts": "b6bd068fdfa2efa001feccc936b0ace40eb388edbfe247fb0cd8a9e527bc3104"
+      },
+      "head": "b89a2c1af6a2b9f4c79739299b18488b519b858d",
+      "outcome": "no-change",
+      "reason": "Tests that write durations as texts, take the network from Reach or hold a fix. The skills say nothing against what they expect.",
+      "evidence": [
+        "Read the names of the tests that came and went, and what changed besides the form of a duration."
+      ]
+    },
+    "source:packages/core/src/utils/Shift.hardening.test.ts": {
+      "fingerprint": "ba15a267e1453d7b3d20b3ae38acfb114daf677803b4c2d1bca815a440fa2ffd",
+      "snapshot": {
+        "packages/core/src/utils/Shift.hardening.test.ts": "419649264101fc1334c9e3e223c60dcede32ed6183b12aa14b2859452bab4ef9"
+      },
+      "head": "b89a2c1af6a2b9f4c79739299b18488b519b858d",
+      "outcome": "no-change",
+      "reason": "Tests that write durations as texts, take the network from Reach or hold a fix. The skills say nothing against what they expect.",
+      "evidence": [
+        "Read the names of the tests that came and went, and what changed besides the form of a duration."
+      ]
+    },
+    "source:packages/core/src/utils/Shift.lifecycle.test.ts": {
+      "fingerprint": "ed1192d49b3933794887fd675e304fc473bb24ebf8c307f5d47d8549a996e6df",
+      "snapshot": {
+        "packages/core/src/utils/Shift.lifecycle.test.ts": "ebe62fdcd7671e7cf6d03705b050f09139202a0f82c01a69c6261e26a14e12c6"
+      },
+      "head": "b89a2c1af6a2b9f4c79739299b18488b519b858d",
+      "outcome": "no-change",
+      "reason": "Tests that write durations as texts, take the network from Reach or hold a fix. The skills say nothing against what they expect.",
+      "evidence": [
+        "Read the names of the tests that came and went, and what changed besides the form of a duration."
+      ]
+    },
+    "source:packages/core/src/utils/Shift.messages.test.ts": {
+      "fingerprint": "68dd5d15794c3ccfb00f5222dfff9f8f3fd5c540f181b052401e5bdcb0041025",
+      "snapshot": {
+        "packages/core/src/utils/Shift.messages.test.ts": "d97b242594e17f3dfcd03e3df06924e5e97523c319a68408ffe630f1a8c224ee"
+      },
+      "head": "b89a2c1af6a2b9f4c79739299b18488b519b858d",
+      "outcome": "no-change",
+      "reason": "Tests that write durations as texts, take the network from Reach or hold a fix. The skills say nothing against what they expect.",
+      "evidence": [
+        "Read the names of the tests that came and went, and what changed besides the form of a duration."
+      ]
+    },
+    "source:packages/core/src/utils/Shift.netInfo.test.ts": {
+      "fingerprint": "6163e497f90f7f6c3e3c80e4c105edd3d276afc5825ae3a9abef4c0a3e4f2b6a",
+      "snapshot": {
+        "packages/core/src/utils/Shift.netInfo.test.ts": "7752e747005fa0293895ff819f88d26b7f43cab4883ae9dd3fcdcbcaab630c75"
+      },
+      "head": "b89a2c1af6a2b9f4c79739299b18488b519b858d",
+      "outcome": "no-change",
+      "reason": "Tests that write durations as texts, take the network from Reach or hold a fix. The skills say nothing against what they expect.",
+      "evidence": [
+        "Read the names of the tests that came and went, and what changed besides the form of a duration."
+      ]
+    },
+    "source:packages/core/src/utils/Shift.network.test.ts": {
+      "fingerprint": "c15c799e71f51734d452e9c468aadd2f10585204984a9a527384aeb8fffeeef9",
+      "snapshot": {
+        "packages/core/src/utils/Shift.network.test.ts": "fd65626e37051b77979b95e31144a3bda0bdb93c4f5721db70c366a2b71e5407"
+      },
+      "head": "b89a2c1af6a2b9f4c79739299b18488b519b858d",
+      "outcome": "no-change",
+      "reason": "Tests that write durations as texts, take the network from Reach or hold a fix. The skills say nothing against what they expect.",
+      "evidence": [
+        "Read the names of the tests that came and went, and what changed besides the form of a duration."
+      ]
+    },
+    "source:packages/core/src/utils/Shift.options.contracts.ts": {
+      "fingerprint": "9c2e189d6a81f3ef53b3302a86dca07cfb651510086c208712a9051f2b3dcb66",
+      "snapshot": {
+        "packages/core/src/utils/Shift.options.contracts.ts": "4456d62bc925410546e3eede6691ede251558d58319ab45bd145c4a0e459a047"
+      },
+      "head": "b89a2c1af6a2b9f4c79739299b18488b519b858d",
+      "outcome": "no-change",
+      "reason": "Tests that write durations as texts, take the network from Reach or hold a fix. The skills say nothing against what they expect.",
+      "evidence": [
+        "Read the names of the tests that came and went, and what changed besides the form of a duration."
+      ]
+    },
+    "source:packages/core/src/utils/Shift.regressions.test.ts": {
+      "fingerprint": "0958fdfdd76bd8d80b5b08e3abae78aa3f63b13de9184e078c86fe35c2006059",
+      "snapshot": {
+        "packages/core/src/utils/Shift.regressions.test.ts": "19536014647e64e497512ce5da5c829644e8ded1402ff0594e0132ab4a3932d5"
+      },
+      "head": "b89a2c1af6a2b9f4c79739299b18488b519b858d",
+      "outcome": "no-change",
+      "reason": "Tests that write durations as texts, take the network from Reach or hold a fix. The skills say nothing against what they expect.",
+      "evidence": [
+        "Read the names of the tests that came and went, and what changed besides the form of a duration."
+      ]
+    },
+    "source:packages/core/src/utils/Shift.resilience.test.ts": {
+      "fingerprint": "6c8731fc3a62613594ff525b418ba2ef9e7cb989e1ce03a042c5999c992269f5",
+      "snapshot": {
+        "packages/core/src/utils/Shift.resilience.test.ts": "99514c352124022cd6ee0e90b77379d54d505e317a7724cd30c5bc3aa8c7ca29"
+      },
+      "head": "b89a2c1af6a2b9f4c79739299b18488b519b858d",
+      "outcome": "no-change",
+      "reason": "Tests that write durations as texts, take the network from Reach or hold a fix. The skills say nothing against what they expect.",
+      "evidence": [
+        "Read the names of the tests that came and went, and what changed besides the form of a duration."
+      ]
+    },
+    "source:packages/core/src/utils/Shift.retry.test.ts": {
+      "fingerprint": "4c776cd4c4f1b37994fe931e5e86282d763e0d73665dddc1c618a6ec16336953",
+      "snapshot": {
+        "packages/core/src/utils/Shift.retry.test.ts": "a528d1c9fe2bd4c6652182d388df8c4eca29af449d5bbe09f2163ceb4cb36323"
+      },
+      "head": "b89a2c1af6a2b9f4c79739299b18488b519b858d",
+      "outcome": "no-change",
+      "reason": "Tests that write durations as texts, take the network from Reach or hold a fix. The skills say nothing against what they expect.",
+      "evidence": [
+        "Read the names of the tests that came and went, and what changed besides the form of a duration."
+      ]
+    },
+    "source:packages/core/src/utils/Shift.runtime.test.ts": {
+      "fingerprint": "79872b9086a1b82954f9867af3ec3afab8c3e665d120ffff3dc2ce992ec10113",
+      "snapshot": {
+        "packages/core/src/utils/Shift.runtime.test.ts": "240ddf4aaa6db45dab0d079c50bbd2c3f89ebdf58f94ae3c36299be1f3b7fa0b"
+      },
+      "head": "b89a2c1af6a2b9f4c79739299b18488b519b858d",
+      "outcome": "no-change",
+      "reason": "Tests that write durations as texts, take the network from Reach or hold a fix. The skills say nothing against what they expect.",
+      "evidence": [
+        "Read the names of the tests that came and went, and what changed besides the form of a duration."
+      ]
+    },
+    "source:packages/core/src/utils/Shift.scan.test.ts": {
+      "fingerprint": "d2c3d268e381ee311aa4e2f188e1b45a89e213aa314d3a516493c1ccda65f69e",
+      "snapshot": {
+        "packages/core/src/utils/Shift.scan.test.ts": "38263abbc661789deab1c9120abe4679b2a100a70e771a5cec08b03e5a162a90"
+      },
+      "head": "b89a2c1af6a2b9f4c79739299b18488b519b858d",
+      "outcome": "no-change",
+      "reason": "Tests that write durations as texts, take the network from Reach or hold a fix. The skills say nothing against what they expect.",
+      "evidence": [
+        "Read the names of the tests that came and went, and what changed besides the form of a duration."
+      ]
+    },
+    "source:packages/core/src/utils/Shift.slots.test.ts": {
+      "fingerprint": "28ced518f92c930af20ac9f52b2a475e7d6c0e1a9a398f1534e8b65f5e42736a",
+      "snapshot": {
+        "packages/core/src/utils/Shift.slots.test.ts": "0b6ba2a8b8986e2bc9eb313ea570053d7bd8a81967957081f1d0a1b8fae50470"
+      },
+      "head": "b89a2c1af6a2b9f4c79739299b18488b519b858d",
+      "outcome": "no-change",
+      "reason": "Tests that write durations as texts, take the network from Reach or hold a fix. The skills say nothing against what they expect.",
+      "evidence": [
+        "Read the names of the tests that came and went, and what changed besides the form of a duration."
+      ]
+    },
+    "source:packages/core/src/utils/Shift.stop.test.ts": {
+      "fingerprint": "eb9ca1671b4ce704c9d132a9934a7cf12f7e1d78fdf7f8da5061dcf671e8f609",
+      "snapshot": {
+        "packages/core/src/utils/Shift.stop.test.ts": "d7fb099f51dfdc7e41c8dbb8a131c39317e5ad61764b327378016f9de6228104"
+      },
+      "head": "b89a2c1af6a2b9f4c79739299b18488b519b858d",
+      "outcome": "no-change",
+      "reason": "Tests that write durations as texts, take the network from Reach or hold a fix. The skills say nothing against what they expect.",
+      "evidence": [
+        "Read the names of the tests that came and went, and what changed besides the form of a duration."
+      ]
+    },
+    "source:packages/core/src/utils/Shift.timers.test.ts": {
+      "fingerprint": "1b1e2d975f6b095fd2ef4ef1e08ad40292855bbed10e6c661317416d37ee7ed4",
+      "snapshot": {
+        "packages/core/src/utils/Shift.timers.test.ts": "0b24c17d61915cfdff36e0461efed4d8b1a4a840b5f3a737375ce03514eb9098"
+      },
+      "head": "b89a2c1af6a2b9f4c79739299b18488b519b858d",
+      "outcome": "no-change",
+      "reason": "Tests that write durations as texts, take the network from Reach or hold a fix. The skills say nothing against what they expect.",
+      "evidence": [
+        "Read the names of the tests that came and went, and what changed besides the form of a duration."
+      ]
+    },
+    "source:packages/core/src/utils/internal/handles/JobHandle.ts": {
+      "fingerprint": "ffb0a3161e4564eabd794d57860abddfcf76c24ae966b49618a56c783284653a",
+      "snapshot": {
+        "packages/core/src/utils/internal/handles/JobHandle.ts": "53ba6e1b618219eebd7f2fb228f6ea38976d20ac03e736766db3daa2d951919c"
+      },
+      "head": "b89a2c1af6a2b9f4c79739299b18488b519b858d",
+      "outcome": "updated",
+      "reason": "A duration is a text, and durable-jobs writes each one so. What a wrong option says is in no skill.",
+      "evidence": ["Read as the difference from 8e60e29 to b89a2c1."]
+    },
+    "source:packages/core/src/utils/internal/options/toMilliseconds.test.ts": {
+      "fingerprint": "21581ecf20a2b92e8125a34d3842ae6bc1a0233621c4fbe07e9c5e34f8c239ae",
+      "snapshot": {
+        "packages/core/src/utils/internal/options/toMilliseconds.test.ts": "8928ef12da71bb20cbc9ce50f2d0867fcdd3ab4654403365cb3399d607d53a9d"
+      },
+      "head": "b89a2c1af6a2b9f4c79739299b18488b519b858d",
+      "outcome": "no-change",
+      "reason": "Tests that write durations as texts, take the network from Reach or hold a fix. The skills say nothing against what they expect.",
+      "evidence": [
+        "Read the names of the tests that came and went, and what changed besides the form of a duration."
+      ]
+    },
+    "source:packages/core/src/utils/internal/options/toMilliseconds.ts": {
+      "fingerprint": "4a6530b67367d5dabbd9e1a43048e9a3b598313b429e52f724b35c8987b9b486",
+      "snapshot": {
+        "packages/core/src/utils/internal/options/toMilliseconds.ts": "11ab972c39acb24829e2e5dd047a9d57bfd19eaae9aeec8cac4ee5b5b0143cc8"
+      },
+      "head": "b89a2c1af6a2b9f4c79739299b18488b519b858d",
+      "outcome": "updated",
+      "reason": "A duration is a text, and durable-jobs writes each one so. What a wrong option says is in no skill.",
+      "evidence": ["Read as the difference from 8e60e29 to b89a2c1."]
+    },
+    "source:packages/core/src/utils/internal/options/toTimerMilliseconds.ts": {
+      "fingerprint": "e298dc70014edc14548dd0c35db93f31206b2df7443a7c17ba18b147e1b60ff1",
+      "snapshot": {
+        "packages/core/src/utils/internal/options/toTimerMilliseconds.ts": "671c7135b9865f968e71550da075e77636e0e7db398645156f974e5c947a0aac"
+      },
+      "head": "b89a2c1af6a2b9f4c79739299b18488b519b858d",
+      "outcome": "updated",
+      "reason": "A duration is a text, and durable-jobs writes each one so. What a wrong option says is in no skill.",
+      "evidence": ["Read as the difference from 8e60e29 to b89a2c1."]
+    },
+    "source:packages/core/src/utils/internal/runtime/NetworkGate.ts": {
+      "fingerprint": "a76c3cbb3c8c34b2ac5791179238c5cd9f2acd187a104b5f0f4937b16160e112",
+      "snapshot": {
+        "packages/core/src/utils/internal/runtime/NetworkGate.ts": "6b017d3252a515128b96900e5000ad9c86d2ea9d9891e6713ce7cabfafa103c6"
+      },
+      "head": "b89a2c1af6a2b9f4c79739299b18488b519b858d",
+      "outcome": "no-change",
+      "reason": "How Shift asks a Reach. write-adapter says that `network` takes a Reach, and durable-jobs teaches no network constraint.",
+      "evidence": ["Read as the difference from 8e60e29 to b89a2c1."]
+    },
+    "source:packages/core/src/utils/internal/runtime/Runner.ts": {
+      "fingerprint": "2b797854af583acd8098e72583c3d31fb4ea39ff578147961704bb42a98708ce",
+      "snapshot": {
+        "packages/core/src/utils/internal/runtime/Runner.ts": "a453c77c0fb656e2503e04391f46783cc14fab9f0bc4c244aff03a3943195db4"
+      },
+      "head": "b89a2c1af6a2b9f4c79739299b18488b519b858d",
+      "outcome": "no-change",
+      "reason": "How Shift asks a Reach. write-adapter says that `network` takes a Reach, and durable-jobs teaches no network constraint.",
+      "evidence": ["Read as the difference from 8e60e29 to b89a2c1."]
+    },
+    "source:packages/core/src/utils/internal/runtime/classifyFailure.ts": {
+      "fingerprint": "202253b33250b30acdf5deef3747367b2310ab58e156f2d39c2d85b13a6f9f7b",
+      "snapshot": {
+        "packages/core/src/utils/internal/runtime/classifyFailure.ts": "568291137a2e9668dc3dc6d0bf925e9dbd642709c888dcdc51132a2bc2bf730d"
+      },
+      "head": "b89a2c1af6a2b9f4c79739299b18488b519b858d",
+      "outcome": "updated",
+      "reason": "A duration is a text, and durable-jobs writes each one so. What a wrong option says is in no skill.",
+      "evidence": ["Read as the difference from 8e60e29 to b89a2c1."]
+    },
+    "source:packages/core/src/utils/internal/runtime/isNetworkMet.ts": {
+      "fingerprint": "e239085440edfbecc683a03ccb7d69661168c2f60987da7aa6ed8da5a8d91aec",
+      "snapshot": {
+        "packages/core/src/utils/internal/runtime/isNetworkMet.ts": "3b6bbb20ffbde1c5a4164d45d5c58bb0001d577ca604622bdb125c3207afb3c4"
+      },
+      "head": "b89a2c1af6a2b9f4c79739299b18488b519b858d",
+      "outcome": "no-change",
+      "reason": "How Shift asks a Reach. write-adapter says that `network` takes a Reach, and durable-jobs teaches no network constraint.",
+      "evidence": ["Read as the difference from 8e60e29 to b89a2c1."]
+    },
+    "source:packages/core/src/utils/internal/schema/describeIssues.ts": {
+      "fingerprint": "42be1bf1354f3ae621a8ba87070702737d7466f596c915f343e31f68e352f1fe",
+      "snapshot": {
+        "packages/core/src/utils/internal/schema/describeIssues.ts": "63e7b2ca0871c8423bd61516d61b61ee0c79d17353d2a7c9a2569b185e30c4f8"
+      },
+      "head": "b89a2c1af6a2b9f4c79739299b18488b519b858d",
+      "outcome": "updated",
+      "reason": "A duration is a text, and durable-jobs writes each one so. What a wrong option says is in no skill.",
+      "evidence": ["Read as the difference from 8e60e29 to b89a2c1."]
+    },
+    "source:packages/core/src/utils/internal/schema/durationSchema.test.ts": {
+      "fingerprint": "e659c9e98abd4f2806ee9c5909283f53c5e767b9603c1de83feec0a3da603181",
+      "snapshot": {
+        "packages/core/src/utils/internal/schema/durationSchema.test.ts": null
+      },
+      "head": "b89a2c1af6a2b9f4c79739299b18488b519b858d",
+      "outcome": "no-change",
+      "reason": "Tests that write durations as texts, take the network from Reach or hold a fix. The skills say nothing against what they expect.",
+      "evidence": [
+        "Read the names of the tests that came and went, and what changed besides the form of a duration."
+      ]
+    },
+    "source:packages/core/src/utils/internal/schema/durationSchema.ts": {
+      "fingerprint": "c70adaee92698a0cb875cfee7fe1e881e99258850f3012c672310cbc7da3748a",
+      "snapshot": {
+        "packages/core/src/utils/internal/schema/durationSchema.ts": null
+      },
+      "head": "b89a2c1af6a2b9f4c79739299b18488b519b858d",
+      "outcome": "updated",
+      "reason": "A duration is a text, and durable-jobs writes each one so. What a wrong option says is in no skill.",
+      "evidence": ["Read as the difference from 8e60e29 to b89a2c1."]
+    },
+    "source:packages/core/src/utils/internal/schema/submissionOptionsSchema.ts": {
+      "fingerprint": "180f6e18287b6acf758e8754ac3e8585d61d06d8ffebaad929a9fe121cf0c96a",
+      "snapshot": {
+        "packages/core/src/utils/internal/schema/submissionOptionsSchema.ts": "3fc2766377d224ca5a8fb60bc7b2f0aa4ee9f3036c339fcb3188581e8ae89cfc"
+      },
+      "head": "b89a2c1af6a2b9f4c79739299b18488b519b858d",
+      "outcome": "updated",
+      "reason": "A duration is a text, and durable-jobs writes each one so. What a wrong option says is in no skill.",
+      "evidence": ["Read as the difference from 8e60e29 to b89a2c1."]
+    },
+    "source:packages/core/src/utils/internal/tasks/getTaskPolicy.ts": {
+      "fingerprint": "4621aa1baaa1bb7a17e0eb815d7f508d7bdd86cc6f9a53bd4fa786e419c171c5",
+      "snapshot": {
+        "packages/core/src/utils/internal/tasks/getTaskPolicy.ts": "bbf45862ca31b0ffacab51fc019d26e0f753d517454c58eef2099587dca6b5e4"
+      },
+      "head": "b89a2c1af6a2b9f4c79739299b18488b519b858d",
+      "outcome": "updated",
+      "reason": "A duration is a text, and durable-jobs writes each one so. What a wrong option says is in no skill.",
+      "evidence": ["Read as the difference from 8e60e29 to b89a2c1."]
+    },
+    "source:packages/core/src/utils/network.fixture.ts": {
+      "fingerprint": "aa7afdf9b668139493b9e87f344cf3831fdf5a8faa5b21bfc768921e943b8184",
+      "snapshot": {
+        "packages/core/src/utils/network.fixture.ts": "cd629aa1693cc66cbd44a2be2ce83f6460e4b4a8447a12ff396ca43262848007"
+      },
+      "head": "b89a2c1af6a2b9f4c79739299b18488b519b858d",
+      "outcome": "no-change",
+      "reason": "Tests that write durations as texts, take the network from Reach or hold a fix. The skills say nothing against what they expect.",
+      "evidence": [
+        "Read the names of the tests that came and went, and what changed besides the form of a duration."
+      ]
+    },
+    "source:packages/core/tsdown.config.ts": {
+      "fingerprint": "278731f527920089f110a844d461e8f147f045b298938f51b987c7f16c5463bf",
+      "snapshot": {
+        "packages/core/tsdown.config.ts": "d14d28e4d91242517182ec489967d4478498105e82d182f9c88ea78dd762f8f8"
+      },
+      "head": "b89a2c1af6a2b9f4c79739299b18488b519b858d",
+      "outcome": "out-of-scope",
+      "reason": "A tool of the repository, which no skill describes.",
+      "evidence": ["Read as the difference from 8e60e29 to b89a2c1."]
+    },
+    "source:packages/devtools/README.md": {
+      "fingerprint": "365bb262345aeba2ff613c9e9b382064795a859f425bc9d6afbd916ae8261b0e",
+      "snapshot": {
+        "packages/devtools/README.md": "28f254494b2ce499e3e9f412d62fc4eb0bf79d959e2961d5c1958b43d878d2f6"
+      },
+      "head": "b89a2c1af6a2b9f4c79739299b18488b519b858d",
+      "outcome": "no-change",
+      "reason": "It says for people what changed: the network from Reach, durations as texts, two phones. The skills say the same or do not speak about it.",
+      "evidence": ["Read as the difference from 8e60e29 to b89a2c1."]
+    },
+    "source:packages/devtools/src/devtools.test.ts": {
+      "fingerprint": "2614bd209089aa04567f5573bf920227991d6eb5601fd4bf1d8523cc8692d20e",
+      "snapshot": {
+        "packages/devtools/src/devtools.test.ts": "9e2ffa8337568eec8905793d5a0a0f3005dc43597d6459bd5d95d2bfb48120f7"
+      },
+      "head": "b89a2c1af6a2b9f4c79739299b18488b519b858d",
+      "outcome": "no-change",
+      "reason": "Tests that write durations as texts, take the network from Reach or hold a fix. The skills say nothing against what they expect.",
+      "evidence": [
+        "Read the names of the tests that came and went, and what changed besides the form of a duration."
+      ]
+    },
+    "source:packages/react/README.md": {
+      "fingerprint": "50b0f5373b7fc50821dce4174e2eccf921549f851b061b8d77f7345588839891",
+      "snapshot": {
+        "packages/react/README.md": "f7ceaf5c9a0627236a915d1485bd61bdf2fd3a8e85c3b164d777d3e6d14c8b12"
+      },
+      "head": "b89a2c1af6a2b9f4c79739299b18488b519b858d",
+      "outcome": "no-change",
+      "reason": "It says for people what changed: the network from Reach, durations as texts, two phones. The skills say the same or do not speak about it.",
+      "evidence": ["Read as the difference from 8e60e29 to b89a2c1."]
+    },
+    "source:scripts/verify-packages.mjs": {
+      "fingerprint": "2cc3dd3db44440e3fc037c0cd7c7fb9e1af48a2370d3729a50cab173556174b3",
+      "snapshot": {
+        "scripts/verify-packages.mjs": "15f0f1dcec7eee39eb3ad59117ae8021136ed14e7c36ae25fd0a6635b63e3a4b"
+      },
+      "head": "b89a2c1af6a2b9f4c79739299b18488b519b858d",
+      "outcome": "out-of-scope",
+      "reason": "A tool of the repository, which no skill describes.",
+      "evidence": ["Read as the difference from 8e60e29 to b89a2c1."]
+    },
+    "source:scripts/verify-peer-contracts.mjs": {
+      "fingerprint": "14a290f80f493440cdf77fccaf3fa37135758e6dd8a5805d1cbaaf0e948efa0f",
+      "snapshot": {
+        "scripts/verify-peer-contracts.mjs": "4ac12004de1f27168bd9f19f1d28de2753fbe1879891b6c2c61699933745396e"
+      },
+      "head": "b89a2c1af6a2b9f4c79739299b18488b519b858d",
+      "outcome": "out-of-scope",
+      "reason": "A tool of the repository, which no skill describes.",
+      "evidence": ["Read as the difference from 8e60e29 to b89a2c1."]
+    },
+    "source:scripts/verify-release.mjs": {
+      "fingerprint": "1aab3db7103b504a1c8544bcbcd2a3e9f071b564ddf3f06502dff8d499aef66b",
+      "snapshot": {
+        "scripts/verify-release.mjs": "c70620ce717ce393062f90e2821cd9db435e4f61b949c52b0133beaf688f1b94"
+      },
+      "head": "b89a2c1af6a2b9f4c79739299b18488b519b858d",
+      "outcome": "out-of-scope",
+      "reason": "A tool of the repository, which no skill describes.",
+      "evidence": ["Read as the difference from 8e60e29 to b89a2c1."]
+    },
+    "source:tools/device/.gitignore": {
+      "fingerprint": "9e29e9101279232cdb1d1381b478c3620ae2f62477574caaaf954ad04f02fed2",
+      "snapshot": {
+        "tools/device/.gitignore": "4d7fcd4c10af52d5d5b52a8a1e24a054e18c9575efd025f7be868c2394405586"
+      },
+      "head": "b89a2c1af6a2b9f4c79739299b18488b519b858d",
+      "outcome": "out-of-scope",
+      "reason": "The private app that collects evidence on phones. It is in no package, and no skill speaks about it.",
+      "evidence": ["Read its README and the list of its files."]
+    },
+    "source:tools/device/README.md": {
+      "fingerprint": "5e19d77d8704b562588ca65bcea38fa87c55bd30c1de7ab29962b46740ea7d4c",
+      "snapshot": {
+        "tools/device/README.md": "6f25b5521176c2ed48c031acba23375bcd265a09d455eec8893de9b3bbf1694f"
+      },
+      "head": "b89a2c1af6a2b9f4c79739299b18488b519b858d",
+      "outcome": "out-of-scope",
+      "reason": "The private app that collects evidence on phones. It is in no package, and no skill speaks about it.",
+      "evidence": ["Read its README and the list of its files."]
+    },
+    "source:tools/device/app.json": {
+      "fingerprint": "19e6110ac632d1176d8f1af659e88c9f21f0e30c2731340c75e87bb9ec9100af",
+      "snapshot": {
+        "tools/device/app.json": "ad7de7de11ccf6aec6973cce95ba9fa9d3153ac06f070215d85d2263f83e8fd7"
+      },
+      "head": "b89a2c1af6a2b9f4c79739299b18488b519b858d",
+      "outcome": "out-of-scope",
+      "reason": "The private app that collects evidence on phones. It is in no package, and no skill speaks about it.",
+      "evidence": ["Read its README and the list of its files."]
+    },
+    "source:tools/device/evidence/galaxy-a14-durations.jsonl": {
+      "fingerprint": "e4bc00a670a82ee457562d602a4375367c8e1ae1fd94fa946830460f2344a22b",
+      "snapshot": {
+        "tools/device/evidence/galaxy-a14-durations.jsonl": "85c2bd708880d2511d3043e19890e90da26fda3a537dbd5064d97c04340e10da"
+      },
+      "head": "b89a2c1af6a2b9f4c79739299b18488b519b858d",
+      "outcome": "out-of-scope",
+      "reason": "The private app that collects evidence on phones. It is in no package, and no skill speaks about it.",
+      "evidence": ["Read its README and the list of its files."]
+    },
+    "source:tools/device/evidence/galaxy-a14-hidden-app.jsonl": {
+      "fingerprint": "20a885c93cbf1a772216fa66b0a4a08ab6da008f333e26bd42713190f62b21f6",
+      "snapshot": {
+        "tools/device/evidence/galaxy-a14-hidden-app.jsonl": "ab2abd3ac8dc1cfa91306820ebb8c7a7680af04b7208e9fdcf0685ac3018496b"
+      },
+      "head": "b89a2c1af6a2b9f4c79739299b18488b519b858d",
+      "outcome": "out-of-scope",
+      "reason": "The private app that collects evidence on phones. It is in no package, and no skill speaks about it.",
+      "evidence": ["Read its README and the list of its files."]
+    },
+    "source:tools/device/evidence/galaxy-a14-reach-forced.jsonl": {
+      "fingerprint": "c19bce39a144bd1d4f06eea1a969ae27d2a26dedfbdc59813bb37086190f5bd6",
+      "snapshot": {
+        "tools/device/evidence/galaxy-a14-reach-forced.jsonl": "1f8c22073870ae6a9e77162904dec3892285b0b3a2225350c9d17cd4c3801cf7"
+      },
+      "head": "b89a2c1af6a2b9f4c79739299b18488b519b858d",
+      "outcome": "out-of-scope",
+      "reason": "The private app that collects evidence on phones. It is in no package, and no skill speaks about it.",
+      "evidence": ["Read its README and the list of its files."]
+    },
+    "source:tools/device/evidence/galaxy-a14-reach.jsonl": {
+      "fingerprint": "995f7c5ac3406371298b0afda3e2761ea0999a99ced0a9f8668ff2d6d12e101b",
+      "snapshot": {
+        "tools/device/evidence/galaxy-a14-reach.jsonl": "86fb1181743587d592a2efe901136f4b9eb8ea28ede06a62c4060b4379f145b5"
+      },
+      "head": "b89a2c1af6a2b9f4c79739299b18488b519b858d",
+      "outcome": "out-of-scope",
+      "reason": "The private app that collects evidence on phones. It is in no package, and no skill speaks about it.",
+      "evidence": ["Read its README and the list of its files."]
+    },
+    "source:tools/device/evidence/galaxy-a14.jsonl": {
+      "fingerprint": "e3c5e8342d48197955483ae9c4387080074ba52c8593213f0d9b3764be0397d4",
+      "snapshot": {
+        "tools/device/evidence/galaxy-a14.jsonl": "2fa74b0f6afd8af7e326addbe23c68cac2c1eb311357c06f4f00a8ae38d8721f"
+      },
+      "head": "b89a2c1af6a2b9f4c79739299b18488b519b858d",
+      "outcome": "out-of-scope",
+      "reason": "The private app that collects evidence on phones. It is in no package, and no skill speaks about it.",
+      "evidence": ["Read its README and the list of its files."]
+    },
+    "source:tools/device/evidence/iphone-12-pro-cold-wake.jsonl": {
+      "fingerprint": "34411c61d3e2f750f3b31fbec718bd8f51b86f7dda83597a6adeeb9ebce05990",
+      "snapshot": {
+        "tools/device/evidence/iphone-12-pro-cold-wake.jsonl": "32cdc196dd5134f0661cfe9ebecc3af77c457dd57fca027ba9001a848f77fa47"
+      },
+      "head": "b89a2c1af6a2b9f4c79739299b18488b519b858d",
+      "outcome": "out-of-scope",
+      "reason": "The private app that collects evidence on phones. It is in no package, and no skill speaks about it.",
+      "evidence": ["Read its README and the list of its files."]
+    },
+    "source:tools/device/evidence/iphone-12-pro-durations.jsonl": {
+      "fingerprint": "10f9d242d2639750905ec45c77006489ed733c1e733a7a8f1ac55d6d07cb82e6",
+      "snapshot": {
+        "tools/device/evidence/iphone-12-pro-durations.jsonl": "8c5d2d5d74148699c680afcefb22a266bbc1ffa88511c755e11d92e80267ac78"
+      },
+      "head": "b89a2c1af6a2b9f4c79739299b18488b519b858d",
+      "outcome": "out-of-scope",
+      "reason": "The private app that collects evidence on phones. It is in no package, and no skill speaks about it.",
+      "evidence": ["Read its README and the list of its files."]
+    },
+    "source:tools/device/evidence/iphone-12-pro-own-wake.jsonl": {
+      "fingerprint": "64723b9ae557bdfecc0ff598419c49112064a875848d65508688b3332d950860",
+      "snapshot": {
+        "tools/device/evidence/iphone-12-pro-own-wake.jsonl": "cf9552c0e140cd27a05ee317a3b3b16676d05f5bfa9c8826b25fbb22e24c9cdb"
+      },
+      "head": "b89a2c1af6a2b9f4c79739299b18488b519b858d",
+      "outcome": "out-of-scope",
+      "reason": "The private app that collects evidence on phones. It is in no package, and no skill speaks about it.",
+      "evidence": ["Read its README and the list of its files."]
+    },
+    "source:tools/device/evidence/iphone-12-pro-reach.jsonl": {
+      "fingerprint": "24301a4c53850c1abb48b251a2d5670ac09c21e0985be916efb2458ac47f8cf6",
+      "snapshot": {
+        "tools/device/evidence/iphone-12-pro-reach.jsonl": "dda052f054b87f18e6ad0d292276659eb2faf035924def97fa9ae0c431b5718b"
+      },
+      "head": "b89a2c1af6a2b9f4c79739299b18488b519b858d",
+      "outcome": "out-of-scope",
+      "reason": "The private app that collects evidence on phones. It is in no package, and no skill speaks about it.",
+      "evidence": ["Read its README and the list of its files."]
+    },
+    "source:tools/device/evidence/iphone-12-pro.jsonl": {
+      "fingerprint": "92502480acebc42040aedb7894d3dd06a636564cf2c968335fb52841602d8d63",
+      "snapshot": {
+        "tools/device/evidence/iphone-12-pro.jsonl": "1ff263045dc8e4ef24b356d56ac66fd584185f795f892c1bdb7e5ded1536eca1"
+      },
+      "head": "b89a2c1af6a2b9f4c79739299b18488b519b858d",
+      "outcome": "out-of-scope",
+      "reason": "The private app that collects evidence on phones. It is in no package, and no skill speaks about it.",
+      "evidence": ["Read its README and the list of its files."]
+    },
+    "source:tools/device/index.op.tsx": {
+      "fingerprint": "a07f3562d837e594abbdfb41fd16c254d488ae317892d20448f9baaa088aa13f",
+      "snapshot": {
+        "tools/device/index.op.tsx": "477a49e0228ce74cff9ff296cc7fdc44cafb61c5e3b71b587e40d240ac03c89c"
+      },
+      "head": "b89a2c1af6a2b9f4c79739299b18488b519b858d",
+      "outcome": "out-of-scope",
+      "reason": "The private app that collects evidence on phones. It is in no package, and no skill speaks about it.",
+      "evidence": ["Read its README and the list of its files."]
+    },
+    "source:tools/device/index.tsx": {
+      "fingerprint": "decc7182f1dff4047c4111164d5ae7aed31375939711a86192a4a62990d2d1ff",
+      "snapshot": {
+        "tools/device/index.tsx": "db8005d0137ff6e604383333e08677308c67cf289dabda774b8bafa1d2d8677b"
+      },
+      "head": "b89a2c1af6a2b9f4c79739299b18488b519b858d",
+      "outcome": "out-of-scope",
+      "reason": "The private app that collects evidence on phones. It is in no package, and no skill speaks about it.",
+      "evidence": ["Read its README and the list of its files."]
+    },
+    "source:tools/device/modules/evidence-trigger/expo-module.config.json": {
+      "fingerprint": "bc4d4dd669abd756bb231d89def26db173f5724436a83f8adbca94eda1eb11c4",
+      "snapshot": {
+        "tools/device/modules/evidence-trigger/expo-module.config.json": "c6fd54b603ca130292cfc7c143a692da18474fc95a4a4279c4a9a1b19b6782e7"
+      },
+      "head": "b89a2c1af6a2b9f4c79739299b18488b519b858d",
+      "outcome": "out-of-scope",
+      "reason": "The private app that collects evidence on phones. It is in no package, and no skill speaks about it.",
+      "evidence": ["Read its README and the list of its files."]
+    },
+    "source:tools/device/modules/evidence-trigger/ios/EvidenceTrigger.podspec": {
+      "fingerprint": "f86f3ad62616c7dcc2060160baded0ab726abd948fd566fcc1d93f518242dfdb",
+      "snapshot": {
+        "tools/device/modules/evidence-trigger/ios/EvidenceTrigger.podspec": "7b2d6bf3925a798c2dbaf59a39168ffe5e7cd319134f58fe3a6872e5a322353b"
+      },
+      "head": "b89a2c1af6a2b9f4c79739299b18488b519b858d",
+      "outcome": "out-of-scope",
+      "reason": "The private app that collects evidence on phones. It is in no package, and no skill speaks about it.",
+      "evidence": ["Read its README and the list of its files."]
+    },
+    "source:tools/device/modules/evidence-trigger/ios/EvidenceTriggerModule.swift": {
+      "fingerprint": "2c95d5c6983ff1689980d4b5f06dd348ac4dab1b53e5a34e68b2af0a1e516ce6",
+      "snapshot": {
+        "tools/device/modules/evidence-trigger/ios/EvidenceTriggerModule.swift": "07dacfcda3d2f6ad2d887ef2157450db4746144ac95f77f10e558ed490b33f14"
+      },
+      "head": "b89a2c1af6a2b9f4c79739299b18488b519b858d",
+      "outcome": "out-of-scope",
+      "reason": "The private app that collects evidence on phones. It is in no package, and no skill speaks about it.",
+      "evidence": ["Read its README and the list of its files."]
+    },
+    "source:tools/device/src/Evidence.tsx": {
+      "fingerprint": "d0ca4cb8fced758af014bfe7dbf7326fa3db7c535822a6f446e1a3c240fe40e1",
+      "snapshot": {
+        "tools/device/src/Evidence.tsx": "dda66510f407223f809a91a2d269159a11d755396221bb6ba4bb571fdcfe264b"
+      },
+      "head": "b89a2c1af6a2b9f4c79739299b18488b519b858d",
+      "outcome": "out-of-scope",
+      "reason": "The private app that collects evidence on phones. It is in no package, and no skill speaks about it.",
+      "evidence": ["Read its README and the list of its files."]
+    },
+    "source:tools/device/src/cases/Check.ts": {
+      "fingerprint": "14dfe9e2255b19133433ad5a2d33bb09e7eb29f53f0f1d820e5f476952dab049",
+      "snapshot": {
+        "tools/device/src/cases/Check.ts": "e01bf7df0b3ad11ced4800c4554403dad0e79eb48ccbc5bf9003cdf214a5050a"
+      },
+      "head": "b89a2c1af6a2b9f4c79739299b18488b519b858d",
+      "outcome": "out-of-scope",
+      "reason": "The private app that collects evidence on phones. It is in no package, and no skill speaks about it.",
+      "evidence": ["Read its README and the list of its files."]
+    },
+    "source:tools/device/src/cases/armExpiration.ts": {
+      "fingerprint": "b13e36136669a917c734de3151d9ef77ce02e411acd5ac55318232e9a86f54b2",
+      "snapshot": {
+        "tools/device/src/cases/armExpiration.ts": "11fbbfdcd903bb99fa5be4c862c775b6759673311ef516aa52751a3bd51bf8f9"
+      },
+      "head": "b89a2c1af6a2b9f4c79739299b18488b519b858d",
+      "outcome": "out-of-scope",
+      "reason": "The private app that collects evidence on phones. It is in no package, and no skill speaks about it.",
+      "evidence": ["Read its README and the list of its files."]
+    },
+    "source:tools/device/src/cases/armWake.ts": {
+      "fingerprint": "b8aed6f7fc409ba302390eb33af79e0e64083e70074efa809d415708f3d699c0",
+      "snapshot": {
+        "tools/device/src/cases/armWake.ts": "68d8401c3f65532ca850162d5c1ccf0b9e44fadd58cbf3a714db60315959823a"
+      },
+      "head": "b89a2c1af6a2b9f4c79739299b18488b519b858d",
+      "outcome": "out-of-scope",
+      "reason": "The private app that collects evidence on phones. It is in no package, and no skill speaks about it.",
+      "evidence": ["Read its README and the list of its files."]
+    },
+    "source:tools/device/src/cases/checkEngine.ts": {
+      "fingerprint": "ffce7f2f83cf06d9716688705510ad71ad5d0affe6e00c6120e4a1a1d9838c63",
+      "snapshot": {
+        "tools/device/src/cases/checkEngine.ts": "2488d5ecfac9c3716e95d3d723dfe053eeb2497ba15ea72137329aefdff2bcd0"
+      },
+      "head": "b89a2c1af6a2b9f4c79739299b18488b519b858d",
+      "outcome": "out-of-scope",
+      "reason": "The private app that collects evidence on phones. It is in no package, and no skill speaks about it.",
+      "evidence": ["Read its README and the list of its files."]
+    },
+    "source:tools/device/src/cases/checkExpoEngine.ts": {
+      "fingerprint": "f80e856a0d08c6c966511a0844a15d46edc253b649a194111cabb08151adeded",
+      "snapshot": {
+        "tools/device/src/cases/checkExpoEngine.ts": "b8b2a704950832e6faa40c2c8df5f128ab7a641e46e8a43e5dbca35cb42c6621"
+      },
+      "head": "b89a2c1af6a2b9f4c79739299b18488b519b858d",
+      "outcome": "out-of-scope",
+      "reason": "The private app that collects evidence on phones. It is in no package, and no skill speaks about it.",
+      "evidence": ["Read its README and the list of its files."]
+    },
+    "source:tools/device/src/cases/checkOpEngine.ts": {
+      "fingerprint": "493606066f45d28d87fd8ef6ec97d9e3e1bba82f6fdbc4c4c05a8b5aa024684c",
+      "snapshot": {
+        "tools/device/src/cases/checkOpEngine.ts": "acb55feb22fd74cef6bad5745176a0c85a3caeffe679cd147002107080007db4"
+      },
+      "head": "b89a2c1af6a2b9f4c79739299b18488b519b858d",
+      "outcome": "out-of-scope",
+      "reason": "The private app that collects evidence on phones. It is in no package, and no skill speaks about it.",
+      "evidence": ["Read its README and the list of its files."]
+    },
+    "source:tools/device/src/cases/checkOwners.ts": {
+      "fingerprint": "c2ca6e2a5e095fd967302bd15062957985581c8a1c24502ea919ef6a563d4bbb",
+      "snapshot": {
+        "tools/device/src/cases/checkOwners.ts": "4f3fdca46fbb214651471905b9df15c1c88c7a14953f44522b022c3fa9489bdb"
+      },
+      "head": "b89a2c1af6a2b9f4c79739299b18488b519b858d",
+      "outcome": "out-of-scope",
+      "reason": "The private app that collects evidence on phones. It is in no package, and no skill speaks about it.",
+      "evidence": ["Read its README and the list of its files."]
+    },
+    "source:tools/device/src/cases/finishExpiration.ts": {
+      "fingerprint": "885cbb7a1fb91be079feb74afe2ebf518faa8e93c41d5aaa301bc4887906c826",
+      "snapshot": {
+        "tools/device/src/cases/finishExpiration.ts": "34985137a8f0e31965e00e580ebe81fc59a01f66be178a4a11d567db79b5b295"
+      },
+      "head": "b89a2c1af6a2b9f4c79739299b18488b519b858d",
+      "outcome": "out-of-scope",
+      "reason": "The private app that collects evidence on phones. It is in no package, and no skill speaks about it.",
+      "evidence": ["Read its README and the list of its files."]
+    },
+    "source:tools/device/src/cases/judgeCase.ts": {
+      "fingerprint": "1f7ac0d8db75c22d68899609da5b7e745707e207086e45bfc138b594ced70eb4",
+      "snapshot": {
+        "tools/device/src/cases/judgeCase.ts": "ea03f66130daba3719b35293cba82f422eef4cb7ed345f40b50180a51c5f24bc"
+      },
+      "head": "b89a2c1af6a2b9f4c79739299b18488b519b858d",
+      "outcome": "out-of-scope",
+      "reason": "The private app that collects evidence on phones. It is in no package, and no skill speaks about it.",
+      "evidence": ["Read its README and the list of its files."]
+    },
+    "source:tools/device/src/cases/readCarried.ts": {
+      "fingerprint": "aaeaaed37aadf2842dd04d604839e2b42fb60eea0e3a360b66a8fb2a51041a10",
+      "snapshot": {
+        "tools/device/src/cases/readCarried.ts": "4d229ea4fe3afde4c807d0b0108a93fd2ac373b4716d9f4f4344e82bea8c6686"
+      },
+      "head": "b89a2c1af6a2b9f4c79739299b18488b519b858d",
+      "outcome": "out-of-scope",
+      "reason": "The private app that collects evidence on phones. It is in no package, and no skill speaks about it.",
+      "evidence": ["Read its README and the list of its files."]
+    },
+    "source:tools/device/src/cases/readCrash.ts": {
+      "fingerprint": "ae36512536e873502d5e96d998510d31e1fdbe5cbfb44dfd5dc38fe17f8cb51e",
+      "snapshot": {
+        "tools/device/src/cases/readCrash.ts": "9574ca7d19a75743d2e6336754d1257a256f381fe576c57e6d42179e07918495"
+      },
+      "head": "b89a2c1af6a2b9f4c79739299b18488b519b858d",
+      "outcome": "out-of-scope",
+      "reason": "The private app that collects evidence on phones. It is in no package, and no skill speaks about it.",
+      "evidence": ["Read its README and the list of its files."]
+    },
+    "source:tools/device/src/cases/readRestore.ts": {
+      "fingerprint": "23d9e7dfe2a1a5f464aff6d2a97aa815c2313289e5ed33813026c72527f8a4fd",
+      "snapshot": {
+        "tools/device/src/cases/readRestore.ts": "3e81d1d451d13101ea27954a3cd8623d47c03fc97cd467ab2ff28c3fce80699f"
+      },
+      "head": "b89a2c1af6a2b9f4c79739299b18488b519b858d",
+      "outcome": "out-of-scope",
+      "reason": "The private app that collects evidence on phones. It is in no package, and no skill speaks about it.",
+      "evidence": ["Read its README and the list of its files."]
+    },
+    "source:tools/device/src/cases/readWake.ts": {
+      "fingerprint": "6766b23ef8759c797fc4896d5456833b6fbe7134569c1399134dcec221881212",
+      "snapshot": {
+        "tools/device/src/cases/readWake.ts": "5ccc2d9730cce8dd69ed52b0ff9ee2518f82e93560a1b40e16c695d16e0404eb"
+      },
+      "head": "b89a2c1af6a2b9f4c79739299b18488b519b858d",
+      "outcome": "out-of-scope",
+      "reason": "The private app that collects evidence on phones. It is in no package, and no skill speaks about it.",
+      "evidence": ["Read its README and the list of its files."]
+    },
+    "source:tools/device/src/cases/runCase.ts": {
+      "fingerprint": "2cc8f43558445ce4119a022d3ce28c3abe80e2f98933db9100ff666d3867c0bf",
+      "snapshot": {
+        "tools/device/src/cases/runCase.ts": "87c0414512246f034671a53e10acee071521625526545bae73de944c4c6d760f"
+      },
+      "head": "b89a2c1af6a2b9f4c79739299b18488b519b858d",
+      "outcome": "out-of-scope",
+      "reason": "The private app that collects evidence on phones. It is in no package, and no skill speaks about it.",
+      "evidence": ["Read its README and the list of its files."]
+    },
+    "source:tools/device/src/cases/writeCarried.ts": {
+      "fingerprint": "2fb4b0ba9333e552044c12427c59d7fda27b0920d9c237bb8f87907a37bd8a95",
+      "snapshot": {
+        "tools/device/src/cases/writeCarried.ts": "b19049f9563f28529966ec6f1c98237244e334bf9d04c5effc7ea61840505e20"
+      },
+      "head": "b89a2c1af6a2b9f4c79739299b18488b519b858d",
+      "outcome": "out-of-scope",
+      "reason": "The private app that collects evidence on phones. It is in no package, and no skill speaks about it.",
+      "evidence": ["Read its README and the list of its files."]
+    },
+    "source:tools/device/src/cases/writeCrash.ts": {
+      "fingerprint": "68e59bd15b79d02e1fd60ae1b490c6dfd041643a18def772d12670fff1bbb138",
+      "snapshot": {
+        "tools/device/src/cases/writeCrash.ts": "0d6da507dc026f8e803e6321d596b0821f5ac525929e8bb04d00421c1e295638"
+      },
+      "head": "b89a2c1af6a2b9f4c79739299b18488b519b858d",
+      "outcome": "out-of-scope",
+      "reason": "The private app that collects evidence on phones. It is in no package, and no skill speaks about it.",
+      "evidence": ["Read its README and the list of its files."]
+    },
+    "source:tools/device/src/cases/writeRestore.ts": {
+      "fingerprint": "500fbc424d513a5d6e778de00d7eab288f16275a98ed90de231ccf0f50e70b09",
+      "snapshot": {
+        "tools/device/src/cases/writeRestore.ts": "cf915a9f5b537a2546fcd8ba340fd834341243ed4f8c8e734112d84e6d3175a5"
+      },
+      "head": "b89a2c1af6a2b9f4c79739299b18488b519b858d",
+      "outcome": "out-of-scope",
+      "reason": "The private app that collects evidence on phones. It is in no package, and no skill speaks about it.",
+      "evidence": ["Read its README and the list of its files."]
+    },
+    "source:tools/device/src/journal/JournalEvent.ts": {
+      "fingerprint": "35d62c48910ce6779d769b484a6bad82245ec46f1db605f91049ff0a1a7ee122",
+      "snapshot": {
+        "tools/device/src/journal/JournalEvent.ts": "83e313011a3d474d0c7ff2a5dccc994863248119e6abe8840c169f2cb6c0668a"
+      },
+      "head": "b89a2c1af6a2b9f4c79739299b18488b519b858d",
+      "outcome": "out-of-scope",
+      "reason": "The private app that collects evidence on phones. It is in no package, and no skill speaks about it.",
+      "evidence": ["Read its README and the list of its files."]
+    },
+    "source:tools/device/src/journal/countEvents.ts": {
+      "fingerprint": "c8219c69a338390b8b226dcc198ecaf46f0cf13e00ac7ddef104fee83737512c",
+      "snapshot": {
+        "tools/device/src/journal/countEvents.ts": "1682a867cf92dc7b6795bc9485192a2d89474651aa628fe18fbabb30bccb36d6"
+      },
+      "head": "b89a2c1af6a2b9f4c79739299b18488b519b858d",
+      "outcome": "out-of-scope",
+      "reason": "The private app that collects evidence on phones. It is in no package, and no skill speaks about it.",
+      "evidence": ["Read its README and the list of its files."]
+    },
+    "source:tools/device/src/journal/journal.ts": {
+      "fingerprint": "d64a373cb49e5e63173eb0402f82050b827e678f80473412787d912c57df0ab2",
+      "snapshot": {
+        "tools/device/src/journal/journal.ts": "0d2536833aa5867326b59406d66c2a138da7e37909d02e7157632c9e6a80a89f"
+      },
+      "head": "b89a2c1af6a2b9f4c79739299b18488b519b858d",
+      "outcome": "out-of-scope",
+      "reason": "The private app that collects evidence on phones. It is in no package, and no skill speaks about it.",
+      "evidence": ["Read its README and the list of its files."]
+    },
+    "source:tools/device/src/journal/launch.ts": {
+      "fingerprint": "890e6acd8331aa92f502ebfc353eac3394d7a9a5a11710ad04841c7951232d89",
+      "snapshot": {
+        "tools/device/src/journal/launch.ts": "91d120bde68be928e95532f49fa802545f8a0f9bf74200477896cee51a984cf9"
+      },
+      "head": "b89a2c1af6a2b9f4c79739299b18488b519b858d",
+      "outcome": "out-of-scope",
+      "reason": "The private app that collects evidence on phones. It is in no package, and no skill speaks about it.",
+      "evidence": ["Read its README and the list of its files."]
+    },
+    "source:tools/device/src/journal/readEvents.ts": {
+      "fingerprint": "c22089c037225745c8dcb3f71306524962b1bd2f0acaad0ff9b7271c9707cacc",
+      "snapshot": {
+        "tools/device/src/journal/readEvents.ts": "8a9b9085ce53ca1b51d31c74ca933f6cb838eb587a26f9d83e582d37c9063ea8"
+      },
+      "head": "b89a2c1af6a2b9f4c79739299b18488b519b858d",
+      "outcome": "out-of-scope",
+      "reason": "The private app that collects evidence on phones. It is in no package, and no skill speaks about it.",
+      "evidence": ["Read its README and the list of its files."]
+    },
+    "source:tools/device/src/journal/record.ts": {
+      "fingerprint": "7ea2194357caf062401a5beaf9ddb7a1f6bdb9e1fd2b7059dcdba2cc75e30f19",
+      "snapshot": {
+        "tools/device/src/journal/record.ts": "512921bf408c7944cd40e12bd431cb5a9c4a58681a1a8b552972652bbf7ed676"
+      },
+      "head": "b89a2c1af6a2b9f4c79739299b18488b519b858d",
+      "outcome": "out-of-scope",
+      "reason": "The private app that collects evidence on phones. It is in no package, and no skill speaks about it.",
+      "evidence": ["Read its README and the list of its files."]
+    },
+    "source:tools/device/src/shift/Wake.ts": {
+      "fingerprint": "417eeb02b6420a710b10fd91630f003ada6c5926fa85e5f3e72afb2c7fcd0302",
+      "snapshot": {
+        "tools/device/src/shift/Wake.ts": "a7a83558e0bd86356487bfd8c61fd75132b7374253859af2703ab9f2486180aa"
+      },
+      "head": "b89a2c1af6a2b9f4c79739299b18488b519b858d",
+      "outcome": "out-of-scope",
+      "reason": "The private app that collects evidence on phones. It is in no package, and no skill speaks about it.",
+      "evidence": ["Read its README and the list of its files."]
+    },
+    "source:tools/device/src/shift/createWakeShift.ts": {
+      "fingerprint": "689b62dce4192aee771bcb957fe6afae6867993c968c9e05575c409cdcd256e4",
+      "snapshot": {
+        "tools/device/src/shift/createWakeShift.ts": "3ee48605f9ce801450fd78bb7e8ab6f460ad73913c51084a4546e4f538faacf4"
+      },
+      "head": "b89a2c1af6a2b9f4c79739299b18488b519b858d",
+      "outcome": "out-of-scope",
+      "reason": "The private app that collects evidence on phones. It is in no package, and no skill speaks about it.",
+      "evidence": ["Read its README and the list of its files."]
+    },
+    "source:tools/device/src/shift/openCarried.ts": {
+      "fingerprint": "27f82cd326a2dcd7944a3c1146101ce7382c51eb9b5a5272972e2bc603b78437",
+      "snapshot": {
+        "tools/device/src/shift/openCarried.ts": "48d208fbe3e4fed92e7dde5398105d60df7889169907139218ba5f9565ab1bde"
+      },
+      "head": "b89a2c1af6a2b9f4c79739299b18488b519b858d",
+      "outcome": "out-of-scope",
+      "reason": "The private app that collects evidence on phones. It is in no package, and no skill speaks about it.",
+      "evidence": ["Read its README and the list of its files."]
+    },
+    "source:tools/device/src/shift/openCrash.ts": {
+      "fingerprint": "aa8621982653c2cbb353bdf54b7f0c2a4f954ca5414b0ba07e49c4811758b860",
+      "snapshot": {
+        "tools/device/src/shift/openCrash.ts": "1ac2fd24c7aeededb6bd20aeb36d9f066d2c2d970d54aa9ef5c4b64094194ef9"
+      },
+      "head": "b89a2c1af6a2b9f4c79739299b18488b519b858d",
+      "outcome": "out-of-scope",
+      "reason": "The private app that collects evidence on phones. It is in no package, and no skill speaks about it.",
+      "evidence": ["Read its README and the list of its files."]
+    },
+    "source:tools/device/src/shift/openRestored.ts": {
+      "fingerprint": "0c9683b3a8662a199bc1e08008589f9af7f2c11d3c8b2e983b1fdffb87d2baf8",
+      "snapshot": {
+        "tools/device/src/shift/openRestored.ts": "a04ceefd353c4a04adb1c860192668cf70e9e96ee1c9395edecd0860495aa8dd"
+      },
+      "head": "b89a2c1af6a2b9f4c79739299b18488b519b858d",
+      "outcome": "out-of-scope",
+      "reason": "The private app that collects evidence on phones. It is in no package, and no skill speaks about it.",
+      "evidence": ["Read its README and the list of its files."]
+    },
+    "source:tools/device/src/shift/runtime.ts": {
+      "fingerprint": "f7841c2b787bce00123c2b0901c4716036a838edb945b6a124fc17ee96f393c5",
+      "snapshot": {
+        "tools/device/src/shift/runtime.ts": "cdf3bafdcfb533471024275cba5934c293cf4d524bad11aa1af06cf618842325"
+      },
+      "head": "b89a2c1af6a2b9f4c79739299b18488b519b858d",
+      "outcome": "out-of-scope",
+      "reason": "The private app that collects evidence on phones. It is in no package, and no skill speaks about it.",
+      "evidence": ["Read its README and the list of its files."]
+    },
+    "source:tools/device/src/shift/taskManager.ts": {
+      "fingerprint": "43b47ab4f04632f0e1573af304d07043f72fd063e59a1f0b2581a0e3d06db029",
+      "snapshot": {
+        "tools/device/src/shift/taskManager.ts": "c93626416efd794e9302808cb059f02f68fc2a0b373c17b0700c27f806ea2d4b"
+      },
+      "head": "b89a2c1af6a2b9f4c79739299b18488b519b858d",
+      "outcome": "out-of-scope",
+      "reason": "The private app that collects evidence on phones. It is in no package, and no skill speaks about it.",
+      "evidence": ["Read its README and the list of its files."]
+    },
+    "source:tools/device/src/shift/tasks.ts": {
+      "fingerprint": "97e16d79773f54c85372b051e09958f16d9c1cb57c25839e9bd10006f7f61ad3",
+      "snapshot": {
+        "tools/device/src/shift/tasks.ts": "28a3a8bcdac40096fe01f7b36e497433fbc6aa602ff0a27938ea401c5f8d90e1"
+      },
+      "head": "b89a2c1af6a2b9f4c79739299b18488b519b858d",
+      "outcome": "out-of-scope",
+      "reason": "The private app that collects evidence on phones. It is in no package, and no skill speaks about it.",
+      "evidence": ["Read its README and the list of its files."]
+    },
+    "source:tools/device/src/shift/wakeTasks.ts": {
+      "fingerprint": "aa28ea1f7eb584cb6068facaff6d16a2f912760d4d4481a474e6da25b14da20c",
+      "snapshot": {
+        "tools/device/src/shift/wakeTasks.ts": "96f40dd60b8524c25c8059464ac83aa10fdf46f211404521699773d08bb8d328"
+      },
+      "head": "b89a2c1af6a2b9f4c79739299b18488b519b858d",
+      "outcome": "out-of-scope",
+      "reason": "The private app that collects evidence on phones. It is in no package, and no skill speaks about it.",
+      "evidence": ["Read its README and the list of its files."]
+    },
+    "source:tools/device/src/trigger/evidenceTrigger.ts": {
+      "fingerprint": "acecf8d417fa4af03ad6e297e92a5a3de50a3e719073951ff585cad96721275a",
+      "snapshot": {
+        "tools/device/src/trigger/evidenceTrigger.ts": "4e47fed42d4e470621463f3d8b6a79687e4bfe963e753911878f51e774445011"
+      },
+      "head": "b89a2c1af6a2b9f4c79739299b18488b519b858d",
+      "outcome": "out-of-scope",
+      "reason": "The private app that collects evidence on phones. It is in no package, and no skill speaks about it.",
+      "evidence": ["Read its README and the list of its files."]
+    },
+    "source:tools/device/src/trigger/followPlan.ts": {
+      "fingerprint": "b3eff765c747986ac511061c9da54a62e0316a872ec4d3f5315c68f8354dac10",
+      "snapshot": {
+        "tools/device/src/trigger/followPlan.ts": "a652cdc6b4f25b1c1190283a900b8b0572d54d2b0b6d2ca522cbb03ed50e78b2"
+      },
+      "head": "b89a2c1af6a2b9f4c79739299b18488b519b858d",
+      "outcome": "out-of-scope",
+      "reason": "The private app that collects evidence on phones. It is in no package, and no skill speaks about it.",
+      "evidence": ["Read its README and the list of its files."]
+    },
+    "source:tools/device/src/utils/getFailure.ts": {
+      "fingerprint": "33d5207299dee652e647efb6ef5277df43bd866e52943b1632d5751d42209ee0",
+      "snapshot": {
+        "tools/device/src/utils/getFailure.ts": "5d5b40015148f9e867903fa8b04fc28dbaa22fd472f6c9a3aa0f1ff23755aaf6"
+      },
+      "head": "b89a2c1af6a2b9f4c79739299b18488b519b858d",
+      "outcome": "out-of-scope",
+      "reason": "The private app that collects evidence on phones. It is in no package, and no skill speaks about it.",
+      "evidence": ["Read its README and the list of its files."]
+    },
+    "source:tools/device/src/utils/pause.ts": {
+      "fingerprint": "4b486ca8c4ada313cf9dbbaf529c4045ec211909e7cecfab28b6044091b1de95",
+      "snapshot": {
+        "tools/device/src/utils/pause.ts": "2f7fbf19a9e724a94c5d18958e280e33a689033b40387029d03107a46258e201"
+      },
+      "head": "b89a2c1af6a2b9f4c79739299b18488b519b858d",
+      "outcome": "out-of-scope",
+      "reason": "The private app that collects evidence on phones. It is in no package, and no skill speaks about it.",
+      "evidence": ["Read its README and the list of its files."]
+    },
+    "source:tools/device/src/utils/waitUntil.ts": {
+      "fingerprint": "b11e4792583f39741b5adbab2bc22c6c9539fbfd16f33d333572d2cc8efdf100",
+      "snapshot": {
+        "tools/device/src/utils/waitUntil.ts": "a9bdc4894de946d70ece2e4e4e1cedabefe177c90a2017042c3e7a93f7825106"
+      },
+      "head": "b89a2c1af6a2b9f4c79739299b18488b519b858d",
+      "outcome": "out-of-scope",
+      "reason": "The private app that collects evidence on phones. It is in no package, and no skill speaks about it.",
+      "evidence": ["Read its README and the list of its files."]
+    },
+    "source:tools/device/tsconfig.json": {
+      "fingerprint": "6bf50a722b62353e9d7a723134d3ddd9015713779634ad8205b2debb6653ac82",
+      "snapshot": {
+        "tools/device/tsconfig.json": "589270c4f1f3d1f4ea0b3dc5e9a1d8d1a23eb4a598abefaf6273f4d3b0b7700e"
+      },
+      "head": "b89a2c1af6a2b9f4c79739299b18488b519b858d",
+      "outcome": "out-of-scope",
+      "reason": "The private app that collects evidence on phones. It is in no package, and no skill speaks about it.",
+      "evidence": ["Read its README and the list of its files."]
     }
   }
 }

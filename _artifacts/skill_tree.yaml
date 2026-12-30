@@ -9,7 +9,13 @@ skills:
     domain: jobs
     package: packages/core
     path: skills/durable-jobs/SKILL.md
-    description: "Use when an app has work that must survive a restart with @priemskiyyy/shift: declaring tasks, enqueueing jobs and handling all three answers, retries, checkpoints for long work, sending an effect that must not happen twice, one account's jobs and signing out, starting on launch, background wakes, reading a job in the UI, and testing all of it without sleeping. Not for writing a storage or scheduler adapter (write-adapter)."
+    description: "Use when an app has work that must survive a restart with
+      @priemskiyyy/shift: declaring tasks, enqueueing jobs and handling all
+      three answers, retries, checkpoints for long work, sending an effect that
+      must not happen twice, one account's jobs and signing out, starting on
+      launch, background wakes, reading a job in the UI, and testing all of it
+      without sleeping. Not for writing a storage or scheduler adapter
+      (write-adapter)."
     sources:
       - src/utils/Shift.ts
       - src/utils/task.ts
@@ -23,13 +29,22 @@ skills:
       - priemskiyyy/shift:docs/testing.md
       - priemskiyyy/shift:docs/troubleshooting.md
     requires: []
-    purpose: "Teach that a stored job is no execution and an execution is no remote effect, so an application handles every answer, writes handlers that can run again and scopes jobs to an account."
+    purpose:
+      "Teach that a stored job is no execution and an execution is no remote
+      effect: every enqueue has three answers, a handler can run again at any
+      moment and says so to the server with the effect key, and a job belongs to
+      the owner generation it was enqueued under."
   - name: write-adapter
     slug: write-adapter
     domain: adapters
     package: packages/core
     path: skills/write-adapter/SKILL.md
-    description: "Use when connecting something that the shipped packages of @priemskiyyy/shift do not cover: another SQLite driver, another storage, another background scheduler or another host runtime. Covers which contract to take, what each one has to guarantee, a commit whose answer is lost, keeping unknown unknown, and proving it with the conformance suite. Not for declaring tasks or enqueueing jobs (durable-jobs)."
+    description: "Use when connecting something that the shipped packages of
+      @priemskiyyy/shift do not cover: another SQLite driver, another storage,
+      another background scheduler or another host runtime. Covers which
+      contract to take, what each one has to guarantee, a commit whose answer is
+      lost, keeping unknown unknown, and proving it with the conformance suite.
+      Not for declaring tasks or enqueueing jobs (durable-jobs)."
     sources:
       - src/adapter.ts
       - src/types/QueueDatabase.ts
@@ -40,4 +55,7 @@ skills:
       - priemskiyyy/shift:docs/writing-an-adapter.md
     requires:
       - durable-jobs
-    purpose: "Teach adapters that supply a transaction, a connection or a fact and no rule of the queue, and how to prove them."
+    purpose:
+      "Teach adapters that supply a transaction, a connection or a fact and
+      no rule of the queue, are cold until asked, never guess, and are proven
+      with the shared suite over the real thing."
