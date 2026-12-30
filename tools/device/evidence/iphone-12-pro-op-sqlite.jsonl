@@ -1,0 +1,13 @@
+{"at":"2026-12-30T09:22:17.107Z","launch":"0502c9be","name":"launch","data":{"appState":"inactive","build":"op-sqlite only"}}
+{"at":"2026-12-30T09:22:17.107Z","launch":"0502c9be","name":"case-started","data":{"case":"op-engine-alone"}}
+{"at":"2026-12-30T09:22:17.116Z","launch":"0502c9be","name":"storage-facts","data":{"kind":"op-sqlite","facts":{"version":"3.53.4","source":"2026-07-24 19:02:57 bf7c7f30031888f4e796e429ab3978879485813aaca6f641c7b33e4e09459bcc","journal":"wal","synchronous":2}}}
+{"at":"2026-12-30T09:22:17.405Z","launch":"0502c9be","name":"note","data":{"job":"24f1042a-6475-46be-a9dd-99a76a2c33b0","label":"engine","appState":"active"}}
+{"at":"2026-12-30T09:22:17.412Z","launch":"0502c9be","name":"case-finished","data":{"case":"op-engine-alone","pass":true,"checks":[{"claim":"selects the wal journal","pass":true,"seen":"wal"},{"claim":"another connection reads the wal journal","pass":true,"seen":"wal"},{"claim":"keeps synchronous at 2","pass":true,"seen":"2"},{"claim":"names the SQLite it loaded","pass":true,"seen":"3.53.4"},{"claim":"runs a job","pass":true,"seen":"succeeded"},{"claim":"finds the finished job after the file is reopened","pass":true,"seen":"succeeded"}]}}
+{"at":"2026-12-30T09:22:17.412Z","launch":"0502c9be","name":"case-started","data":{"case":"carried-write"}}
+{"at":"2026-12-30T09:22:17.419Z","launch":"0502c9be","name":"storage-facts","data":{"kind":"carried","facts":{"version":"3.53.4","source":"2026-07-24 19:02:57 bf7c7f30031888f4e796e429ab3978879485813aaca6f641c7b33e4e09459bcc","journal":"wal","synchronous":2}}}
+{"at":"2026-12-30T09:22:17.419Z","launch":"0502c9be","name":"case-finished","data":{"case":"carried-write","pass":true,"checks":[{"claim":"stores a job with op-sqlite alone","pass":true,"seen":"accepted"}]}}
+{"at":"2026-12-30T09:22:36.999Z","launch":"388c064a","name":"launch","data":{"appState":"inactive"}}
+{"at":"2026-12-30T09:22:37.036Z","launch":"388c064a","name":"mounted","data":{"appState":"inactive"}}
+{"at":"2026-12-30T09:22:37.056Z","launch":"388c064a","name":"case-started","data":{"case":"carried-read"}}
+{"at":"2026-12-30T09:22:37.061Z","launch":"388c064a","name":"case-finished","data":{"case":"carried-read","pass":true,"checks":[{"claim":"opens a queue that op-sqlite alone created","pass":true,"seen":"opened"}]}}
+{"at":"2026-12-30T09:22:37.299Z","launch":"388c064a","name":"app-state","data":{"state":"active"}}
