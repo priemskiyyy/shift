@@ -337,15 +337,15 @@
       ]
     },
     "source:docs/verification.md": {
-      "fingerprint": "c34b44484460cf08793006542d7eca03576ddd1b7624b9aa00a15c36bd99119b",
+      "fingerprint": "033f91850f95b6ba2afb55d873fd94f02fb5435f191c431222c29a03107e0ad9",
       "snapshot": {
-        "docs/verification.md": "8048edc7bcb42b32830da04e8449310c4408fb6fbe25e7881f41bc0ed32052fc"
+        "docs/verification.md": "18d6fd206e741a1e917ffade60e0fc55cbb5697e29e61709ac1b6b5c9ad67607"
       },
-      "head": "17333ac75db839bed19eb80d40051d64221e261c",
+      "head": "23681c053f4b5798476066d5dd26cf216fd4da7d",
       "outcome": "no-change",
-      "reason": "Results of phone runs on Expo SDK 58, their journals and two version numbers. No API, option or advice of a skill changed.",
+      "reason": "One more phone run on Expo SDK 58 and its journal. No advice of a skill changed.",
       "evidence": [
-        "Changed: docs/verification.md at 17333ac75db839bed19eb80d40051d64221e261c"
+        "Changed: docs/verification.md at 23681c053f4b5798476066d5dd26cf216fd4da7d"
       ]
     },
     "source:eslint.config.js": {
@@ -1569,15 +1569,15 @@
       "evidence": ["Read its README and the list of its files."]
     },
     "source:tools/device/README.md": {
-      "fingerprint": "cbb46df3f3945732d987ffad00bd2466075a29161022f58f971223a7bd001c91",
+      "fingerprint": "8bebddf05cfbb9f1b555c7dcb76e9d46b7c71ff22d39f1c626f3fa207d3edb17",
       "snapshot": {
-        "tools/device/README.md": "e983edae3fe24aa7024b3221eec5946d4929eb55bb3b7d721bffad6a411a3556"
+        "tools/device/README.md": "b6d85fcef7787937aceddd6c39f2205ad0699345e64bf09faf05117badca5fe4"
       },
-      "head": "17333ac75db839bed19eb80d40051d64221e261c",
+      "head": "23681c053f4b5798476066d5dd26cf216fd4da7d",
       "outcome": "no-change",
-      "reason": "Results of phone runs on Expo SDK 58, their journals and two version numbers. No API, option or advice of a skill changed.",
+      "reason": "One more phone run on Expo SDK 58 and its journal. No advice of a skill changed.",
       "evidence": [
-        "Changed: tools/device/README.md at 17333ac75db839bed19eb80d40051d64221e261c"
+        "Changed: tools/device/README.md at 23681c053f4b5798476066d5dd26cf216fd4da7d"
       ]
     },
     "source:tools/device/app.json": {
@@ -2348,6 +2348,18 @@
       "reason": "Results of phone runs on Expo SDK 58, their journals and two version numbers. No API, option or advice of a skill changed.",
       "evidence": [
         "Changed: tools/device/evidence/iphone-12-pro-sdk-58.jsonl at 17333ac75db839bed19eb80d40051d64221e261c"
+      ]
+    },
+    "source:tools/device/evidence/iphone-12-pro-sdk-58-own-wake.jsonl": {
+      "fingerprint": "9927e33b752b23377f685d92428e1abb055cb82412d084c52d65a97020512a1a",
+      "snapshot": {
+        "tools/device/evidence/iphone-12-pro-sdk-58-own-wake.jsonl": "82f3789fc8232ea4fcb34f7d824618088827ae706f2e9791945e29e1c56d3d5c"
+      },
+      "head": "23681c053f4b5798476066d5dd26cf216fd4da7d",
+      "outcome": "no-change",
+      "reason": "One more phone run on Expo SDK 58 and its journal. No advice of a skill changed.",
+      "evidence": [
+        "Changed: tools/device/evidence/iphone-12-pro-sdk-58-own-wake.jsonl at 23681c053f4b5798476066d5dd26cf216fd4da7d"
       ]
     }
   }
