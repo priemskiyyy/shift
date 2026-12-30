@@ -1,5 +1,10 @@
 # Changelog
 
+## @priemskiyyy/shift-expo-sqlite 0.1.1 - 2026-12-30
+
+- It takes `expo-sqlite` of Expo SDK 58 too. That one brings SQLite 3.53.3, so the queue uses the WAL journal there. The jobs of an app on SDK 57 are kept: its file is converted when it is opened for the first time.
+- **There is no way back.** An app on Expo SDK 57 that opens the converted file gets `UNSUPPORTED_VERSION` and runs no job. Do not roll a release back from SDK 58 to 57.
+
 ## @priemskiyyy/shift-react-native 0.1.1 - 2026-12-30
 
 - It takes React Native 0.88 too, which Expo SDK 58 brings. Nothing else changes.

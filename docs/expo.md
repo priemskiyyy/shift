@@ -46,7 +46,7 @@ export const jobs = new Shift({
 jobs.background.define();
 ```
 
-Install Shift's packages next to the SDK versions pinned in `compatibility.json`: Expo 57.0.23, React Native 0.86.3, `expo-sqlite` 57.0.3, `expo-background-task` 57.0.21, `expo-task-manager` 57.0.23, NetInfo 12.0.1. Each adapter declares the matching SDK range as a peer dependency. Expo SDK 58 is not supported yet: its `expo-sqlite` bundles SQLite 3.53.3, so the engine would select WAL there, a path with no device evidence on `expo-sqlite`. Use a development build or a production-like device build. Expo Go is not the acceptance environment for background execution.
+Install Shift's packages next to the SDK versions pinned in `compatibility.json`: Expo 57.0.23, React Native 0.86.3, `expo-sqlite` 57.0.3, `expo-background-task` 57.0.21, `expo-task-manager` 57.0.23, NetInfo 12.0.1. Each adapter declares the matching SDK range as a peer dependency. On Expo SDK 58 you can use `@priemskiyyy/shift-react-native` and `@priemskiyyy/shift-expo-sqlite` from 0.1.1. The first start on 58 converts the database to WAL, and an app on 57 refuses it afterwards. `@priemskiyyy/shift-expo-background-task` does not support SDK 58 yet. Use a development build or a production-like device build. Expo Go is not the acceptance environment for background execution.
 
 ## The entry module
 
