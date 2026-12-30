@@ -3,9 +3,9 @@
   "baseline": "8e60e29d9b5e5dacaaf535ac1c81532004b3d7d2",
   "items": {
     "skill:packages/core/skills/durable-jobs/SKILL.md": {
-      "fingerprint": "b11617e8e303705a08fb2f7a68f5163b47b593e7e6f5dc40841fee6c47e42d71",
+      "fingerprint": "f14f04c3cdb7f183f11b322f2dd36915b8cb2bad90ecb32a7b3748b7596585e5",
       "snapshot": {
-        "docs/expo.md": "cf9d7e9d7f296efac326b9b62973b5827ab4f355bab368d3d0d8e7322b6a162b",
+        "docs/expo.md": "897b815e43f70056e3a2bc658b5a585d5993535a619d5b161fe47eb876a7baa9",
         "docs/lifecycle.md": "e4e9b41d03b0bb6ca734dc8abe67080ba8a66439f303c4266b75f3c3ee3ae3fc",
         "docs/ownership.md": "7dfe1ef520835723ff87313a890b1297c72123e56e4d28b2b9ea04a79a83139a",
         "docs/tasks.md": "aef76d9c6818163cdeea124e841ed439cb3b7423ef4874936a15bb107157cb59",
@@ -19,11 +19,11 @@
         "packages/core/src/utils/internal/owners/OwnerHandle.ts": "ac6699aebf9d72ef78a4963bfecddde5ed9609e4d3855a4ad3b3791ce69d6ff5",
         "packages/core/src/utils/task.ts": "86acc3a1031dde372c1928366fa31ac07f9b829481e0b6f82f9f8b22bbfa2556"
       },
-      "head": "f8c254cc1b4c7d5accf65f9674eea82671d0bb30",
+      "head": "baf7f077023ca80cc9c3ac6a14ffd013823c2f49",
       "outcome": "no-change",
-      "reason": "Only versions, ranges and runs on phones; what the skills teach is the same.",
+      "reason": "The skills name no SDK version of Expo; how a queue is set up is the same.",
       "evidence": [
-        "Changed: packages/core/skills/durable-jobs/SKILL.md at f8c254cc1b4c7d5accf65f9674eea82671d0bb30"
+        "Changed: docs/expo.md at baf7f077023ca80cc9c3ac6a14ffd013823c2f49"
       ]
     },
     "skill:packages/core/skills/write-adapter/SKILL.md": {
@@ -46,12 +46,12 @@
       ]
     },
     "planning:_artifacts": {
-      "fingerprint": "c165834b9d00fb2426cb92b8014a4477aeca8639a23a1c75c672685ba5655f2c",
+      "fingerprint": "91c90256f2bc1d00d0bd90e43a0ceeb479e3aa69f2576bee8a85e9ad59e89a0f",
       "snapshot": {
         "_artifacts/domain_map.yaml": "cc5f632565774f80176e3b4614e5f05d54d49a247690ae8973dffa5c749f6f48",
         "_artifacts/skill_spec.md": "b1c7de5b39ee0796ae786bd90f9f696541a977c8ce37f6bc37242b316d4a1f76",
         "_artifacts/skill_tree.yaml": "0f2ad6ffc1309e3b79f324320db24b130ed9ecee9b17a2fb196079cd09009522",
-        "docs/expo.md": "cf9d7e9d7f296efac326b9b62973b5827ab4f355bab368d3d0d8e7322b6a162b",
+        "docs/expo.md": "897b815e43f70056e3a2bc658b5a585d5993535a619d5b161fe47eb876a7baa9",
         "docs/lifecycle.md": "e4e9b41d03b0bb6ca734dc8abe67080ba8a66439f303c4266b75f3c3ee3ae3fc",
         "docs/ownership.md": "7dfe1ef520835723ff87313a890b1297c72123e56e4d28b2b9ea04a79a83139a",
         "docs/tasks.md": "aef76d9c6818163cdeea124e841ed439cb3b7423ef4874936a15bb107157cb59",
@@ -73,11 +73,11 @@
         "packages/core/src/utils/internal/owners/OwnerHandle.ts": "ac6699aebf9d72ef78a4963bfecddde5ed9609e4d3855a4ad3b3791ce69d6ff5",
         "packages/core/src/utils/task.ts": "86acc3a1031dde372c1928366fa31ac07f9b829481e0b6f82f9f8b22bbfa2556"
       },
-      "head": "f8c254cc1b4c7d5accf65f9674eea82671d0bb30",
+      "head": "baf7f077023ca80cc9c3ac6a14ffd013823c2f49",
       "outcome": "no-change",
-      "reason": "Only versions, ranges and runs on phones; what the skills teach is the same.",
+      "reason": "The skills name no SDK version of Expo; how a queue is set up is the same.",
       "evidence": [
-        "Changed: packages/core/skills/durable-jobs/SKILL.md, packages/core/skills/write-adapter/SKILL.md at f8c254cc1b4c7d5accf65f9674eea82671d0bb30"
+        "Changed: docs/expo.md at baf7f077023ca80cc9c3ac6a14ffd013823c2f49"
       ]
     },
     "source:packages/adapters/sqlite/src/processChild.fixture.mjs": {
@@ -105,15 +105,15 @@
       ]
     },
     "source:CHANGELOG.md": {
-      "fingerprint": "af691c15f17acc1a5bbc72b23dcae2745e30384c6ac0517872f8b24508ebde8b",
+      "fingerprint": "6997e73eabad9049777f9a1078b37c771b21470cffcbe3d1c2d801ee6faa40b7",
       "snapshot": {
-        "CHANGELOG.md": "f6c7898480fb82a042d8ee350095d2f2a6b3790fe36076c9a49d2bd043d9f3ab"
+        "CHANGELOG.md": "9c6ade9b153ee8c2acb15e341d0acbd6b70367d7c2da49f0c282431bd21289e3"
       },
-      "head": "f8c254cc1b4c7d5accf65f9674eea82671d0bb30",
+      "head": "baf7f077023ca80cc9c3ac6a14ffd013823c2f49",
       "outcome": "no-change",
-      "reason": "Only versions, ranges and runs on phones; what the skills teach is the same.",
+      "reason": "The skills name no SDK version of Expo; how a queue is set up is the same.",
       "evidence": [
-        "Changed: CHANGELOG.md at f8c254cc1b4c7d5accf65f9674eea82671d0bb30"
+        "Changed: CHANGELOG.md at baf7f077023ca80cc9c3ac6a14ffd013823c2f49"
       ]
     },
     "source:packages/core/src/laws/Race.fixture.ts": {
@@ -323,25 +323,27 @@
       "evidence": ["Read as the difference from 8e60e29 to b89a2c1."]
     },
     "source:docs/storage.md": {
-      "fingerprint": "9335a981a1d13cbd0215f58d6f8ee2848f4ac3f1b4c9e78eb648db55a0870c46",
+      "fingerprint": "2d30120780ad29b327da53fb3bd3b8829dcadfa07b946221c44d93c5fe83e4ea",
       "snapshot": {
-        "docs/storage.md": "6727a315ef2f79737dc1decc1f1e431394f77deb2b90052cf859c999b41db442"
+        "docs/storage.md": "101d9f0a5e73febda8935dd329c61a7f14a4e486ec2a829504f13f981c2e01f9"
       },
-      "head": "b89a2c1af6a2b9f4c79739299b18488b519b858d",
+      "head": "baf7f077023ca80cc9c3ac6a14ffd013823c2f49",
       "outcome": "no-change",
-      "reason": "A page that no skill names as its source. It says the network from Reach and durations as texts, as the skills do.",
-      "evidence": ["Read as the difference from 8e60e29 to b89a2c1."]
+      "reason": "The skills name no SDK version of Expo; how a queue is set up is the same.",
+      "evidence": [
+        "Changed: docs/storage.md at baf7f077023ca80cc9c3ac6a14ffd013823c2f49"
+      ]
     },
     "source:docs/verification.md": {
-      "fingerprint": "c7d61a77a042de691168abcf7b20a820e24f24fcdc3d0387362bc4b16b62fc20",
+      "fingerprint": "ab8193ae2671fca65e91c781f6873fbfc5d892ca85812f83b69530bf990e7c3c",
       "snapshot": {
-        "docs/verification.md": "57412e513db707bf10ffb6dbe130bc55c0e146e0f8c6bbbe608bf6f4c6defa61"
+        "docs/verification.md": "48b1931b7ff50f16972803a1d6595c3acf138d64b524839e2e8f9c8668d84db5"
       },
-      "head": "f8c254cc1b4c7d5accf65f9674eea82671d0bb30",
+      "head": "baf7f077023ca80cc9c3ac6a14ffd013823c2f49",
       "outcome": "no-change",
-      "reason": "Only versions, ranges and runs on phones; what the skills teach is the same.",
+      "reason": "The skills name no SDK version of Expo; how a queue is set up is the same.",
       "evidence": [
-        "Changed: docs/verification.md at f8c254cc1b4c7d5accf65f9674eea82671d0bb30"
+        "Changed: docs/verification.md at baf7f077023ca80cc9c3ac6a14ffd013823c2f49"
       ]
     },
     "source:eslint.config.js": {
@@ -467,25 +469,27 @@
       ]
     },
     "source:packages/adapters/expo-sqlite/README.md": {
-      "fingerprint": "26c6de244e1dee6de72fbbc76a47ca5a6d92763b4c0280b396bbe41439b5b4cb",
+      "fingerprint": "4b1c929180b479ba87e4300e673dfbf070e9928ee768c9e64fd77a697a21055d",
       "snapshot": {
-        "packages/adapters/expo-sqlite/README.md": "c4a7235f1d310732cb3bca4698a37ab7bae80b71651f55486569bf0709c52643"
+        "packages/adapters/expo-sqlite/README.md": "e71c2a2c87f513469dcdc4566b332ceb8f61c9d8cccdc6739daa7281a92f5dd3"
       },
-      "head": "b89a2c1af6a2b9f4c79739299b18488b519b858d",
+      "head": "baf7f077023ca80cc9c3ac6a14ffd013823c2f49",
       "outcome": "no-change",
-      "reason": "It says for people what changed: the network from Reach, durations as texts, two phones. The skills say the same or do not speak about it.",
-      "evidence": ["Read as the difference from 8e60e29 to b89a2c1."]
+      "reason": "The skills name no SDK version of Expo; how a queue is set up is the same.",
+      "evidence": [
+        "Changed: packages/adapters/expo-sqlite/README.md at baf7f077023ca80cc9c3ac6a14ffd013823c2f49"
+      ]
     },
     "source:packages/adapters/expo-sqlite/src/fakeExpoSqlite.fixture.ts": {
-      "fingerprint": "713000a668692108541fb60fc9b8dce29c3a7368d78b17189cb727fefad843b8",
+      "fingerprint": "56d48cd146edd5fd1af054b368c9cf29ab9d345e2f5342a3d2f91277b0712b8a",
       "snapshot": {
-        "packages/adapters/expo-sqlite/src/fakeExpoSqlite.fixture.ts": "4f39012570378ec04996b53bfa9ece9c1c95905cd12c87f89da582c3d9fdebce"
+        "packages/adapters/expo-sqlite/src/fakeExpoSqlite.fixture.ts": "f935d080714a857b0480580ece465fe0451874e6d8168cb3ae42e0bee1d2b24a"
       },
-      "head": "b89a2c1af6a2b9f4c79739299b18488b519b858d",
+      "head": "baf7f077023ca80cc9c3ac6a14ffd013823c2f49",
       "outcome": "no-change",
-      "reason": "Tests that write durations as texts, take the network from Reach or hold a fix. The skills say nothing against what they expect.",
+      "reason": "The skills name no SDK version of Expo; how a queue is set up is the same.",
       "evidence": [
-        "Read the names of the tests that came and went, and what changed besides the form of a duration."
+        "Changed: packages/adapters/expo-sqlite/src/fakeExpoSqlite.fixture.ts at baf7f077023ca80cc9c3ac6a14ffd013823c2f49"
       ]
     },
     "source:packages/adapters/netinfo/LICENSE": {
@@ -2157,6 +2161,18 @@
       "outcome": "out-of-scope",
       "reason": "The private app that collects evidence on phones. It is in no package, and no skill speaks about it.",
       "evidence": ["Its README and the lines of the journal were read."]
+    },
+    "source:packages/adapters/expo-sqlite/src/conformance.test.ts": {
+      "fingerprint": "fba10a0f9a0702261c4073cbc692f75e8c56a49f46b72caf6933c5f57608762e",
+      "snapshot": {
+        "packages/adapters/expo-sqlite/src/conformance.test.ts": "041b6d71c80f90bd88341b28bc56c5ad6dd0973492f03f5500da1b840e3a3aa9"
+      },
+      "head": "baf7f077023ca80cc9c3ac6a14ffd013823c2f49",
+      "outcome": "no-change",
+      "reason": "The skills name no SDK version of Expo; how a queue is set up is the same.",
+      "evidence": [
+        "Changed: packages/adapters/expo-sqlite/src/conformance.test.ts at baf7f077023ca80cc9c3ac6a14ffd013823c2f49"
+      ]
     }
   }
 }
