@@ -15,6 +15,7 @@ sources:
   - src/utils/internal/owners/OwnerHandle.ts
   - priemskiyyy/shift:docs/tasks.md
   - priemskiyyy/shift:docs/lifecycle.md
+  - priemskiyyy/shift:docs/expo.md
   - priemskiyyy/shift:docs/ownership.md
   - priemskiyyy/shift:docs/testing.md
   - priemskiyyy/shift:docs/troubleshooting.md
@@ -191,6 +192,7 @@ export const syncPages = task({
 
 - A lease protects the queue and not your server. After a crash the handler runs again although its request arrived, which only the server can notice, by `context.effect.key`. Several calls in one handler each take `context.effect.derive(["step", 1])`.
 - Pass `context.signal` to every request. It aborts when the app leaves the foreground, at the timeout, at a cancellation and when the owner signs out.
+- Never let a handler that a wake may run wait for a timer, and keep it short. On some Android phones no timer fires while the app is hidden: not your `setTimeout`, and not the `timeout` of the task. The wake then hangs until Android ends it. Wait for native calls such as `fetch`.
 
 ### Accounts
 

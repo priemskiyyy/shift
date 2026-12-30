@@ -3,14 +3,15 @@
   "baseline": "8e60e29d9b5e5dacaaf535ac1c81532004b3d7d2",
   "items": {
     "skill:packages/core/skills/durable-jobs/SKILL.md": {
-      "fingerprint": "8b4668cef234abf98f3a98843007391054192d47d09ff8987c5cbd7785ea1318",
+      "fingerprint": "797a2d7621e3fd5446327088a1b0dd65f2a7d4749422154add317df542b1a8cc",
       "snapshot": {
+        "docs/expo.md": "cf9d7e9d7f296efac326b9b62973b5827ab4f355bab368d3d0d8e7322b6a162b",
         "docs/lifecycle.md": "e4e9b41d03b0bb6ca734dc8abe67080ba8a66439f303c4266b75f3c3ee3ae3fc",
         "docs/ownership.md": "7dfe1ef520835723ff87313a890b1297c72123e56e4d28b2b9ea04a79a83139a",
         "docs/tasks.md": "aef76d9c6818163cdeea124e841ed439cb3b7423ef4874936a15bb107157cb59",
         "docs/testing.md": "e69c37c6454264094e94ea3ca96e9e6cc02837609bd45789e4010b42a2f7d854",
         "docs/troubleshooting.md": "f81e8bb0069ca5a04d2fbdc089a7c8e383b7fe727b5c653b6b507f70c1ef8467",
-        "packages/core/skills/durable-jobs/SKILL.md": "d32c35cffffd47c35a8680b3a9975506fad6c62d6643fcb38fa7cc1ed396003f",
+        "packages/core/skills/durable-jobs/SKILL.md": "3e995b5dfe29a9665f2dc6c74cc76b2843619f84652502d42846baf54f0a0899",
         "packages/core/src/types/EnqueueResult.ts": "f7579aaafdfcbbf2b7da32ad35ae930883ea7b47ac11352e067711552a90da60",
         "packages/core/src/types/SubmissionOptions.ts": "3fb482c242fd5d635252ebb7ab63a1a97743930ec899a84b7a80c0ab40f0553a",
         "packages/core/src/types/TaskContext.ts": "0a112c87fd1f71fdf56865b447ecc112c6187cbce5800847188fae2b0b6b1a4a",
@@ -18,10 +19,12 @@
         "packages/core/src/utils/internal/owners/OwnerHandle.ts": "ac6699aebf9d72ef78a4963bfecddde5ed9609e4d3855a4ad3b3791ce69d6ff5",
         "packages/core/src/utils/task.ts": "86acc3a1031dde372c1928366fa31ac07f9b829481e0b6f82f9f8b22bbfa2556"
       },
-      "head": "b89a2c1af6a2b9f4c79739299b18488b519b858d",
+      "head": "de6d7e63304badcb4489e1e081945f8638f09e1c",
       "outcome": "updated",
-      "reason": "The skill writes a duration as a text: the timeout, the retry hint and timing.delay. It teaches no network constraint, so it says nothing about Reach. docs/expo.md says since then that a handler must not wait for a timer in a wake, because some Android phones fire none in a hidden app. No example of the skill does, and the skill does not say it either.",
-      "evidence": ["Read as the difference from 8e60e29 to b89a2c1."]
+      "reason": "It says that a handler must not wait for a timer in a wake, as docs/expo.md does. That page is one of its sources now.",
+      "evidence": [
+        "Read docs/expo.md from \"The BackgroundTask scheduler\" on, and the change itself."
+      ]
     },
     "skill:packages/core/skills/write-adapter/SKILL.md": {
       "fingerprint": "75993437ee149a2f242d787e0ccaa8a4cdb7c562cbf2a560094aae350702cac4",
@@ -41,18 +44,19 @@
       "evidence": ["Read as the difference from 8e60e29 to b89a2c1."]
     },
     "planning:_artifacts": {
-      "fingerprint": "45b529a1a41da62e39ce6a8d1fbfc259fe424a9056ef6d98de9d741f49316631",
+      "fingerprint": "7d1794e84ae8fd811dcaa8b7b3999115df75b51ecb486e4512c6337cd4aed212",
       "snapshot": {
         "_artifacts/domain_map.yaml": "cc5f632565774f80176e3b4614e5f05d54d49a247690ae8973dffa5c749f6f48",
         "_artifacts/skill_spec.md": "b1c7de5b39ee0796ae786bd90f9f696541a977c8ce37f6bc37242b316d4a1f76",
-        "_artifacts/skill_tree.yaml": "9b91242d9b4ea075f990b99ff236979ae9a183ea527c4a89cb5a8ece3d503ea3",
+        "_artifacts/skill_tree.yaml": "0f2ad6ffc1309e3b79f324320db24b130ed9ecee9b17a2fb196079cd09009522",
+        "docs/expo.md": "cf9d7e9d7f296efac326b9b62973b5827ab4f355bab368d3d0d8e7322b6a162b",
         "docs/lifecycle.md": "e4e9b41d03b0bb6ca734dc8abe67080ba8a66439f303c4266b75f3c3ee3ae3fc",
         "docs/ownership.md": "7dfe1ef520835723ff87313a890b1297c72123e56e4d28b2b9ea04a79a83139a",
         "docs/tasks.md": "aef76d9c6818163cdeea124e841ed439cb3b7423ef4874936a15bb107157cb59",
         "docs/testing.md": "e69c37c6454264094e94ea3ca96e9e6cc02837609bd45789e4010b42a2f7d854",
         "docs/troubleshooting.md": "f81e8bb0069ca5a04d2fbdc089a7c8e383b7fe727b5c653b6b507f70c1ef8467",
         "docs/writing-an-adapter.md": "c6100c7b1152069b58ba62156ffafb8da89d6cc4a87602972ef806241062134c",
-        "packages/core/skills/durable-jobs/SKILL.md": "d32c35cffffd47c35a8680b3a9975506fad6c62d6643fcb38fa7cc1ed396003f",
+        "packages/core/skills/durable-jobs/SKILL.md": "3e995b5dfe29a9665f2dc6c74cc76b2843619f84652502d42846baf54f0a0899",
         "packages/core/skills/write-adapter/SKILL.md": "10b67dd315950a18f586f19b848973234bbc7dd6a98267f46f6acbc087c2dd85",
         "packages/core/src/adapter.ts": "3b519f11a6ccb348885d22daf8a033fd3d7a8fe6803791806730a1245cabf38b",
         "packages/core/src/testing/testQueueAdapter.ts": "0282c266e0e5171b8e7e6c95d702ed60e4e22720e4f0dafa28eac6bf9e56d1fb",
@@ -67,10 +71,12 @@
         "packages/core/src/utils/internal/owners/OwnerHandle.ts": "ac6699aebf9d72ef78a4963bfecddde5ed9609e4d3855a4ad3b3791ce69d6ff5",
         "packages/core/src/utils/task.ts": "86acc3a1031dde372c1928366fa31ac07f9b829481e0b6f82f9f8b22bbfa2556"
       },
-      "head": "b89a2c1af6a2b9f4c79739299b18488b519b858d",
+      "head": "de6d7e63304badcb4489e1e081945f8638f09e1c",
       "outcome": "updated",
-      "reason": "The map has no network provider, suite or mistake any more. The purposes in skill_tree.yaml were older than those of the skills, and `intent maintainer sync` took them over.",
-      "evidence": ["Read as the difference from 8e60e29 to b89a2c1."]
+      "reason": "docs/expo.md is a source of durable-jobs, and `intent maintainer sync` wrote it down. The map of tasks and mistakes is the same.",
+      "evidence": [
+        "Read docs/expo.md from \"The BackgroundTask scheduler\" on, and the change itself."
+      ]
     },
     "source:packages/adapters/sqlite/src/processChild.fixture.mjs": {
       "fingerprint": "7c536a2913e99e2bc97fb844eda9dc4eabe661563dbdd782a235c6dea44ef995",
@@ -97,14 +103,16 @@
       ]
     },
     "source:CHANGELOG.md": {
-      "fingerprint": "2c920c4353914ce6d5de587ce18bfe1d4e58b18eef2c7f29f82fb32fdf614fe9",
+      "fingerprint": "d1124f349af9e1c92281fd035aa813d891cba301940cfed3e640889f8f87f827",
       "snapshot": {
-        "CHANGELOG.md": "49bf01c219d3f01c16763fa4a81e0600022d1f3e7b61b2e891ce4751ba98da99"
+        "CHANGELOG.md": "f595431f74a4c843e0057e560b0d4b5097dc4565b2517376327b50415e0f0a33"
       },
-      "head": "b89a2c1af6a2b9f4c79739299b18488b519b858d",
-      "outcome": "no-change",
-      "reason": "It says for people what changed: the network from Reach, durations as texts, two phones. The skills say the same or do not speak about it.",
-      "evidence": ["Read as the difference from 8e60e29 to b89a2c1."]
+      "head": "de6d7e63304badcb4489e1e081945f8638f09e1c",
+      "outcome": "updated",
+      "reason": "It names the new sentence of durable-jobs.",
+      "evidence": [
+        "Read docs/expo.md from \"The BackgroundTask scheduler\" on, and the change itself."
+      ]
     },
     "source:packages/core/src/laws/Race.fixture.ts": {
       "fingerprint": "7eb0e83a7c6fe56b4c4bccbc82b6c24962827a590a6cb976e7f8dd4fcb626261",

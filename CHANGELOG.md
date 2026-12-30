@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- The skill `durable-jobs` in `@priemskiyyy/shift` says that a handler must not wait for a timer in a wake. On some Android phones none fires while the app is hidden, and the wake hangs until Android ends it. Only [the docs](docs/expo.md#the-backgroundtask-scheduler) said so before.
+
 ## @priemskiyyy/shift 0.1.0-rc.2 - 2026-12-30
 
 - **Security:** the oldest `zod` that Shift accepts is now 4.6.6, before it was 4.1.12. Below 4.6.6, a list schema with a maximum checks every element first and keeps an issue for each bad one, so one oversized list can use up the memory ([GHSA-mrhx-c7xc-m3w5](https://github.com/advisories/GHSA-mrhx-c7xc-m3w5), high). Shift itself could not be reached this way, because none of its own schemas is a list with a maximum. Its lists without one are the parts of a key and the states of a query. They come from your code or from the database of the queue, and the new zod reads them as before. Your own schemas can be affected, such as the `input` of a task: they run on the zod that your app installs, so update that one too.

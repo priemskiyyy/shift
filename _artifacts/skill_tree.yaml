@@ -25,6 +25,7 @@ skills:
       - src/utils/internal/owners/OwnerHandle.ts
       - priemskiyyy/shift:docs/tasks.md
       - priemskiyyy/shift:docs/lifecycle.md
+      - priemskiyyy/shift:docs/expo.md
       - priemskiyyy/shift:docs/ownership.md
       - priemskiyyy/shift:docs/testing.md
       - priemskiyyy/shift:docs/troubleshooting.md
