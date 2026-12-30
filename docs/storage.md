@@ -52,8 +52,9 @@ Both device adapters are thin mappings over one engine, `@priemskiyyy/shift-sqli
 | `@priemskiyyy/shift-expo-sqlite` | `expo-sqlite` 57               | 3.50.3                           | `delete`                   |
 | `@priemskiyyy/shift-expo-sqlite` | `expo-sqlite` 58               | 3.53.3                           | `wal`                      |
 | `@priemskiyyy/shift-op-sqlite`   | `@op-engineering/op-sqlite` 18 | 3.53.4                           | `wal`                      |
+| `@priemskiyyy/shift-op-sqlite`   | `@op-engineering/op-sqlite` 19 | 3.55.0                           | `wal`                      |
 
-The versions are read from the vendored sources of expo-sqlite 57.0.3 and 58.0.20, and of op-sqlite 18.2.5. An iPhone and an Android phone loaded exactly these: see [verification](verification.md#on-real-phones).
+The versions are read from the vendored sources of expo-sqlite 57.0.3 and 58.0.20, and of op-sqlite 18.2.5 and 19.1.1. An iPhone and an Android phone loaded exactly these: see [verification](verification.md#on-real-phones).
 
 ```ts
 import * as OPSQLite from "@op-engineering/op-sqlite";
