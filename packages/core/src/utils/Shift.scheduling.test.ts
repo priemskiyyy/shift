@@ -145,16 +145,18 @@ test("a native opportunity that is cut off reports after its interruption is sto
   await jobs.background.enable();
   await jobs.task("upload").enqueue();
 
+  const delivered: Promise<void>[] = [];
+
   const wake = async () => {
     const controller = runtime.createAbortController();
     let report: RunReport | null = null;
 
+    const deliver = async () => {
+      report = await scheduler.controls.deliver({ signal: controller.signal });
+    };
+
     hold();
-    scheduler.controls
-      .deliver({ signal: controller.signal })
-      .then((delivered) => {
-        report = delivered;
-      });
+    delivered.push(deliver());
     await runtime.flush();
     controller.abort();
     await runtime.flush();
@@ -178,5 +180,6 @@ test("a native opportunity that is cut off reports after its interruption is sto
   await runtime.advance(1);
   expect(second()).toMatchObject({ started: 1, interrupted: 0 });
   release();
+  await Promise.all(delivered);
   await jobs.dispose();
 });
