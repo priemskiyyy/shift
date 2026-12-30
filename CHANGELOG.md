@@ -1,6 +1,6 @@
 # Changelog
 
-## @priemskiyyy/shift-react-native - Unreleased
+## @priemskiyyy/shift-react-native 0.1.1 - 2026-12-30
 
 - It takes React Native 0.88 too, which Expo SDK 58 brings. Nothing else changes.
 
