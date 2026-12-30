@@ -278,7 +278,7 @@ test("a wake in a hidden app runs every job and ends, though no timer fires", as
 
     await passTurns(200);
     expect(ran).toBe(3);
-    expect(await Promise.race([wake, null])).toMatchObject({
+    expect(await Promise.race([wake, Promise.resolve(null)])).toMatchObject({
       succeeded: 3,
       remaining: 0,
     });

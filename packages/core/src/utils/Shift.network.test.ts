@@ -288,7 +288,8 @@ test("a wrapper of the application says what is enough for it", async () => {
   });
 
   const { jobs, ran } = createGated({
-    ...network,
+    start: () => network.start(),
+    refresh: () => network.refresh(),
     state: {
       subscribe: network.state.subscribe,
       get: () => {
