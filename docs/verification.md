@@ -141,12 +141,12 @@ Later that day `shift-react-native` 0.1.1 ran on both phones with React Native 0
 - **A suspended app on iOS.** With the trigger set to 3 seconds iOS suspended the app before it, within about a second of the launch. The next process took the two jobs over after their lease.
 - **Wakes on Android.** The operating system began three by itself, about 15 minutes apart, each in a new process after `am kill`. Two of them ran a plain job and a gated one, the third had none due, and each callback ended in less than 0.6 seconds. A wake that was forced over adb while the app was hidden ran both jobs too.
 - **The soft budget on Android.** In a process that a wake had started, the interruption was stored after 19 seconds, and then the callback ended. With the app open and hidden the timers stopped about five seconds after it was hidden, as on SDK 57, and the budget with them. The callback ended 8 milliseconds after the app was opened again.
-- **No wake from iOS itself.** The phone held the request, but iOS began no wake in the 51 minutes in which it was looked for. The native code that asks for one is the same in `expo-background-task` 57.0.21 and 58.0.16.
+- **A wake on iOS.** iOS began one by itself at 17:40 UTC, 20 minutes after the app was hidden, in the process that was still there. Three plain jobs and three gated ones ran once each, and the callback ended after 0.3 seconds. Before that the app was hidden for 51 minutes, and iOS began none.
 
 ## What was never run
 
 - No other phone, and no other version of iOS or Android.
-- An update from Expo SDK 57 to 58 with `shift-expo-background-task` in the app, and a wake or an expiration that iOS begins by itself on SDK 58.
+- An update from Expo SDK 57 to 58 with `shift-expo-background-task` in the app, and an expiration that iOS begins by itself.
 - With the network from Reach: a wake without a network on the iPhone, and `internet: "reported"` on either phone.
 - Battery behavior and memory use are not measured. How often a system wakes an app was counted in one night and one morning on one iPhone, and that promises nothing for another day or phone.
 
