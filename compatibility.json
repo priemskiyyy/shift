@@ -15,7 +15,7 @@
     "netInfo": "12.0.1",
     "reach": "0.1.0",
     "react": "19.2.3",
-    "opSqlite": "18.2.5"
+    "opSqlite": "19.1.1"
   },
   "native": [
     {
@@ -90,10 +90,10 @@
     {
       "id": "device-op-sqlite-engine",
       "status": "verified",
-      "artifact": "tools/device/evidence/iphone-12-pro-op-sqlite.jsonl and tools/device/evidence/galaxy-a14-evening.jsonl",
+      "artifact": "tools/device/evidence/iphone-12-pro-op-sqlite-19.jsonl and tools/device/evidence/galaxy-a14-op-sqlite-19.jsonl",
       "device": "iPhone 12 Pro and Samsung Galaxy A14",
       "os": "iOS 18.3 and Android 15",
-      "date": "2026-12-30 and 2026-12-29"
+      "date": "2026-12-30"
     },
     {
       "id": "restore-binding",
