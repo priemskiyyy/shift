@@ -116,7 +116,7 @@ npx expo install @react-native-community/netinfo
 pnpm add @priemskiyyy/reach @priemskiyyy/reach-netinfo
 ```
 
-`network` takes a `Reach` from [`@priemskiyyy/reach`](https://priemskiyyy.github.io/reach/): the one that your application has already, or one for Shift alone. Shift starts it by itself, for each opportunity with a gated job and for as long as `start()` is in effect. So a wake reads the network before any component is mounted, and also when your application never called `start()` on the Reach. Shift releases what it started and never disposes the Reach.
+`network` takes a `Reach` from [`@priemskiyyy/reach`](https://priemskiyyy.github.io/reach/): the one that your application has already, or one for Shift alone. Shift starts it by itself, for each opportunity with a gated job and for as long as `start()` is in effect. So a wake reads the network before any component is mounted, and also when your application never called `start()` on the Reach. Shift releases what it started and never disposes the Reach. Without TypeScript, the object with `read` and `subscribe` of 0.1.0-rc.1 is taken without an error, and a job that needs the network then never runs.
 
 | Reach says                                                  | A task that needs `online` | A task that needs `unmetered` |
 | ----------------------------------------------------------- | -------------------------- | ----------------------------- |
