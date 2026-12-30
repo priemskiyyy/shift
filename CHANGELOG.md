@@ -1,5 +1,9 @@
 # Changelog
 
+## @priemskiyyy/shift-op-sqlite 0.1.1 - 2026-12-30
+
+- It takes `@op-engineering/op-sqlite` 19 too. That one brings SQLite 3.55.0, and the queue keeps the WAL journal there. With 18 nothing changes.
+
 ## @priemskiyyy/shift-expo-background-task 0.1.1 - 2026-12-30
 
 - It takes Expo SDK 58 too: `expo-background-task` from 58.0.16 and `expo-task-manager` from 58.0.14. On SDK 57 nothing changes.
