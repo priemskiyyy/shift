@@ -122,7 +122,7 @@ Rows hold text, numbers and `null` only (`SqliteValue`). `opSqlite` is the secon
 A `SchedulerAdapter` has a `kind`, a `signature` string and `define(host)`. `define` installs the module-scope callback and returns `{ inspect, reconcile, dispose }`:
 
 - `define` never registers anything and never delivers work.
-- The callback hands the opportunity to `host.handle({ id, source: "native", signal, budget })` and returns its `RunReport` to the OS in the provider's own terms. Report failures through `host.diagnostic(code)`.
+- The callback hands the opportunity to `host.handle({ id, source: "native", signal, budget })` and returns its `RunReport` to the OS in the provider's own terms. When you abort `signal`, `handle` answers after the interruption is stored, or after two seconds, so do not end the native callback before it does. Report failures through `host.diagnostic(code)`.
 - `inspect()` observes the provider and writes nothing. `reconcile(intent)` registers or unregisters so the provider matches the stored `SchedulerIntent`, then inspects again.
 - `signature` identifies the registration options. Shift refuses to service a callback whose stored intent was made with a different signature, until `refresh()` has taken over the new one.
 - Observations are accurate: `registered: "unknown"` when the provider cannot say, `interval: null` when it does not report one, and `expiration: "native"` only when the provider really reports expiry.
