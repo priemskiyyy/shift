@@ -8,7 +8,7 @@ export const getTaskObservation = async (
   binding: TaskBinding,
   host: SchedulerHost,
 ): Promise<SchedulerObservation> => {
-  const { sdk, taskManager, id } = binding;
+  const { sdk, taskManager, id, owned } = binding;
 
   if (!(await taskManager.isAvailableAsync())) {
     return {
@@ -16,7 +16,7 @@ export const getTaskObservation = async (
       registered: "unknown",
       interval: null,
       inspected: host.runtime.now(),
-      expiration: "soft-only",
+      expiration: owned.expiration,
       issues: ["TASK_MANAGER_UNAVAILABLE"],
     };
   }
@@ -41,7 +41,7 @@ export const getTaskObservation = async (
         ? null
         : options.minimumInterval * EXPO_BACKGROUND_TASK.minute,
     inspected: host.runtime.now(),
-    expiration: "soft-only",
+    expiration: owned.expiration,
     issues: [],
   };
 };

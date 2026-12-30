@@ -6,6 +6,7 @@ import type { ExpoBackgroundTaskOptions } from "src/types/ExpoBackgroundTaskOpti
 import type { TaskBinding } from "src/types/internal/TaskBinding";
 import { EXPO_BACKGROUND_TASK } from "src/utils/constants/expoBackgroundTask";
 import { createTaskCallback } from "src/utils/createTaskCallback";
+import { getExpiration } from "src/utils/getExpiration";
 import { getOwnedHosts } from "src/utils/getOwnedHosts";
 import { getTaskObservation } from "src/utils/getTaskObservation";
 import { reconcileTask } from "src/utils/reconcileTask";
@@ -50,13 +51,6 @@ export const expoBackgroundTask = (
   const minutes = Math.ceil(interval / EXPO_BACKGROUND_TASK.minute);
   const signature = JSON.stringify({ registration: registration.id, minutes });
 
-  const binding: TaskBinding = {
-    sdk,
-    taskManager,
-    id: registration.id,
-    minutes,
-  };
-
   return {
     kind: EXPO_BACKGROUND_TASK.kind,
     signature,
@@ -89,7 +83,11 @@ export const expoBackgroundTask = (
         });
       }
 
-      const owned = previous ?? { host, signature };
+      const owned = previous ?? {
+        host,
+        signature,
+        expiration: getExpiration({ sdk, platform }),
+      };
 
       owned.host = host;
 
@@ -101,6 +99,14 @@ export const expoBackgroundTask = (
       }
 
       hosts.set(registration.id, owned);
+
+      const binding: TaskBinding = {
+        sdk,
+        taskManager,
+        id: registration.id,
+        minutes,
+        owned,
+      };
 
       return {
         inspect: () => getTaskObservation(binding, host),

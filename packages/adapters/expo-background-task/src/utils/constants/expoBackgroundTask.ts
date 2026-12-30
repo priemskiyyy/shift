@@ -1,4 +1,4 @@
-/** The adapter kind, Expo's status and result codes, and the interval and time limits the OS enforces. */
+/** The adapter kind, Expo's status and result codes, the first SDK that hands over an expiration, and the limits of time. */
 export const EXPO_BACKGROUND_TASK = {
   kind: "expo-background-task",
   status: { restricted: 1, available: 2 },
@@ -7,4 +7,6 @@ export const EXPO_BACKGROUND_TASK = {
   minute: 60_000,
   interval: 15 * 60_000,
   budget: 20_000,
+  expirationSdk: 58,
+  expirationGrace: 2000,
 };

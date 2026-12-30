@@ -2,9 +2,22 @@ import type { ExpoBackgroundTaskLike } from "src/types/ExpoBackgroundTaskLike";
 import type { ExpoTaskEventLike } from "src/types/ExpoTaskEventLike";
 import type { ExpoTaskManagerLike } from "src/types/ExpoTaskManagerLike";
 
-/** A fake of `expo-background-task` and `expo-task-manager` that records what the adapter did to them. */
+type ExpoSdk = 57 | 58;
 
-export const createFakeExpoBackgroundTask = () => {
+/** The Expo SDKs that the fake is modelled on. */
+export const EXPO_SDKS: ExpoSdk[] = [57, 58];
+
+/**
+ * A fake of `expo-background-task` and `expo-task-manager` that records what
+ * the adapter did to them, modelled on 57.0.21 and 58.0.16. The two look the
+ * same to JavaScript. In 57 the native module drops the expiration of iOS.
+ */
+export const createFakeExpoBackgroundTask = (version: ExpoSdk) => {
+  // The native core installs this global before the bundle runs.
+  Object.assign(globalThis, {
+    expo: { expoModulesCoreVersion: { major: version } },
+  });
+
   const callbacks = new Map<
     string,
     (event: ExpoTaskEventLike) => Promise<number>
@@ -60,7 +73,11 @@ export const createFakeExpoBackgroundTask = () => {
     callbacks,
     counts: () => ({ registrations, removals }),
     registered: (name = "native") => tasks.has(name),
-    expire: () => expiry?.(),
+    expire: () => {
+      if (version === 58) {
+        expiry?.();
+      }
+    },
     listening: () => expiry !== null,
     setAvailability: (value: boolean) => {
       availability = value;

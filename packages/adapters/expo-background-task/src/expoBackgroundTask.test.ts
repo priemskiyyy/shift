@@ -1,10 +1,19 @@
 import type { SchedulerHost, RunReport } from "@priemskiyyy/shift";
 import { Shift } from "@priemskiyyy/shift";
 import { createMockQueue, createMockRuntime } from "@priemskiyyy/shift/mock";
-import { expect, test } from "vitest";
+import { expect, test as vitestTest } from "vitest";
 
 import { expoBackgroundTask } from "src/expoBackgroundTask";
-import { createFakeExpoBackgroundTask } from "src/fakeExpoBackgroundTask.fixture";
+import {
+  createFakeExpoBackgroundTask,
+  EXPO_SDKS,
+} from "src/fakeExpoBackgroundTask.fixture";
+
+/** Every case holds on both SDKs. What an expiration does is in its own file. */
+const test = (
+  name: string,
+  run: (sdk: (typeof EXPO_SDKS)[number]) => Promise<void> | void,
+) => vitestTest.each(EXPO_SDKS)(`SDK %i: ${name}`, run);
 
 const report: RunReport = {
   started: 0,
@@ -19,8 +28,8 @@ const report: RunReport = {
   remaining: 0,
 };
 
-test("callback definition is global, registration is inspected, and task failure still services the opportunity", async () => {
-  const fake = createFakeExpoBackgroundTask();
+test("callback definition is global, registration is inspected, and task failure still services the opportunity", async (sdk) => {
+  const fake = createFakeExpoBackgroundTask(sdk);
   const runtime = createMockRuntime();
 
   const adapter = expoBackgroundTask({
@@ -62,10 +71,6 @@ test("callback definition is global, registration is inspected, and task failure
     }),
   ).toBe(1);
   expect(fake.listening()).toBe(false);
-  // Expo 57 never emits the iOS expiration event, so the adapter claims no native expiry.
-  expect(await definition.inspect()).toMatchObject({
-    expiration: "soft-only",
-  });
   fake.setInterval(60);
   await definition.reconcile({
     enabled: true,
@@ -95,38 +100,8 @@ test("callback definition is global, registration is inspected, and task failure
   replacement.dispose();
 });
 
-test("expiration bounds a noncooperative native host and releases its listener", async () => {
-  const fake = createFakeExpoBackgroundTask();
-  const runtime = createMockRuntime();
-
-  const adapter = expoBackgroundTask({
-    ...fake,
-    registration: { id: "expire" },
-    platform: "ios",
-  });
-
-  const definition = adapter.define({
-    registration: { id: "test" },
-    runtime,
-    diagnostic: () => {},
-    handle: async () => new Promise<RunReport>(() => {}),
-  });
-
-  const pending = fake.callbacks.get("expire")?.({
-    error: null,
-    executionInfo: { eventId: "one", taskName: "expire" },
-  });
-
-  await runtime.flush();
-  fake.expire();
-  expect(await pending).toBe(1);
-  expect(fake.listening()).toBe(false);
-  expect(runtime.pendingTimers()).toBe(0);
-  definition.dispose();
-});
-
-test("unavailable and restricted native providers report facts without optimistic registration", async () => {
-  const fake = createFakeExpoBackgroundTask();
+test("unavailable and restricted native providers report facts without optimistic registration", async (sdk) => {
+  const fake = createFakeExpoBackgroundTask(sdk);
   const runtime = createMockRuntime();
 
   const adapter = expoBackgroundTask({
@@ -167,8 +142,8 @@ test("unavailable and restricted native providers report facts without optimisti
   definition.dispose();
 });
 
-test("unowned native task names and unsupported configuration are rejected", () => {
-  const fake = createFakeExpoBackgroundTask();
+test("unowned native task names and unsupported configuration are rejected", (sdk) => {
+  const fake = createFakeExpoBackgroundTask(sdk);
 
   const invalid = expect.objectContaining({ code: "INVALID_CONFIGURATION" });
 
@@ -201,8 +176,8 @@ test("unowned native task names and unsupported configuration are rejected", () 
   ).toThrow("another definition");
 });
 
-test("infrastructure failure reports provider failure even when the callback resolves", async () => {
-  const fake = createFakeExpoBackgroundTask();
+test("infrastructure failure reports provider failure even when the callback resolves", async (sdk) => {
+  const fake = createFakeExpoBackgroundTask(sdk);
 
   const adapter = expoBackgroundTask({
     ...fake,
@@ -226,8 +201,8 @@ test("infrastructure failure reports provider failure even when the callback res
   definition.dispose();
 });
 
-test("a failed synchronous definition does not reserve the registration name", () => {
-  const fake = createFakeExpoBackgroundTask();
+test("a failed synchronous definition does not reserve the registration name", (sdk) => {
+  const fake = createFakeExpoBackgroundTask(sdk);
   const original = fake.taskManager.defineTask;
 
   fake.taskManager.defineTask = () => {
@@ -256,8 +231,8 @@ test("a failed synchronous definition does not reserve the registration name", (
   definition.dispose();
 });
 
-test("reconciliation registers and removes only its own task name", async () => {
-  const fake = createFakeExpoBackgroundTask();
+test("reconciliation registers and removes only its own task name", async (sdk) => {
+  const fake = createFakeExpoBackgroundTask(sdk);
   const runtime = createMockRuntime();
 
   await fake.sdk.registerTaskAsync("someone-else", {
@@ -297,8 +272,8 @@ const nativeEvent = (name: string, id: string) => ({
   executionInfo: { eventId: id, taskName: name },
 });
 
-test("a throwing handler reports a failed result and the service diagnostic", async () => {
-  const fake = createFakeExpoBackgroundTask();
+test("a throwing handler reports a failed result and the service diagnostic", async (sdk) => {
+  const fake = createFakeExpoBackgroundTask(sdk);
   const diagnostics: string[] = [];
 
   const adapter = expoBackgroundTask({
@@ -325,8 +300,8 @@ test("a throwing handler reports a failed result and the service diagnostic", as
   definition.dispose();
 });
 
-test("a native error event is reported without servicing the opportunity", async () => {
-  const fake = createFakeExpoBackgroundTask();
+test("a native error event is reported without servicing the opportunity", async (sdk) => {
+  const fake = createFakeExpoBackgroundTask(sdk);
   const diagnostics: string[] = [];
   let serviced = 0;
 
@@ -360,8 +335,8 @@ test("a native error event is reported without servicing the opportunity", async
   definition.dispose();
 });
 
-test("a handler that outlives its budget ends the callback successfully without a failure diagnostic", async () => {
-  const fake = createFakeExpoBackgroundTask();
+test("a handler that outlives its budget ends the callback successfully without a failure diagnostic", async (sdk) => {
+  const fake = createFakeExpoBackgroundTask(sdk);
   const runtime = createMockRuntime();
   const diagnostics: string[] = [];
 
@@ -390,8 +365,8 @@ test("a handler that outlives its budget ends the callback successfully without 
   definition.dispose();
 });
 
-test("an expiration listener that cannot be installed is reported and the opportunity is still serviced", async () => {
-  const fake = createFakeExpoBackgroundTask();
+test("an expiration listener that cannot be installed is reported and the opportunity is still serviced", async (sdk) => {
+  const fake = createFakeExpoBackgroundTask(sdk);
   const diagnostics: string[] = [];
   let serviced = 0;
 
@@ -429,8 +404,8 @@ test("an expiration listener that cannot be installed is reported and the opport
   definition.dispose();
 });
 
-test("a configured interval is registered in minutes and a stale scheduler intent is not applied", async () => {
-  const fake = createFakeExpoBackgroundTask();
+test("a configured interval is registered in minutes and a stale scheduler intent is not applied", async (sdk) => {
+  const fake = createFakeExpoBackgroundTask(sdk);
 
   const adapter = expoBackgroundTask({
     ...fake,
@@ -469,11 +444,11 @@ test("a configured interval is registered in minutes and a stale scheduler inten
   definition.dispose();
 });
 
-test("an update with another interval registers it on the next refresh, without another enable()", async () => {
+test("an update with another interval registers it on the next refresh, without another enable()", async (sdk) => {
   const queue = createMockQueue();
 
   const launch = async (minutes: number, stored: number | null) => {
-    const fake = createFakeExpoBackgroundTask();
+    const fake = createFakeExpoBackgroundTask(sdk);
 
     // What the operating system kept from the version before.
     if (stored !== null) {

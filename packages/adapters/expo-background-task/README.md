@@ -8,7 +8,7 @@ Expo BackgroundTask for Shift, over the `expo-background-task` and `expo-task-ma
 pnpm add @priemskiyyy/shift @priemskiyyy/shift-expo-background-task expo-background-task expo-task-manager
 ```
 
-It peers on `expo-background-task` 57, on `expo-task-manager` 57.0.23 or later within 57, and on `@priemskiyyy/shift` 0.1. In earlier versions of `expo-task-manager` JavaScript timers stand still during an Android wake on React Native 0.86, and Shift's budget is a timer (read in the source, not run on a device). Add `expo-background-task` to the plugins of your Expo config and rebuild. Use a development or production-like build, never Expo Go.
+It peers on the two modules of Expo SDK 57 or 58, and on `@priemskiyyy/shift` 0.1. Of SDK 57 it needs `expo-task-manager` 57.0.23 or later, and of SDK 58 `expo-task-manager` 58.0.14 and `expo-background-task` 58.0.16 or later. In earlier versions of `expo-task-manager` JavaScript timers stand still during an Android wake, and Shift's budget is a timer. Earlier versions of `expo-background-task` 58 crash at launch in an Android release build with R8, and drop the expiration of iOS. This is read in the sources and in Expo's changelog, not run on a device. Add `expo-background-task` to the plugins of your Expo config and rebuild. Use a development or production-like build, never Expo Go.
 
 ## Create a scheduler
 
@@ -56,12 +56,15 @@ An invalid value throws `INVALID_CONFIGURATION`.
 - **Defining delivers nothing.** `define()` installs the callback and registers no schedule. Registration follows durable intent after `enable()` or `refresh()`, and the adapter reads the registration back afterwards.
 - **It touches only its own task.** It unregisters and re-registers its own name when the saved interval differs, and never unregisters every TaskManager task. A name owned by another definition, or a second live host, is refused.
 - **Delivery time is the operating system's.** Expo shares one worker and treats the interval as a hint. A debug trigger proves the transport only, and a window with no callback is not a failure of the adapter. On iOS the wait begins again at every launch, so an app that is opened more often than the interval may never be woken (read in the source, not run on a device).
-- **The 20 second budget is soft.** Storage gets five seconds to open. On iOS the adapter installs Expo's expiration listener, but the pinned SDK (57.0.21) never delivers that event, so the observation always reports `expiration: "soft-only"`. The lease recovers a job that was cut off.
+- **The 20 second budget is soft.** Storage gets five seconds to open. A handler that outlasts the budget has its signal aborted.
+- **iOS may end a wake earlier, and with Expo SDK 58 Shift hears it.** The signal of the running handler is aborted, the interruption is stored, and then the callback ends, after two seconds at the latest. The job is queued again, and this counts as no failure. A handler that ignores its signal keeps its slot, so its job does not start a second time beside it.
+- **iOS may be faster than the storage.** Expo tells iOS that the wake is over in the same moment as it tells JavaScript, so the process can be stopped before the interruption is stored. Then the lease recovers the job after a minute. With Expo SDK 57 it is always so, because that SDK drops the event.
+- **The observation says which of the two it is.** `expiration` is `"native"` on iOS with Expo SDK 58, and `"soft-only"` everywhere else. The modules of both SDKs look the same to JavaScript, so the adapter asks for the version of Expo's native core (`expo.expoModulesCoreVersion`). Without one it says `"soft-only"`.
 - **The result reflects infrastructure, not handler outcomes.** A callback returns success when the opportunity was serviced, even if handlers failed durably. It returns failure for an infrastructure failure, for storage that did not open in time, or for an OS error event.
 
 ## Tests
 
-The adapter runs against an in-process fake of the two modules that records every registration, and a contract file type-checks the real SDK against `ExpoBackgroundTaskLike` and `ExpoTaskManagerLike`. The journals of 28 December 2026 hold eight wakes that Android began by itself on a Samsung Galaxy A14, and two that iOS began on an iPhone 12 Pro: see [verification](../../../docs/verification.md#on-real-phones).
+The adapter runs against an in-process fake of the two modules, once as in Expo SDK 57 and once as in 58, that records every registration, and a contract file type-checks the real SDK against `ExpoBackgroundTaskLike` and `ExpoTaskManagerLike`. The journals of 28 December 2026 hold eight wakes that Android began by itself on a Samsung Galaxy A14, and two that iOS began on an iPhone 12 Pro: see [verification](../../../docs/verification.md#on-real-phones).
 
 ## License
 

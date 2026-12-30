@@ -131,13 +131,14 @@ In the afternoon the Expo example of 0.1.0 ran on the iPhone, also as a release 
 - **The kill button.** It was pressed 3 seconds into a report, which was done and confirmed afterwards.
 - **Background delivery.** With the switch on, the app showed the task as registered, and with the switch off as not registered. No wake was waited for in this app.
 
-Later that day `shift-react-native` 0.1.1 ran on both phones with React Native 0.88.2, in a private app on Expo SDK 58.1.5. A job waited in SQLite without a network and ran with one, twice on each phone. The app replaced one on Expo SDK 57 and kept its database. `shift-expo-background-task` does not take Expo SDK 58 yet.
+Later that day `shift-react-native` 0.1.1 ran on both phones with React Native 0.88.2, in a private app on Expo SDK 58.1.5. A job waited in SQLite without a network and ran with one, twice on each phone. The app replaced one on Expo SDK 57 and kept its database.
 
 `shift-expo-sqlite` 0.1.1 ran in the same apps with `expo-sqlite` 58.0.20. Both phones loaded SQLite 3.53.3 and used the WAL journal, also for the file that the app on SDK 57 had written with DELETE. In the Expo example on SDK 58 the process was ended hard about 3 seconds into a report of six pages, with `SIGKILL` on the iPhone and `am force-stop` on the Galaxy. After the start the job still stood as running, with 2 pages sent on the iPhone and 1 on the Galaxy. After the lease of a minute it was done, and the new process had sent only the pages that were missing. That an app on SDK 57 refuses the converted file was seen on a simulator and an emulator.
 
 ## What was never run
 
 - No other phone, and no other version of iOS or Android.
+- `shift-expo-background-task` with Expo SDK 58 on a phone, and so an expiration that reaches JavaScript. That SDK hands it over on iOS from `expo-background-task` 58.0.16. This is read in its source, and the tests use a fake.
 - With the network from Reach: a wake without a network on the iPhone, and `internet: "reported"` on either phone.
 - Battery behavior and memory use are not measured. How often a system wakes an app was counted in one night and one morning on one iPhone, and that promises nothing for another day or phone.
 
