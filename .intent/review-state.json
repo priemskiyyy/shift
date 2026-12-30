@@ -261,14 +261,14 @@
       "evidence": ["Read as the difference from 8e60e29 to b89a2c1."]
     },
     "source:compatibility.json": {
-      "fingerprint": "5b2f9b671dd8dd4b03407ef98cc99bd2c2ad55873d6e96b9474b12c7e993e8fa",
+      "fingerprint": "97a831e3cff21040fc3118978c94a6632bd827af8ef06ae74146718f8dfbd9ad",
       "snapshot": {
-        "compatibility.json": "847ae524e30c9812d46ee7b8dc25554c89972ee5ba977071d146d3f81bc24cb1"
+        "compatibility.json": "22001af3b902d516cc8601db00ed4b363ad810b12cec286920aa994bb7287554"
       },
-      "head": "ce1b286048be75ca9f874c985506f009cc670185",
+      "head": "30828dd00a76b7421cf4712a73e58d0db9f6e92e",
       "outcome": "out-of-scope",
       "reason": "What ran on phones. No skill claims a phone.",
-      "evidence": ["The changed records were read."]
+      "evidence": ["The changed record was read."]
     },
     "source:docs/api.md": {
       "fingerprint": "2e2492db03813ed9a575a11a4e399c6eead28efad9fde475e846afc26e93070b",
@@ -331,15 +331,15 @@
       "evidence": ["Read as the difference from 8e60e29 to b89a2c1."]
     },
     "source:docs/verification.md": {
-      "fingerprint": "f03f364eb0e4ac4011fea25851610cb9c9d92ccc6f3588cdde8df0025b5add79",
+      "fingerprint": "e2d9e78b16f7abacf47e5217c95f03438d9f95702bd736b62d1ce8aacde26c07",
       "snapshot": {
-        "docs/verification.md": "35426192ade16587a3b49b50836070a0cac195579a5959758501b889093cb8a8"
+        "docs/verification.md": "9cef1c16f943dad817255c1d0c2a56b3afe9791febc9da82ef3443ac708e1d9a"
       },
-      "head": "ce1b286048be75ca9f874c985506f009cc670185",
+      "head": "30828dd00a76b7421cf4712a73e58d0db9f6e92e",
       "outcome": "no-change",
-      "reason": "A page that no skill names as its source. It says what two phones did in an evening and a night. durable-jobs says about wakes what docs/expo.md says, and that did not change.",
+      "reason": "A page that no skill names as its source. It says what two phones did, now also with op-sqlite on the iPhone. write-adapter maps a driver and leaves the journal to the engine.",
       "evidence": [
-        "The change was read beside the section about wakes in durable-jobs."
+        "The change was read, and the skills were searched for op-sqlite and phones."
       ]
     },
     "source:eslint.config.js": {
@@ -1555,11 +1555,11 @@
       "evidence": ["Read its README and the list of its files."]
     },
     "source:tools/device/README.md": {
-      "fingerprint": "bac495ca55f7d10d9f6171a355b385c648411ed2259155d70fc2092b921b486a",
+      "fingerprint": "b129ebe6f9aac6325e3b5794b39f744b5bbb260a2f1119aed2a878ef604cf9fd",
       "snapshot": {
-        "tools/device/README.md": "2b6ee3e576bae22141f7d066028dc0a79e9c470ff7cb39979b41220cf7d42951"
+        "tools/device/README.md": "8e91496e1dab622dc29c8fc8adbafa49d386dea4214789cc7e20dd35a7d682e3"
       },
-      "head": "ce1b286048be75ca9f874c985506f009cc670185",
+      "head": "30828dd00a76b7421cf4712a73e58d0db9f6e92e",
       "outcome": "out-of-scope",
       "reason": "The private app that collects evidence on phones. It is in no package, and no skill speaks about it.",
       "evidence": ["Its README and the lines of the journal were read."]
@@ -2140,6 +2140,16 @@
         "tools/device/evidence/iphone-12-pro-night.jsonl": "55467a41d06d316ab39ff8db6934435e063bb7bb7ecfebd7b3c497a389344bff"
       },
       "head": "ce1b286048be75ca9f874c985506f009cc670185",
+      "outcome": "out-of-scope",
+      "reason": "The private app that collects evidence on phones. It is in no package, and no skill speaks about it.",
+      "evidence": ["Its README and the lines of the journal were read."]
+    },
+    "source:tools/device/evidence/iphone-12-pro-op-sqlite.jsonl": {
+      "fingerprint": "d7af1f1a89195cb5cbac55a9ef74ed9ca6c42b55e5b9629294e974955eca87a9",
+      "snapshot": {
+        "tools/device/evidence/iphone-12-pro-op-sqlite.jsonl": "f228ab32ca1490c06eb95a1778be00641286bb0f7a1c3d5f28d2bdbb44cfd5ed"
+      },
+      "head": "30828dd00a76b7421cf4712a73e58d0db9f6e92e",
       "outcome": "out-of-scope",
       "reason": "The private app that collects evidence on phones. It is in no package, and no skill speaks about it.",
       "evidence": ["Its README and the lines of the journal were read."]
