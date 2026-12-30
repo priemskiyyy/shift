@@ -33,7 +33,7 @@ A build after a change in `packages/` needs a new bundle. Gradle does not see th
 
 ## What is in `evidence`
 
-Raw journals of 28 and 29 December 2026, one event on each line. `launch` names the process.
+Raw journals of 28 to 30 December 2026, one event on each line. `launch` names the process.
 
 | File                            | Phone                                                                                                                                                                                                 |
 | ------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -49,6 +49,7 @@ Raw journals of 28 and 29 December 2026, one event on each line. `launch` names 
 | `iphone-12-pro-own-wake.jsonl`  | The same iPhone and build later that evening: a wake that iOS began by itself                                                                                                                         |
 | `iphone-12-pro-evening.jsonl`   | The same iPhone and build: a killed process, the installation binding and three tries of an expiration                                                                                                |
 | `galaxy-a14-evening.jsonl`      | The same Galaxy and code: three wakes, a killed process, the installation binding, and a build with `op-sqlite` alone                                                                                 |
+| `iphone-12-pro-night.jsonl`     | The same iPhone and build in the night to 30 December: 27 wakes that iOS began by itself                                                                                                              |
 
 - **Debug triggers.** On the iPhone `debug-launch` and `debug-expiration` name them, before 19:27 UTC. The wakes at 22:15 UTC, with the app open in front, and at 22:41 UTC, with the app hidden, came from iOS itself. On the Galaxy the wake at 19:26 UTC was forced over adb. Those at 19:41, 19:56, 20:14, 20:29, 20:44, 21:12, 21:42 and 22:39 UTC came from Android itself.
 - **The expiration.** Of the two debug expirations only the one at 19:26 UTC came in the middle of a callback. The one at 19:23 UTC came 3 milliseconds after its end.
@@ -61,3 +62,4 @@ Raw journals of 28 and 29 December 2026, one event on each line. `launch` names 
 - **The update.** The two journals with `durations` begin after the app with the network from Reach was updated without clearing its data. The wake at 18:43 UTC on the Galaxy came from Android itself, and the one at 18:31 UTC on the iPhone from the debug trigger. The queues were copied from the phones before and after and compared byte for byte. The copies are not in this folder.
 - **A wake of iOS for a suspended app.** `iphone-12-pro-own-wake.jsonl` holds the 18 lines of one launch. The app was armed at 19:02 UTC and hidden 13 seconds later, and the callback came at 19:17 in the same process. No debugger was attached.
 - **The evening.** Of the three debug expirations only the one at 19:44 UTC came in the middle of a callback. At 19:42 UTC the callback was over before it. At 19:41 UTC the journal of that launch ends one second after the start, before the signal. The three wakes on the Galaxy, at 19:00, 19:16 and 19:32 UTC, came from Android itself, in a process whose app was hidden since 18:45. The launch at 19:54:12 UTC is the build of `index.op.tsx`, and the next one is the app with both libraries, installed over it.
+- **The night.** The first launch in `iphone-12-pro-night.jsonl` armed the app, and `SIGKILL` ended it at 19:46:13 UTC. The second one is the process that iOS started at 20:01:17 UTC, with all 27 wakes. The third one is `wake-read` in the morning, started over the cable. Nothing was sent to the phone in between, and no debug trigger is among the lines.
