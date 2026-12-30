@@ -8,7 +8,7 @@ The React Native runtime for Shift. `reactNativeRuntime` maps `AppState`, the ho
 pnpm add @priemskiyyy/shift @priemskiyyy/shift-react-native
 ```
 
-It peers on `@priemskiyyy/shift` 0.1 and, as an optional peer, on `react-native` 0.80 up to, but not including, 0.89: the package imports nothing from it. Shift was built against the versions pinned in `compatibility.json`. The `AppState` type is checked against the oldest and newest version of the range by `pnpm test:peers`.
+It peers on `@priemskiyyy/shift` 0.1 and, as an optional peer, on `react-native` 0.80 up to, but not including, 0.90: the package imports nothing from it. Shift was built against the versions pinned in `compatibility.json`. The `AppState` type is checked against the oldest and newest version of the range by `pnpm test:peers`.
 
 ## Create a runtime
 

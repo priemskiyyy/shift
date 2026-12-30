@@ -47,7 +47,7 @@
   },
   "peerDependencies": {
     "@priemskiyyy/shift": ">=0.1.0-0 <0.2.0-0",
-    "react-native": ">=0.80.0 <0.89"
+    "react-native": ">=0.80.0 <0.90"
   },
   "devDependencies": {
     "@priemskiyyy/shift": "workspace:*"
