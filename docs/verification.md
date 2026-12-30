@@ -119,12 +119,23 @@ That evening the [Expo example](https://github.com/priemskiyyy/shift/tree/main/e
 - **The kill button.** It disposes the Shift and creates the next one in the same process. It was pressed about 9 seconds into a report, which was done 4 seconds later. The server applied each page once.
 - **Background delivery.** With the switch on, the app showed the task as registered, and `dumpsys jobscheduler` listed a job for it with a delay of 15 minutes that needs a network. With the switch off, the app showed it as not registered. No wake was waited for in this app.
 
+On 30 December iOS woke the evidence app nine more times, with the app hidden, between 09:37 and 11:58 UTC. They came 15 to 24 minutes apart, all in one process, and each ended in less than 0.2 seconds.
+
+In the afternoon the Expo example of 0.1.0 ran on the iPhone, also as a release build, with SQLite 3.50.3 and the DELETE journal. The results were read from the screen:
+
+- **A report of six pages.** The server applied each page once.
+- **A lost answer.** The answer to page 1 was lost. The job sent page 1 again, the server ignored it as a duplicate, and pages 2 to 6 were applied once.
+- **Offline.** The job waited. `SIGKILL` ended the process in that time, and after the next start, online, the job was done.
+- **A killed process.** `SIGKILL` came about 2 seconds into a report. After the start the job still stood as running, with 1 of 6 pages sent. A minute later it was done, and the new process had sent only pages 2 to 6.
+- **Another crew.** The crew was changed while a report ran. The job was cancelled, and the screen said that the crew session had ended.
+- **The kill button.** It was pressed 3 seconds into a report, which was done and confirmed afterwards.
+- **Background delivery.** With the switch on, the app showed the task as registered, and with the switch off as not registered. No wake was waited for in this app.
+
 ## What was never run
 
 - No other phone, and no other version of iOS or Android.
 - With the network from Reach: a wake without a network on the iPhone, and `internet: "reported"` on either phone.
-- Battery behavior and memory use are not measured. How often a system wakes an app was counted in one night on one iPhone, and that promises nothing for another night or phone.
-- The Expo example did not run on an iPhone, so `shift-react` and `shift-devtools` did not run on iOS.
+- Battery behavior and memory use are not measured. How often a system wakes an app was counted in one night and one morning on one iPhone, and that promises nothing for another day or phone.
 
 ## Operational limits
 
