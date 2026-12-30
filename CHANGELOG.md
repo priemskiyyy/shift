@@ -1,5 +1,9 @@
 # Changelog
 
+## @priemskiyyy/shift-react-native 0.1.2 - 2026-12-30
+
+- It takes React Native 0.89 too.
+
 ## @priemskiyyy/shift-op-sqlite 0.1.1 - 2026-12-30
 
 - It takes `@op-engineering/op-sqlite` 19 too. That one brings SQLite 3.55.0, and the queue keeps the WAL journal there. With 18 nothing changes.
