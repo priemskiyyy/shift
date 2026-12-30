@@ -1,8 +1,39 @@
 # Changelog
 
-## Unreleased
+## @priemskiyyy/shift 0.1.0 - 2026-12-30
 
+The first stable version. Its code is that of 0.1.0-rc.2. [Verification](docs/verification.md) says what ran on an iPhone and on a Galaxy, and what did not.
+
+- From 0.1.0-rc.2 there is nothing to change over. From an earlier one, read the entry of 0.1.0-rc.2 first: durations are texts, and the network comes from Reach.
 - The skill `durable-jobs` in `@priemskiyyy/shift` says that a handler must not wait for a timer in a wake. On some Android phones none fires while the app is hidden, and the wake hangs until Android ends it. Only [the docs](docs/expo.md#the-backgroundtask-scheduler) said so before.
+
+## @priemskiyyy/shift-expo-background-task 0.1.0 - 2026-12-30
+
+- The first stable version. Nothing changes from 0.1.0-rc.2.
+
+## @priemskiyyy/shift-sqlite 0.1.0 - 2026-12-30
+
+- The first stable version. Nothing changes from 0.1.0-rc.2.
+
+## @priemskiyyy/shift-expo-sqlite 0.1.0 - 2026-12-30
+
+- The first stable version. Nothing changes from 0.1.0-rc.2.
+
+## @priemskiyyy/shift-op-sqlite 0.1.0 - 2026-12-30
+
+- The first stable version. Nothing changes from 0.1.0-rc.2.
+
+## @priemskiyyy/shift-react-native 0.1.0 - 2026-12-30
+
+- The first stable version. Nothing changes from 0.1.0-rc.2.
+
+## @priemskiyyy/shift-react 0.1.0 - 2026-12-30
+
+- The first stable version. Nothing changes from 0.1.0-rc.2.
+
+## @priemskiyyy/shift-devtools 0.1.0 - 2026-12-30
+
+- The first stable version. Nothing changes from 0.1.0-rc.2.
 
 ## @priemskiyyy/shift 0.1.0-rc.2 - 2026-12-30
 

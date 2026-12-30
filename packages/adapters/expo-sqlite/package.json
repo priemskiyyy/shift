@@ -1,6 +1,6 @@
 {
   "name": "@priemskiyyy/shift-expo-sqlite",
-  "version": "0.1.0-rc.2",
+  "version": "0.1.0",
   "description": "Expo SQLite for Shift: a durable transactional queue over the expo-sqlite you pass in.",
   "type": "module",
   "license": "MIT",
