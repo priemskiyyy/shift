@@ -3,9 +3,9 @@
   "baseline": "8e60e29d9b5e5dacaaf535ac1c81532004b3d7d2",
   "items": {
     "skill:packages/core/skills/durable-jobs/SKILL.md": {
-      "fingerprint": "350ddf58124a95e6dfe3e73ca712959f21ab6a9436141ceece644c7329b8bb1f",
+      "fingerprint": "c373e010c9f11840cdd9017068cc1bc23c9bc0cb8aa40fe52d0b56e789fa3863",
       "snapshot": {
-        "docs/expo.md": "703e98edb3dce517bd7726bf50af460779b613be7644ab7fbe970e08e574e244",
+        "docs/expo.md": "b1e2be551fe9223becfe8f70908a4d252ccb3a4bcecfba2f7f8d4d395249a49d",
         "docs/lifecycle.md": "5751098e55b5ca93cdab4c3ebcd112f4e19cad989d9a6bedf9d3ffca5a778fc0",
         "docs/ownership.md": "7dfe1ef520835723ff87313a890b1297c72123e56e4d28b2b9ea04a79a83139a",
         "docs/tasks.md": "aef76d9c6818163cdeea124e841ed439cb3b7423ef4874936a15bb107157cb59",
@@ -19,11 +19,11 @@
         "packages/core/src/utils/internal/owners/OwnerHandle.ts": "ac6699aebf9d72ef78a4963bfecddde5ed9609e4d3855a4ad3b3791ce69d6ff5",
         "packages/core/src/utils/task.ts": "86acc3a1031dde372c1928366fa31ac07f9b829481e0b6f82f9f8b22bbfa2556"
       },
-      "head": "c3f5ad8c36b770f6cdf500054876e536d2b250be",
+      "head": "17333ac75db839bed19eb80d40051d64221e261c",
       "outcome": "no-change",
-      "reason": "Expo SDK 58 and its expiration are the matter of one adapter; what the other guidance teaches is the same.",
+      "reason": "Results of phone runs on Expo SDK 58, their journals and two version numbers. No API, option or advice of a skill changed.",
       "evidence": [
-        "Changed: docs/expo.md, docs/lifecycle.md at c3f5ad8c36b770f6cdf500054876e536d2b250be"
+        "Changed: docs/expo.md at 17333ac75db839bed19eb80d40051d64221e261c"
       ]
     },
     "skill:packages/core/skills/write-adapter/SKILL.md": {
@@ -46,12 +46,12 @@
       ]
     },
     "planning:_artifacts": {
-      "fingerprint": "288993f86583803b9968bee529abb1dba7c713d1e0f457fe7ccf00df0d832cfd",
+      "fingerprint": "9e97eb1b9cf8999a1dc438a90cc2cdf1427f6372d72ae355ce096608ad00d541",
       "snapshot": {
         "_artifacts/domain_map.yaml": "cc5f632565774f80176e3b4614e5f05d54d49a247690ae8973dffa5c749f6f48",
         "_artifacts/skill_spec.md": "b1c7de5b39ee0796ae786bd90f9f696541a977c8ce37f6bc37242b316d4a1f76",
         "_artifacts/skill_tree.yaml": "0f2ad6ffc1309e3b79f324320db24b130ed9ecee9b17a2fb196079cd09009522",
-        "docs/expo.md": "703e98edb3dce517bd7726bf50af460779b613be7644ab7fbe970e08e574e244",
+        "docs/expo.md": "b1e2be551fe9223becfe8f70908a4d252ccb3a4bcecfba2f7f8d4d395249a49d",
         "docs/lifecycle.md": "5751098e55b5ca93cdab4c3ebcd112f4e19cad989d9a6bedf9d3ffca5a778fc0",
         "docs/ownership.md": "7dfe1ef520835723ff87313a890b1297c72123e56e4d28b2b9ea04a79a83139a",
         "docs/tasks.md": "aef76d9c6818163cdeea124e841ed439cb3b7423ef4874936a15bb107157cb59",
@@ -73,11 +73,11 @@
         "packages/core/src/utils/internal/owners/OwnerHandle.ts": "ac6699aebf9d72ef78a4963bfecddde5ed9609e4d3855a4ad3b3791ce69d6ff5",
         "packages/core/src/utils/task.ts": "86acc3a1031dde372c1928366fa31ac07f9b829481e0b6f82f9f8b22bbfa2556"
       },
-      "head": "c3f5ad8c36b770f6cdf500054876e536d2b250be",
+      "head": "17333ac75db839bed19eb80d40051d64221e261c",
       "outcome": "no-change",
-      "reason": "Expo SDK 58 and its expiration are the matter of one adapter; what the other guidance teaches is the same.",
+      "reason": "Results of phone runs on Expo SDK 58, their journals and two version numbers. No API, option or advice of a skill changed.",
       "evidence": [
-        "Changed: docs/expo.md, docs/lifecycle.md, docs/writing-an-adapter.md, packages/core/skills/write-adapter/SKILL.md at c3f5ad8c36b770f6cdf500054876e536d2b250be"
+        "Changed: docs/expo.md at 17333ac75db839bed19eb80d40051d64221e261c"
       ]
     },
     "source:packages/adapters/sqlite/src/processChild.fixture.mjs": {
@@ -105,15 +105,15 @@
       ]
     },
     "source:CHANGELOG.md": {
-      "fingerprint": "58b56b640294a335fbf59f9cd7c5972d379a1c870c7749c71c236d8c4f081377",
+      "fingerprint": "30204f96cb5d853354a69ade587412e19e269d462fe5ea8857113e192ac0fe7b",
       "snapshot": {
-        "CHANGELOG.md": "019eff755ba12da3a89e4912756ab4fec45e7cad0dc998e7418e11e93531cae7"
+        "CHANGELOG.md": "6a594c7c691dde7a71d0f78ad1cc53f86f87312775894b29bc97dea44e161481"
       },
-      "head": "c3f5ad8c36b770f6cdf500054876e536d2b250be",
+      "head": "17333ac75db839bed19eb80d40051d64221e261c",
       "outcome": "no-change",
-      "reason": "Expo SDK 58 and its expiration are the matter of one adapter; what the other guidance teaches is the same.",
+      "reason": "Results of phone runs on Expo SDK 58, their journals and two version numbers. No API, option or advice of a skill changed.",
       "evidence": [
-        "Changed: CHANGELOG.md at c3f5ad8c36b770f6cdf500054876e536d2b250be"
+        "Changed: CHANGELOG.md at 17333ac75db839bed19eb80d40051d64221e261c"
       ]
     },
     "source:packages/core/src/laws/Race.fixture.ts": {
@@ -337,15 +337,15 @@
       ]
     },
     "source:docs/verification.md": {
-      "fingerprint": "79371e17e11be86aff153f4e167592ecaa52584366b9e3727e5f3a4b039f4d12",
+      "fingerprint": "c34b44484460cf08793006542d7eca03576ddd1b7624b9aa00a15c36bd99119b",
       "snapshot": {
-        "docs/verification.md": "b5de74685d35e3c42463d3298c6e7373cb29107fccfc7a7d54b0d515b7b9b1d4"
+        "docs/verification.md": "8048edc7bcb42b32830da04e8449310c4408fb6fbe25e7881f41bc0ed32052fc"
       },
-      "head": "c3f5ad8c36b770f6cdf500054876e536d2b250be",
+      "head": "17333ac75db839bed19eb80d40051d64221e261c",
       "outcome": "no-change",
-      "reason": "Expo SDK 58 and its expiration are the matter of one adapter; what the other guidance teaches is the same.",
+      "reason": "Results of phone runs on Expo SDK 58, their journals and two version numbers. No API, option or advice of a skill changed.",
       "evidence": [
-        "Changed: docs/verification.md at c3f5ad8c36b770f6cdf500054876e536d2b250be"
+        "Changed: docs/verification.md at 17333ac75db839bed19eb80d40051d64221e261c"
       ]
     },
     "source:eslint.config.js": {
@@ -1569,14 +1569,16 @@
       "evidence": ["Read its README and the list of its files."]
     },
     "source:tools/device/README.md": {
-      "fingerprint": "b129ebe6f9aac6325e3b5794b39f744b5bbb260a2f1119aed2a878ef604cf9fd",
+      "fingerprint": "cbb46df3f3945732d987ffad00bd2466075a29161022f58f971223a7bd001c91",
       "snapshot": {
-        "tools/device/README.md": "8e91496e1dab622dc29c8fc8adbafa49d386dea4214789cc7e20dd35a7d682e3"
+        "tools/device/README.md": "e983edae3fe24aa7024b3221eec5946d4929eb55bb3b7d721bffad6a411a3556"
       },
-      "head": "30828dd00a76b7421cf4712a73e58d0db9f6e92e",
-      "outcome": "out-of-scope",
-      "reason": "The private app that collects evidence on phones. It is in no package, and no skill speaks about it.",
-      "evidence": ["Its README and the lines of the journal were read."]
+      "head": "17333ac75db839bed19eb80d40051d64221e261c",
+      "outcome": "no-change",
+      "reason": "Results of phone runs on Expo SDK 58, their journals and two version numbers. No API, option or advice of a skill changed.",
+      "evidence": [
+        "Changed: tools/device/README.md at 17333ac75db839bed19eb80d40051d64221e261c"
+      ]
     },
     "source:tools/device/app.json": {
       "fingerprint": "19e6110ac632d1176d8f1af659e88c9f21f0e30c2731340c75e87bb9ec9100af",
@@ -2322,6 +2324,30 @@
       "reason": "Expo SDK 58 and its expiration are the matter of one adapter; what the other guidance teaches is the same.",
       "evidence": [
         "Changed: packages/core/src/utils/Shift.scheduling.test.ts at c3f5ad8c36b770f6cdf500054876e536d2b250be"
+      ]
+    },
+    "source:tools/device/evidence/galaxy-a14-sdk-58.jsonl": {
+      "fingerprint": "0195dc3f7ec14def69c1f9d61f43d373b475936cde9eb34043707a988cb63590",
+      "snapshot": {
+        "tools/device/evidence/galaxy-a14-sdk-58.jsonl": "36a70a0885b3ac6319654a786304e7bc22ba69790840db90496e17959660c1d2"
+      },
+      "head": "17333ac75db839bed19eb80d40051d64221e261c",
+      "outcome": "no-change",
+      "reason": "Results of phone runs on Expo SDK 58, their journals and two version numbers. No API, option or advice of a skill changed.",
+      "evidence": [
+        "Changed: tools/device/evidence/galaxy-a14-sdk-58.jsonl at 17333ac75db839bed19eb80d40051d64221e261c"
+      ]
+    },
+    "source:tools/device/evidence/iphone-12-pro-sdk-58.jsonl": {
+      "fingerprint": "955137bcc04e7c715ce72f4643486a08254ef416ab43db929a513086d1b307e5",
+      "snapshot": {
+        "tools/device/evidence/iphone-12-pro-sdk-58.jsonl": "4c69ec86483ea6d7719845870e93ebe07573c0119071f9cc55a62125d7c3e3c6"
+      },
+      "head": "17333ac75db839bed19eb80d40051d64221e261c",
+      "outcome": "no-change",
+      "reason": "Results of phone runs on Expo SDK 58, their journals and two version numbers. No API, option or advice of a skill changed.",
+      "evidence": [
+        "Changed: tools/device/evidence/iphone-12-pro-sdk-58.jsonl at 17333ac75db839bed19eb80d40051d64221e261c"
       ]
     }
   }
