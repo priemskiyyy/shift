@@ -39,7 +39,7 @@
   "devDependencies": {
     "@anomaly/tear": "0.4.0",
     "@eslint/js": "10.0.1",
-    "@op-engineering/op-sqlite": "18.2.5",
+    "@op-engineering/op-sqlite": "19.1.1",
     "@playwright/test": "1.65.1",
     "@priemskiyyy/reach": "0.1.0",
     "@priemskiyyy/reach-browser": "0.1.0",
