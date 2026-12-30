@@ -102,7 +102,7 @@ export const driverSqlite = (options: {
 
 ## A scheduler
 
-`define(host)` installs the callback and registers nothing. The callback gives `host.handle({ id, source: "native", signal, budget })` the opportunity and answers the system in its own terms. `reconcile(intent)` registers or unregisters, then looks again. `signature` names every registration option, because Shift refuses a wake whose stored intent has another one until `refresh()` stores the new one.
+`define(host)` installs the callback and registers nothing. The callback gives `host.handle({ id, source: "native", signal, budget })` the opportunity and answers the system in its own terms. When the system takes its time back, abort `signal`, and end the native callback only after `handle` answered: by then the interruption is stored, or two seconds are over. `reconcile(intent)` registers or unregisters, then looks again. `signature` names every registration option, because Shift refuses a wake whose stored intent has another one until `refresh()` stores the new one.
 
 ## Prove it
 
