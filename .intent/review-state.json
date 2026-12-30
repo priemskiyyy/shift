@@ -3,7 +3,7 @@
   "baseline": "8e60e29d9b5e5dacaaf535ac1c81532004b3d7d2",
   "items": {
     "skill:packages/core/skills/durable-jobs/SKILL.md": {
-      "fingerprint": "797a2d7621e3fd5446327088a1b0dd65f2a7d4749422154add317df542b1a8cc",
+      "fingerprint": "b11617e8e303705a08fb2f7a68f5163b47b593e7e6f5dc40841fee6c47e42d71",
       "snapshot": {
         "docs/expo.md": "cf9d7e9d7f296efac326b9b62973b5827ab4f355bab368d3d0d8e7322b6a162b",
         "docs/lifecycle.md": "e4e9b41d03b0bb6ca734dc8abe67080ba8a66439f303c4266b75f3c3ee3ae3fc",
@@ -11,7 +11,7 @@
         "docs/tasks.md": "aef76d9c6818163cdeea124e841ed439cb3b7423ef4874936a15bb107157cb59",
         "docs/testing.md": "e69c37c6454264094e94ea3ca96e9e6cc02837609bd45789e4010b42a2f7d854",
         "docs/troubleshooting.md": "f81e8bb0069ca5a04d2fbdc089a7c8e383b7fe727b5c653b6b507f70c1ef8467",
-        "packages/core/skills/durable-jobs/SKILL.md": "3e995b5dfe29a9665f2dc6c74cc76b2843619f84652502d42846baf54f0a0899",
+        "packages/core/skills/durable-jobs/SKILL.md": "da0382a3fdd35cd5ea287c01a45089a6145a28e32f1b580c7c81c203a83c6cab",
         "packages/core/src/types/EnqueueResult.ts": "f7579aaafdfcbbf2b7da32ad35ae930883ea7b47ac11352e067711552a90da60",
         "packages/core/src/types/SubmissionOptions.ts": "3fb482c242fd5d635252ebb7ab63a1a97743930ec899a84b7a80c0ab40f0553a",
         "packages/core/src/types/TaskContext.ts": "0a112c87fd1f71fdf56865b447ecc112c6187cbce5800847188fae2b0b6b1a4a",
@@ -19,18 +19,18 @@
         "packages/core/src/utils/internal/owners/OwnerHandle.ts": "ac6699aebf9d72ef78a4963bfecddde5ed9609e4d3855a4ad3b3791ce69d6ff5",
         "packages/core/src/utils/task.ts": "86acc3a1031dde372c1928366fa31ac07f9b829481e0b6f82f9f8b22bbfa2556"
       },
-      "head": "de6d7e63304badcb4489e1e081945f8638f09e1c",
-      "outcome": "updated",
-      "reason": "It says that a handler must not wait for a timer in a wake, as docs/expo.md does. That page is one of its sources now.",
+      "head": "f8c254cc1b4c7d5accf65f9674eea82671d0bb30",
+      "outcome": "no-change",
+      "reason": "Only versions, ranges and runs on phones; what the skills teach is the same.",
       "evidence": [
-        "Read docs/expo.md from \"The BackgroundTask scheduler\" on, and the change itself."
+        "Changed: packages/core/skills/durable-jobs/SKILL.md at f8c254cc1b4c7d5accf65f9674eea82671d0bb30"
       ]
     },
     "skill:packages/core/skills/write-adapter/SKILL.md": {
-      "fingerprint": "75993437ee149a2f242d787e0ccaa8a4cdb7c562cbf2a560094aae350702cac4",
+      "fingerprint": "417d9bf7e413981400f8d35e7de99fe1cc301b56d42c2f1d517e8ba9e8a56361",
       "snapshot": {
         "docs/writing-an-adapter.md": "c6100c7b1152069b58ba62156ffafb8da89d6cc4a87602972ef806241062134c",
-        "packages/core/skills/write-adapter/SKILL.md": "10b67dd315950a18f586f19b848973234bbc7dd6a98267f46f6acbc087c2dd85",
+        "packages/core/skills/write-adapter/SKILL.md": "3cce83dfc1c0aa9cf05d95092ff3eca29de0cf5302fad125f7f68495417c449d",
         "packages/core/src/adapter.ts": "3b519f11a6ccb348885d22daf8a033fd3d7a8fe6803791806730a1245cabf38b",
         "packages/core/src/testing/testQueueAdapter.ts": "0282c266e0e5171b8e7e6c95d702ed60e4e22720e4f0dafa28eac6bf9e56d1fb",
         "packages/core/src/types/QueueDatabase.ts": "fc7093fab709d1ee36f5987e33cc0e113ece5e6dbb2ed57bc46404e0d450c711",
@@ -38,13 +38,15 @@
         "packages/core/src/types/SchedulerAdapter.ts": "65a140623d2540c045a7ab70864a67a7ed679a674c63601ee71d536d57eabeb6",
         "packages/core/src/types/ShiftRuntime.ts": "29d71cd7e05539097477badf870324377c96dfcfd144fd4e8a72aec111104013"
       },
-      "head": "b89a2c1af6a2b9f4c79739299b18488b519b858d",
-      "outcome": "updated",
-      "reason": "NetworkProvider and testNetworkProvider are gone. So are the section about network evidence, its mistake and both sources, and the table sends a source of network evidence to an adapter of Reach.",
-      "evidence": ["Read as the difference from 8e60e29 to b89a2c1."]
+      "head": "f8c254cc1b4c7d5accf65f9674eea82671d0bb30",
+      "outcome": "no-change",
+      "reason": "Only versions, ranges and runs on phones; what the skills teach is the same.",
+      "evidence": [
+        "Changed: packages/core/skills/write-adapter/SKILL.md at f8c254cc1b4c7d5accf65f9674eea82671d0bb30"
+      ]
     },
     "planning:_artifacts": {
-      "fingerprint": "7d1794e84ae8fd811dcaa8b7b3999115df75b51ecb486e4512c6337cd4aed212",
+      "fingerprint": "c165834b9d00fb2426cb92b8014a4477aeca8639a23a1c75c672685ba5655f2c",
       "snapshot": {
         "_artifacts/domain_map.yaml": "cc5f632565774f80176e3b4614e5f05d54d49a247690ae8973dffa5c749f6f48",
         "_artifacts/skill_spec.md": "b1c7de5b39ee0796ae786bd90f9f696541a977c8ce37f6bc37242b316d4a1f76",
@@ -56,8 +58,8 @@
         "docs/testing.md": "e69c37c6454264094e94ea3ca96e9e6cc02837609bd45789e4010b42a2f7d854",
         "docs/troubleshooting.md": "f81e8bb0069ca5a04d2fbdc089a7c8e383b7fe727b5c653b6b507f70c1ef8467",
         "docs/writing-an-adapter.md": "c6100c7b1152069b58ba62156ffafb8da89d6cc4a87602972ef806241062134c",
-        "packages/core/skills/durable-jobs/SKILL.md": "3e995b5dfe29a9665f2dc6c74cc76b2843619f84652502d42846baf54f0a0899",
-        "packages/core/skills/write-adapter/SKILL.md": "10b67dd315950a18f586f19b848973234bbc7dd6a98267f46f6acbc087c2dd85",
+        "packages/core/skills/durable-jobs/SKILL.md": "da0382a3fdd35cd5ea287c01a45089a6145a28e32f1b580c7c81c203a83c6cab",
+        "packages/core/skills/write-adapter/SKILL.md": "3cce83dfc1c0aa9cf05d95092ff3eca29de0cf5302fad125f7f68495417c449d",
         "packages/core/src/adapter.ts": "3b519f11a6ccb348885d22daf8a033fd3d7a8fe6803791806730a1245cabf38b",
         "packages/core/src/testing/testQueueAdapter.ts": "0282c266e0e5171b8e7e6c95d702ed60e4e22720e4f0dafa28eac6bf9e56d1fb",
         "packages/core/src/types/EnqueueResult.ts": "f7579aaafdfcbbf2b7da32ad35ae930883ea7b47ac11352e067711552a90da60",
@@ -71,11 +73,11 @@
         "packages/core/src/utils/internal/owners/OwnerHandle.ts": "ac6699aebf9d72ef78a4963bfecddde5ed9609e4d3855a4ad3b3791ce69d6ff5",
         "packages/core/src/utils/task.ts": "86acc3a1031dde372c1928366fa31ac07f9b829481e0b6f82f9f8b22bbfa2556"
       },
-      "head": "de6d7e63304badcb4489e1e081945f8638f09e1c",
-      "outcome": "updated",
-      "reason": "docs/expo.md is a source of durable-jobs, and `intent maintainer sync` wrote it down. The map of tasks and mistakes is the same.",
+      "head": "f8c254cc1b4c7d5accf65f9674eea82671d0bb30",
+      "outcome": "no-change",
+      "reason": "Only versions, ranges and runs on phones; what the skills teach is the same.",
       "evidence": [
-        "Read docs/expo.md from \"The BackgroundTask scheduler\" on, and the change itself."
+        "Changed: packages/core/skills/durable-jobs/SKILL.md, packages/core/skills/write-adapter/SKILL.md at f8c254cc1b4c7d5accf65f9674eea82671d0bb30"
       ]
     },
     "source:packages/adapters/sqlite/src/processChild.fixture.mjs": {
@@ -103,15 +105,15 @@
       ]
     },
     "source:CHANGELOG.md": {
-      "fingerprint": "d1124f349af9e1c92281fd035aa813d891cba301940cfed3e640889f8f87f827",
+      "fingerprint": "af691c15f17acc1a5bbc72b23dcae2745e30384c6ac0517872f8b24508ebde8b",
       "snapshot": {
-        "CHANGELOG.md": "f595431f74a4c843e0057e560b0d4b5097dc4565b2517376327b50415e0f0a33"
+        "CHANGELOG.md": "f6c7898480fb82a042d8ee350095d2f2a6b3790fe36076c9a49d2bd043d9f3ab"
       },
-      "head": "de6d7e63304badcb4489e1e081945f8638f09e1c",
-      "outcome": "updated",
-      "reason": "It names the new sentence of durable-jobs.",
+      "head": "f8c254cc1b4c7d5accf65f9674eea82671d0bb30",
+      "outcome": "no-change",
+      "reason": "Only versions, ranges and runs on phones; what the skills teach is the same.",
       "evidence": [
-        "Read docs/expo.md from \"The BackgroundTask scheduler\" on, and the change itself."
+        "Changed: CHANGELOG.md at f8c254cc1b4c7d5accf65f9674eea82671d0bb30"
       ]
     },
     "source:packages/core/src/laws/Race.fixture.ts": {
@@ -331,15 +333,15 @@
       "evidence": ["Read as the difference from 8e60e29 to b89a2c1."]
     },
     "source:docs/verification.md": {
-      "fingerprint": "e2d9e78b16f7abacf47e5217c95f03438d9f95702bd736b62d1ce8aacde26c07",
+      "fingerprint": "c7d61a77a042de691168abcf7b20a820e24f24fcdc3d0387362bc4b16b62fc20",
       "snapshot": {
-        "docs/verification.md": "9cef1c16f943dad817255c1d0c2a56b3afe9791febc9da82ef3443ac708e1d9a"
+        "docs/verification.md": "57412e513db707bf10ffb6dbe130bc55c0e146e0f8c6bbbe608bf6f4c6defa61"
       },
-      "head": "30828dd00a76b7421cf4712a73e58d0db9f6e92e",
+      "head": "f8c254cc1b4c7d5accf65f9674eea82671d0bb30",
       "outcome": "no-change",
-      "reason": "A page that no skill names as its source. It says what two phones did, now also with op-sqlite on the iPhone. write-adapter maps a driver and leaves the journal to the engine.",
+      "reason": "Only versions, ranges and runs on phones; what the skills teach is the same.",
       "evidence": [
-        "The change was read, and the skills were searched for op-sqlite and phones."
+        "Changed: docs/verification.md at f8c254cc1b4c7d5accf65f9674eea82671d0bb30"
       ]
     },
     "source:eslint.config.js": {
@@ -707,14 +709,16 @@
       "evidence": ["Read as the difference from 8e60e29 to b89a2c1."]
     },
     "source:packages/adapters/react-native/README.md": {
-      "fingerprint": "cf341d1db755a233d316f64c84509412a4ca06fd29e7435644a6b9f9ab89b9f9",
+      "fingerprint": "fa48759c8dae3f3df0bf18c144e5fae8ba9f3cab31ef965e81ae033d00faba39",
       "snapshot": {
-        "packages/adapters/react-native/README.md": "553290a68cc2d2e75407a099583cc376980ff061180be9e4d6bc0626f12d037b"
+        "packages/adapters/react-native/README.md": "e7f11529cd9b1103a38ba2ce6b9860ea4b6817f54bb57509ea77d46654b119f5"
       },
-      "head": "b89a2c1af6a2b9f4c79739299b18488b519b858d",
+      "head": "f8c254cc1b4c7d5accf65f9674eea82671d0bb30",
       "outcome": "no-change",
-      "reason": "It says for people what changed: the network from Reach, durations as texts, two phones. The skills say the same or do not speak about it.",
-      "evidence": ["Read as the difference from 8e60e29 to b89a2c1."]
+      "reason": "Only versions, ranges and runs on phones; what the skills teach is the same.",
+      "evidence": [
+        "Changed: packages/adapters/react-native/README.md at f8c254cc1b4c7d5accf65f9674eea82671d0bb30"
+      ]
     },
     "source:packages/adapters/react-native/src/reactNativeRuntime.test.ts": {
       "fingerprint": "74ea2e9cf6f94fb78619e229be2f96aec4df908d567f2b1b5baea9b421efb936",

@@ -131,6 +131,8 @@ In the afternoon the Expo example of 0.1.0 ran on the iPhone, also as a release 
 - **The kill button.** It was pressed 3 seconds into a report, which was done and confirmed afterwards.
 - **Background delivery.** With the switch on, the app showed the task as registered, and with the switch off as not registered. No wake was waited for in this app.
 
+Later that day `shift-react-native` 0.1.1 ran on both phones with React Native 0.88.2, in a private app on Expo SDK 58.1.5. A job waited in SQLite without a network and ran with one, twice on each phone. The app replaced one on Expo SDK 57 and kept its database. `shift-expo-sqlite` and `shift-expo-background-task` do not take Expo SDK 58 yet.
+
 ## What was never run
 
 - No other phone, and no other version of iOS or Android.
