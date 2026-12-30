@@ -9,6 +9,7 @@
 ## @priemskiyyy/shift - Unreleased
 
 - A native opportunity that its scheduler cuts off reports after the interruption is stored, and counts it as `interrupted`. Before, it reported at once, with a run that had started and not ended. A storage that does not answer holds the report for two seconds at most.
+- The skill `write-adapter` says that a scheduler ends its native callback only after `handle` answered.
 
 ## @priemskiyyy/shift-expo-sqlite 0.1.1 - 2026-12-30
 
