@@ -105,15 +105,15 @@
       ]
     },
     "source:CHANGELOG.md": {
-      "fingerprint": "30204f96cb5d853354a69ade587412e19e269d462fe5ea8857113e192ac0fe7b",
+      "fingerprint": "11f7f5238215067754b50451fc58fb5e2ea02eaa662923af419f7876d8e6ba4a",
       "snapshot": {
-        "CHANGELOG.md": "6a594c7c691dde7a71d0f78ad1cc53f86f87312775894b29bc97dea44e161481"
+        "CHANGELOG.md": "bb67b7a6c5fc4e1d999691a83d39f57683d99aecb6ae10cf8ed08ecd943b58ed"
       },
-      "head": "17333ac75db839bed19eb80d40051d64221e261c",
+      "head": "d58c2a83b4f09f2d920c542f36ffb7f87bae7181",
       "outcome": "no-change",
-      "reason": "Results of phone runs on Expo SDK 58, their journals and two version numbers. No API, option or advice of a skill changed.",
+      "reason": "React Native 0.89 is only a wider range; Linking and AppState are the same there",
       "evidence": [
-        "Changed: CHANGELOG.md at 17333ac75db839bed19eb80d40051d64221e261c"
+        "Changed: CHANGELOG.md at d58c2a83b4f09f2d920c542f36ffb7f87bae7181"
       ]
     },
     "source:packages/core/src/laws/Race.fixture.ts": {
@@ -265,14 +265,16 @@
       "evidence": ["Read as the difference from 8e60e29 to b89a2c1."]
     },
     "source:compatibility.json": {
-      "fingerprint": "97a831e3cff21040fc3118978c94a6632bd827af8ef06ae74146718f8dfbd9ad",
+      "fingerprint": "f1543b33a3bcfaaeea7a186bde40cf86d656deec01ff9bc701ddffb99b9864c7",
       "snapshot": {
-        "compatibility.json": "22001af3b902d516cc8601db00ed4b363ad810b12cec286920aa994bb7287554"
+        "compatibility.json": "38d50b75668c7facb893ff37e4a61f2ab6d5951e6a4c549b875b15fe77ca876f"
       },
-      "head": "30828dd00a76b7421cf4712a73e58d0db9f6e92e",
-      "outcome": "out-of-scope",
-      "reason": "What ran on phones. No skill claims a phone.",
-      "evidence": ["The changed record was read."]
+      "head": "d58c2a83b4f09f2d920c542f36ffb7f87bae7181",
+      "outcome": "no-change",
+      "reason": "React Native 0.89 is only a wider range; Linking and AppState are the same there",
+      "evidence": [
+        "Changed: compatibility.json at d58c2a83b4f09f2d920c542f36ffb7f87bae7181"
+      ]
     },
     "source:docs/api.md": {
       "fingerprint": "2e2492db03813ed9a575a11a4e399c6eead28efad9fde475e846afc26e93070b",
@@ -325,27 +327,27 @@
       "evidence": ["Read as the difference from 8e60e29 to b89a2c1."]
     },
     "source:docs/storage.md": {
-      "fingerprint": "2d30120780ad29b327da53fb3bd3b8829dcadfa07b946221c44d93c5fe83e4ea",
+      "fingerprint": "4125fbe1afc94c7ba6c89045aa3e66883fa9afbd621f48a9b7f217d5a6ed234b",
       "snapshot": {
-        "docs/storage.md": "101d9f0a5e73febda8935dd329c61a7f14a4e486ec2a829504f13f981c2e01f9"
+        "docs/storage.md": "e397c93244e3a6383468b71b0a03e4ae32eb57718b4f6880a9f9ce8e617732a3"
       },
-      "head": "baf7f077023ca80cc9c3ac6a14ffd013823c2f49",
+      "head": "d58c2a83b4f09f2d920c542f36ffb7f87bae7181",
       "outcome": "no-change",
-      "reason": "The skills name no SDK version of Expo; how a queue is set up is the same.",
+      "reason": "React Native 0.89 is only a wider range; Linking and AppState are the same there",
       "evidence": [
-        "Changed: docs/storage.md at baf7f077023ca80cc9c3ac6a14ffd013823c2f49"
+        "Changed: docs/storage.md at d58c2a83b4f09f2d920c542f36ffb7f87bae7181"
       ]
     },
     "source:docs/verification.md": {
-      "fingerprint": "033f91850f95b6ba2afb55d873fd94f02fb5435f191c431222c29a03107e0ad9",
+      "fingerprint": "0610b32745c03010a714f73b128cc05e2c705c4e9c3fc2cec799ebfeed5adf9d",
       "snapshot": {
-        "docs/verification.md": "18d6fd206e741a1e917ffade60e0fc55cbb5697e29e61709ac1b6b5c9ad67607"
+        "docs/verification.md": "96bca2a55cf48c2560f506df220b5041b129460e7a3b5c44dcdc5989d69b2b19"
       },
-      "head": "23681c053f4b5798476066d5dd26cf216fd4da7d",
+      "head": "d58c2a83b4f09f2d920c542f36ffb7f87bae7181",
       "outcome": "no-change",
-      "reason": "One more phone run on Expo SDK 58 and its journal. No advice of a skill changed.",
+      "reason": "React Native 0.89 is only a wider range; Linking and AppState are the same there",
       "evidence": [
-        "Changed: docs/verification.md at 23681c053f4b5798476066d5dd26cf216fd4da7d"
+        "Changed: docs/verification.md at d58c2a83b4f09f2d920c542f36ffb7f87bae7181"
       ]
     },
     "source:eslint.config.js": {
@@ -707,37 +709,39 @@
       "evidence": ["The files are deleted, and no skill has the word NetInfo."]
     },
     "source:packages/adapters/op-sqlite/README.md": {
-      "fingerprint": "4240948b9c54cc84ec4361b39647a27e74f350b637f80a37ce80e0cf8f08edc3",
+      "fingerprint": "16ace0b2454a79f32329446c6255ad3e61c0a7d2ea3ccc0f0ce7e97307bad406",
       "snapshot": {
-        "packages/adapters/op-sqlite/README.md": "b11792e337a8d89d22225b2ac97783bb501d3ac4062cfcb162613e15c8fc6ec9"
+        "packages/adapters/op-sqlite/README.md": "2b20e7747a401d95ae000a0bf2f8f0f1bae83c1f2cf08d3141d79c9e9fd5e7b1"
       },
-      "head": "b89a2c1af6a2b9f4c79739299b18488b519b858d",
+      "head": "d58c2a83b4f09f2d920c542f36ffb7f87bae7181",
       "outcome": "no-change",
-      "reason": "It says for people what changed: the network from Reach, durations as texts, two phones. The skills say the same or do not speak about it.",
-      "evidence": ["Read as the difference from 8e60e29 to b89a2c1."]
+      "reason": "React Native 0.89 is only a wider range; Linking and AppState are the same there",
+      "evidence": [
+        "Changed: packages/adapters/op-sqlite/README.md at d58c2a83b4f09f2d920c542f36ffb7f87bae7181"
+      ]
     },
     "source:packages/adapters/react-native/README.md": {
-      "fingerprint": "fa48759c8dae3f3df0bf18c144e5fae8ba9f3cab31ef965e81ae033d00faba39",
+      "fingerprint": "3ba188927f2281ff5f395b0a7ab00f65c40bbb367f346a16c4cae44990bbdf3c",
       "snapshot": {
-        "packages/adapters/react-native/README.md": "e7f11529cd9b1103a38ba2ce6b9860ea4b6817f54bb57509ea77d46654b119f5"
+        "packages/adapters/react-native/README.md": "df0947a6ff977574c969fd18dc915575d714a1b8da260f33ad28b4278e91daea"
       },
-      "head": "f8c254cc1b4c7d5accf65f9674eea82671d0bb30",
+      "head": "d58c2a83b4f09f2d920c542f36ffb7f87bae7181",
       "outcome": "no-change",
-      "reason": "Only versions, ranges and runs on phones; what the skills teach is the same.",
+      "reason": "React Native 0.89 is only a wider range; Linking and AppState are the same there",
       "evidence": [
-        "Changed: packages/adapters/react-native/README.md at f8c254cc1b4c7d5accf65f9674eea82671d0bb30"
+        "Changed: packages/adapters/react-native/README.md at d58c2a83b4f09f2d920c542f36ffb7f87bae7181"
       ]
     },
     "source:packages/adapters/react-native/src/reactNativeRuntime.test.ts": {
-      "fingerprint": "74ea2e9cf6f94fb78619e229be2f96aec4df908d567f2b1b5baea9b421efb936",
+      "fingerprint": "5f32330bf8fb5ddb7c9dcaaa22d3f6f2caf6f1d9b674d876dd3f0ead0fd6d8e9",
       "snapshot": {
-        "packages/adapters/react-native/src/reactNativeRuntime.test.ts": "9d44951a18d1e823bbd9f5a242359169a73e7d960e12f1c59f7f6e91ab8ce452"
+        "packages/adapters/react-native/src/reactNativeRuntime.test.ts": "50bc1498d695feaa793bed8e80ccdc137e38cf6e986512f43559152d8cb08a0b"
       },
-      "head": "b89a2c1af6a2b9f4c79739299b18488b519b858d",
+      "head": "d58c2a83b4f09f2d920c542f36ffb7f87bae7181",
       "outcome": "no-change",
-      "reason": "Tests that write durations as texts, take the network from Reach or hold a fix. The skills say nothing against what they expect.",
+      "reason": "React Native 0.89 is only a wider range; Linking and AppState are the same there",
       "evidence": [
-        "Read the names of the tests that came and went, and what changed besides the form of a duration."
+        "Changed: packages/adapters/react-native/src/reactNativeRuntime.test.ts at d58c2a83b4f09f2d920c542f36ffb7f87bae7181"
       ]
     },
     "source:packages/adapters/react-native/src/reactNativeRuntime.ts": {
@@ -1219,15 +1223,15 @@
       ]
     },
     "source:packages/core/src/utils/Shift.network.test.ts": {
-      "fingerprint": "c15c799e71f51734d452e9c468aadd2f10585204984a9a527384aeb8fffeeef9",
+      "fingerprint": "039fc6ee3d868254b5c2800088d6792070d7222f2f3320c3b35fae6377a5acce",
       "snapshot": {
-        "packages/core/src/utils/Shift.network.test.ts": "fd65626e37051b77979b95e31144a3bda0bdb93c4f5721db70c366a2b71e5407"
+        "packages/core/src/utils/Shift.network.test.ts": "b79aa17089156ab14afa3b18111842c44272e705d7261a63f381359c55930fc1"
       },
-      "head": "b89a2c1af6a2b9f4c79739299b18488b519b858d",
+      "head": "d58c2a83b4f09f2d920c542f36ffb7f87bae7181",
       "outcome": "no-change",
-      "reason": "Tests that write durations as texts, take the network from Reach or hold a fix. The skills say nothing against what they expect.",
+      "reason": "React Native 0.89 is only a wider range; Linking and AppState are the same there",
       "evidence": [
-        "Read the names of the tests that came and went, and what changed besides the form of a duration."
+        "Changed: packages/core/src/utils/Shift.network.test.ts at d58c2a83b4f09f2d920c542f36ffb7f87bae7181"
       ]
     },
     "source:packages/core/src/utils/Shift.options.contracts.ts": {
@@ -1569,15 +1573,15 @@
       "evidence": ["Read its README and the list of its files."]
     },
     "source:tools/device/README.md": {
-      "fingerprint": "8bebddf05cfbb9f1b555c7dcb76e9d46b7c71ff22d39f1c626f3fa207d3edb17",
+      "fingerprint": "6de09bed702fd09fdae6e1d55203a4ae0ea512deb6b2d4ceb78987532336685b",
       "snapshot": {
-        "tools/device/README.md": "b6d85fcef7787937aceddd6c39f2205ad0699345e64bf09faf05117badca5fe4"
+        "tools/device/README.md": "8a0d90dd856fc14c3e18cc5c4663a2553ed8d20f74fb5957e70524ffc77aec62"
       },
-      "head": "23681c053f4b5798476066d5dd26cf216fd4da7d",
+      "head": "d58c2a83b4f09f2d920c542f36ffb7f87bae7181",
       "outcome": "no-change",
-      "reason": "One more phone run on Expo SDK 58 and its journal. No advice of a skill changed.",
+      "reason": "React Native 0.89 is only a wider range; Linking and AppState are the same there",
       "evidence": [
-        "Changed: tools/device/README.md at 23681c053f4b5798476066d5dd26cf216fd4da7d"
+        "Changed: tools/device/README.md at d58c2a83b4f09f2d920c542f36ffb7f87bae7181"
       ]
     },
     "source:tools/device/app.json": {
@@ -2315,15 +2319,15 @@
       ]
     },
     "source:packages/core/src/utils/Shift.scheduling.test.ts": {
-      "fingerprint": "25abc30ad8559c9758820648b82cb542c6227b897b45191857903c9f39dd383a",
+      "fingerprint": "8f66ed50702addd51fb0b396e20a5ae3b6a6036b2815e2bf543f62f3036495bf",
       "snapshot": {
-        "packages/core/src/utils/Shift.scheduling.test.ts": "d7458de7816640565c7f4df60524b7dc86851e4b974837540372ad4b1ec29e82"
+        "packages/core/src/utils/Shift.scheduling.test.ts": "59d71fa86afed5a3a0a1f928e909274c7aa65405e7abc5444b6703a65bd176ea"
       },
-      "head": "c3f5ad8c36b770f6cdf500054876e536d2b250be",
+      "head": "d58c2a83b4f09f2d920c542f36ffb7f87bae7181",
       "outcome": "no-change",
-      "reason": "Expo SDK 58 and its expiration are the matter of one adapter; what the other guidance teaches is the same.",
+      "reason": "React Native 0.89 is only a wider range; Linking and AppState are the same there",
       "evidence": [
-        "Changed: packages/core/src/utils/Shift.scheduling.test.ts at c3f5ad8c36b770f6cdf500054876e536d2b250be"
+        "Changed: packages/core/src/utils/Shift.scheduling.test.ts at d58c2a83b4f09f2d920c542f36ffb7f87bae7181"
       ]
     },
     "source:tools/device/evidence/galaxy-a14-sdk-58.jsonl": {
@@ -2360,6 +2364,30 @@
       "reason": "One more phone run on Expo SDK 58 and its journal. No advice of a skill changed.",
       "evidence": [
         "Changed: tools/device/evidence/iphone-12-pro-sdk-58-own-wake.jsonl at 23681c053f4b5798476066d5dd26cf216fd4da7d"
+      ]
+    },
+    "source:tools/device/evidence/galaxy-a14-op-sqlite-19.jsonl": {
+      "fingerprint": "2c0ac54688c8a985d15284ea9fcccd405b16135fd0c387bd9925e547cfaef94a",
+      "snapshot": {
+        "tools/device/evidence/galaxy-a14-op-sqlite-19.jsonl": "c3907cee2eb87980844e6759ee3aa7b6ec7bf1738a471a99836acb727f15a8ab"
+      },
+      "head": "d58c2a83b4f09f2d920c542f36ffb7f87bae7181",
+      "outcome": "no-change",
+      "reason": "React Native 0.89 is only a wider range; Linking and AppState are the same there",
+      "evidence": [
+        "Changed: tools/device/evidence/galaxy-a14-op-sqlite-19.jsonl at d58c2a83b4f09f2d920c542f36ffb7f87bae7181"
+      ]
+    },
+    "source:tools/device/evidence/iphone-12-pro-op-sqlite-19.jsonl": {
+      "fingerprint": "b05c61743245d6ac4caea6c8fe6f3426ce8ebb6a28c44486206bfdd063144196",
+      "snapshot": {
+        "tools/device/evidence/iphone-12-pro-op-sqlite-19.jsonl": "cd88569eaa38f85bc537bd1c2b80f00a08aead93245672d5ac1ba86d4ef08c62"
+      },
+      "head": "d58c2a83b4f09f2d920c542f36ffb7f87bae7181",
+      "outcome": "no-change",
+      "reason": "React Native 0.89 is only a wider range; Linking and AppState are the same there",
+      "evidence": [
+        "Changed: tools/device/evidence/iphone-12-pro-op-sqlite-19.jsonl at d58c2a83b4f09f2d920c542f36ffb7f87bae7181"
       ]
     }
   }
