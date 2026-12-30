@@ -3,10 +3,10 @@
   "baseline": "8e60e29d9b5e5dacaaf535ac1c81532004b3d7d2",
   "items": {
     "skill:packages/core/skills/durable-jobs/SKILL.md": {
-      "fingerprint": "f14f04c3cdb7f183f11b322f2dd36915b8cb2bad90ecb32a7b3748b7596585e5",
+      "fingerprint": "350ddf58124a95e6dfe3e73ca712959f21ab6a9436141ceece644c7329b8bb1f",
       "snapshot": {
-        "docs/expo.md": "897b815e43f70056e3a2bc658b5a585d5993535a619d5b161fe47eb876a7baa9",
-        "docs/lifecycle.md": "e4e9b41d03b0bb6ca734dc8abe67080ba8a66439f303c4266b75f3c3ee3ae3fc",
+        "docs/expo.md": "703e98edb3dce517bd7726bf50af460779b613be7644ab7fbe970e08e574e244",
+        "docs/lifecycle.md": "5751098e55b5ca93cdab4c3ebcd112f4e19cad989d9a6bedf9d3ffca5a778fc0",
         "docs/ownership.md": "7dfe1ef520835723ff87313a890b1297c72123e56e4d28b2b9ea04a79a83139a",
         "docs/tasks.md": "aef76d9c6818163cdeea124e841ed439cb3b7423ef4874936a15bb107157cb59",
         "docs/testing.md": "e69c37c6454264094e94ea3ca96e9e6cc02837609bd45789e4010b42a2f7d854",
@@ -19,18 +19,18 @@
         "packages/core/src/utils/internal/owners/OwnerHandle.ts": "ac6699aebf9d72ef78a4963bfecddde5ed9609e4d3855a4ad3b3791ce69d6ff5",
         "packages/core/src/utils/task.ts": "86acc3a1031dde372c1928366fa31ac07f9b829481e0b6f82f9f8b22bbfa2556"
       },
-      "head": "baf7f077023ca80cc9c3ac6a14ffd013823c2f49",
+      "head": "c3f5ad8c36b770f6cdf500054876e536d2b250be",
       "outcome": "no-change",
-      "reason": "The skills name no SDK version of Expo; how a queue is set up is the same.",
+      "reason": "Expo SDK 58 and its expiration are the matter of one adapter; what the other guidance teaches is the same.",
       "evidence": [
-        "Changed: docs/expo.md at baf7f077023ca80cc9c3ac6a14ffd013823c2f49"
+        "Changed: docs/expo.md, docs/lifecycle.md at c3f5ad8c36b770f6cdf500054876e536d2b250be"
       ]
     },
     "skill:packages/core/skills/write-adapter/SKILL.md": {
-      "fingerprint": "417d9bf7e413981400f8d35e7de99fe1cc301b56d42c2f1d517e8ba9e8a56361",
+      "fingerprint": "65b2d62bf102b88e125fc7eff2e47aea255757827fa84bc03c1dbc8c1cab5300",
       "snapshot": {
-        "docs/writing-an-adapter.md": "c6100c7b1152069b58ba62156ffafb8da89d6cc4a87602972ef806241062134c",
-        "packages/core/skills/write-adapter/SKILL.md": "3cce83dfc1c0aa9cf05d95092ff3eca29de0cf5302fad125f7f68495417c449d",
+        "docs/writing-an-adapter.md": "e2ff2f7c983c7141be653fac448ac8944646fd4a82b77ac077e4f3383c957816",
+        "packages/core/skills/write-adapter/SKILL.md": "b7135cdf1b172f97e2e03eef404974bd3d1f20544edafa4927bbdcaaaee8fcf8",
         "packages/core/src/adapter.ts": "3b519f11a6ccb348885d22daf8a033fd3d7a8fe6803791806730a1245cabf38b",
         "packages/core/src/testing/testQueueAdapter.ts": "0282c266e0e5171b8e7e6c95d702ed60e4e22720e4f0dafa28eac6bf9e56d1fb",
         "packages/core/src/types/QueueDatabase.ts": "fc7093fab709d1ee36f5987e33cc0e113ece5e6dbb2ed57bc46404e0d450c711",
@@ -38,28 +38,28 @@
         "packages/core/src/types/SchedulerAdapter.ts": "65a140623d2540c045a7ab70864a67a7ed679a674c63601ee71d536d57eabeb6",
         "packages/core/src/types/ShiftRuntime.ts": "29d71cd7e05539097477badf870324377c96dfcfd144fd4e8a72aec111104013"
       },
-      "head": "f8c254cc1b4c7d5accf65f9674eea82671d0bb30",
-      "outcome": "no-change",
-      "reason": "Only versions, ranges and runs on phones; what the skills teach is the same.",
+      "head": "c3f5ad8c36b770f6cdf500054876e536d2b250be",
+      "outcome": "updated",
+      "reason": "The skill now says that a scheduler ends its native callback after handle answered.",
       "evidence": [
-        "Changed: packages/core/skills/write-adapter/SKILL.md at f8c254cc1b4c7d5accf65f9674eea82671d0bb30"
+        "Changed: docs/writing-an-adapter.md, packages/core/skills/write-adapter/SKILL.md at c3f5ad8c36b770f6cdf500054876e536d2b250be"
       ]
     },
     "planning:_artifacts": {
-      "fingerprint": "91c90256f2bc1d00d0bd90e43a0ceeb479e3aa69f2576bee8a85e9ad59e89a0f",
+      "fingerprint": "288993f86583803b9968bee529abb1dba7c713d1e0f457fe7ccf00df0d832cfd",
       "snapshot": {
         "_artifacts/domain_map.yaml": "cc5f632565774f80176e3b4614e5f05d54d49a247690ae8973dffa5c749f6f48",
         "_artifacts/skill_spec.md": "b1c7de5b39ee0796ae786bd90f9f696541a977c8ce37f6bc37242b316d4a1f76",
         "_artifacts/skill_tree.yaml": "0f2ad6ffc1309e3b79f324320db24b130ed9ecee9b17a2fb196079cd09009522",
-        "docs/expo.md": "897b815e43f70056e3a2bc658b5a585d5993535a619d5b161fe47eb876a7baa9",
-        "docs/lifecycle.md": "e4e9b41d03b0bb6ca734dc8abe67080ba8a66439f303c4266b75f3c3ee3ae3fc",
+        "docs/expo.md": "703e98edb3dce517bd7726bf50af460779b613be7644ab7fbe970e08e574e244",
+        "docs/lifecycle.md": "5751098e55b5ca93cdab4c3ebcd112f4e19cad989d9a6bedf9d3ffca5a778fc0",
         "docs/ownership.md": "7dfe1ef520835723ff87313a890b1297c72123e56e4d28b2b9ea04a79a83139a",
         "docs/tasks.md": "aef76d9c6818163cdeea124e841ed439cb3b7423ef4874936a15bb107157cb59",
         "docs/testing.md": "e69c37c6454264094e94ea3ca96e9e6cc02837609bd45789e4010b42a2f7d854",
         "docs/troubleshooting.md": "f81e8bb0069ca5a04d2fbdc089a7c8e383b7fe727b5c653b6b507f70c1ef8467",
-        "docs/writing-an-adapter.md": "c6100c7b1152069b58ba62156ffafb8da89d6cc4a87602972ef806241062134c",
+        "docs/writing-an-adapter.md": "e2ff2f7c983c7141be653fac448ac8944646fd4a82b77ac077e4f3383c957816",
         "packages/core/skills/durable-jobs/SKILL.md": "da0382a3fdd35cd5ea287c01a45089a6145a28e32f1b580c7c81c203a83c6cab",
-        "packages/core/skills/write-adapter/SKILL.md": "3cce83dfc1c0aa9cf05d95092ff3eca29de0cf5302fad125f7f68495417c449d",
+        "packages/core/skills/write-adapter/SKILL.md": "b7135cdf1b172f97e2e03eef404974bd3d1f20544edafa4927bbdcaaaee8fcf8",
         "packages/core/src/adapter.ts": "3b519f11a6ccb348885d22daf8a033fd3d7a8fe6803791806730a1245cabf38b",
         "packages/core/src/testing/testQueueAdapter.ts": "0282c266e0e5171b8e7e6c95d702ed60e4e22720e4f0dafa28eac6bf9e56d1fb",
         "packages/core/src/types/EnqueueResult.ts": "f7579aaafdfcbbf2b7da32ad35ae930883ea7b47ac11352e067711552a90da60",
@@ -73,11 +73,11 @@
         "packages/core/src/utils/internal/owners/OwnerHandle.ts": "ac6699aebf9d72ef78a4963bfecddde5ed9609e4d3855a4ad3b3791ce69d6ff5",
         "packages/core/src/utils/task.ts": "86acc3a1031dde372c1928366fa31ac07f9b829481e0b6f82f9f8b22bbfa2556"
       },
-      "head": "baf7f077023ca80cc9c3ac6a14ffd013823c2f49",
+      "head": "c3f5ad8c36b770f6cdf500054876e536d2b250be",
       "outcome": "no-change",
-      "reason": "The skills name no SDK version of Expo; how a queue is set up is the same.",
+      "reason": "Expo SDK 58 and its expiration are the matter of one adapter; what the other guidance teaches is the same.",
       "evidence": [
-        "Changed: docs/expo.md at baf7f077023ca80cc9c3ac6a14ffd013823c2f49"
+        "Changed: docs/expo.md, docs/lifecycle.md, docs/writing-an-adapter.md, packages/core/skills/write-adapter/SKILL.md at c3f5ad8c36b770f6cdf500054876e536d2b250be"
       ]
     },
     "source:packages/adapters/sqlite/src/processChild.fixture.mjs": {
@@ -105,15 +105,15 @@
       ]
     },
     "source:CHANGELOG.md": {
-      "fingerprint": "6997e73eabad9049777f9a1078b37c771b21470cffcbe3d1c2d801ee6faa40b7",
+      "fingerprint": "58b56b640294a335fbf59f9cd7c5972d379a1c870c7749c71c236d8c4f081377",
       "snapshot": {
-        "CHANGELOG.md": "9c6ade9b153ee8c2acb15e341d0acbd6b70367d7c2da49f0c282431bd21289e3"
+        "CHANGELOG.md": "019eff755ba12da3a89e4912756ab4fec45e7cad0dc998e7418e11e93531cae7"
       },
-      "head": "baf7f077023ca80cc9c3ac6a14ffd013823c2f49",
+      "head": "c3f5ad8c36b770f6cdf500054876e536d2b250be",
       "outcome": "no-change",
-      "reason": "The skills name no SDK version of Expo; how a queue is set up is the same.",
+      "reason": "Expo SDK 58 and its expiration are the matter of one adapter; what the other guidance teaches is the same.",
       "evidence": [
-        "Changed: CHANGELOG.md at baf7f077023ca80cc9c3ac6a14ffd013823c2f49"
+        "Changed: CHANGELOG.md at c3f5ad8c36b770f6cdf500054876e536d2b250be"
       ]
     },
     "source:packages/core/src/laws/Race.fixture.ts": {
@@ -199,14 +199,16 @@
       ]
     },
     "source:scripts/mutants.mjs": {
-      "fingerprint": "d63fa57894f035b87c3750d458828fb4802309b6849ae3cd5076e3842cd4e82a",
+      "fingerprint": "e3a1eb9c363553494cd16fe416059317e11814afe1eea6bf1b1a0116086f8a63",
       "snapshot": {
-        "scripts/mutants.mjs": "fe7c7a1c0cc0467d4044c54cdea46cfce7be0094ea454b4af5e628925587cd59"
+        "scripts/mutants.mjs": "4ac3ae5a1bc01820ae8bd86126216f5a22f3c9ffcea4c02fcdb8dd67141bc0bb"
       },
-      "head": "b89a2c1af6a2b9f4c79739299b18488b519b858d",
-      "outcome": "out-of-scope",
-      "reason": "A tool of the repository, which no skill describes.",
-      "evidence": ["Read as the difference from 8e60e29 to b89a2c1."]
+      "head": "c3f5ad8c36b770f6cdf500054876e536d2b250be",
+      "outcome": "no-change",
+      "reason": "Expo SDK 58 and its expiration are the matter of one adapter; what the other guidance teaches is the same.",
+      "evidence": [
+        "Changed: scripts/mutants.mjs at c3f5ad8c36b770f6cdf500054876e536d2b250be"
+      ]
     },
     "source:packages/core/src/utils/internal/scheduling/BackgroundController.ts": {
       "fingerprint": "ba265f4d4f6c7dae245c22c667c33b8be79a34114f194c64dd66ea212e71b6d2",
@@ -335,15 +337,15 @@
       ]
     },
     "source:docs/verification.md": {
-      "fingerprint": "ab8193ae2671fca65e91c781f6873fbfc5d892ca85812f83b69530bf990e7c3c",
+      "fingerprint": "79371e17e11be86aff153f4e167592ecaa52584366b9e3727e5f3a4b039f4d12",
       "snapshot": {
-        "docs/verification.md": "48b1931b7ff50f16972803a1d6595c3acf138d64b524839e2e8f9c8668d84db5"
+        "docs/verification.md": "b5de74685d35e3c42463d3298c6e7373cb29107fccfc7a7d54b0d515b7b9b1d4"
       },
-      "head": "baf7f077023ca80cc9c3ac6a14ffd013823c2f49",
+      "head": "c3f5ad8c36b770f6cdf500054876e536d2b250be",
       "outcome": "no-change",
-      "reason": "The skills name no SDK version of Expo; how a queue is set up is the same.",
+      "reason": "Expo SDK 58 and its expiration are the matter of one adapter; what the other guidance teaches is the same.",
       "evidence": [
-        "Changed: docs/verification.md at baf7f077023ca80cc9c3ac6a14ffd013823c2f49"
+        "Changed: docs/verification.md at c3f5ad8c36b770f6cdf500054876e536d2b250be"
       ]
     },
     "source:eslint.config.js": {
@@ -447,25 +449,27 @@
       "evidence": ["Read as the difference from 8e60e29 to b89a2c1."]
     },
     "source:packages/adapters/expo-background-task/README.md": {
-      "fingerprint": "b3315affdce06a4106c7104ef51898f9ea85bb80941d1f0950a9fc186ebf741c",
+      "fingerprint": "92301fff4b8a8e7ec6f72e63213a30168c5336e8d72663579532e9627f5d442a",
       "snapshot": {
-        "packages/adapters/expo-background-task/README.md": "62aec4caaacc22aac13052abc7bdceed4d3713b657882bfad55c3e15b3e8b1f3"
+        "packages/adapters/expo-background-task/README.md": "f77495b0ce26ce61b5a4caf6c0413fb0991841157554e97630eb464e3c49a5de"
       },
-      "head": "b89a2c1af6a2b9f4c79739299b18488b519b858d",
+      "head": "c3f5ad8c36b770f6cdf500054876e536d2b250be",
       "outcome": "no-change",
-      "reason": "It says for people what changed: the network from Reach, durations as texts, two phones. The skills say the same or do not speak about it.",
-      "evidence": ["Read as the difference from 8e60e29 to b89a2c1."]
+      "reason": "Expo SDK 58 and its expiration are the matter of one adapter; what the other guidance teaches is the same.",
+      "evidence": [
+        "Changed: packages/adapters/expo-background-task/README.md at c3f5ad8c36b770f6cdf500054876e536d2b250be"
+      ]
     },
     "source:packages/adapters/expo-background-task/src/expoBackgroundTask.test.ts": {
-      "fingerprint": "09bb7d4e3f9f4b4a38416e0ad4e89999d1db0aa77574d065fc8bae222e040c23",
+      "fingerprint": "ba0d393d1f364b5a532390fa1d45e175f6d4697e7ec5174f9b26f457567b9041",
       "snapshot": {
-        "packages/adapters/expo-background-task/src/expoBackgroundTask.test.ts": "0025ac613c15a38b10f5d13cd4e6ddc9e22fc9dd74e7d8ae4f5f6bc15a9a5294"
+        "packages/adapters/expo-background-task/src/expoBackgroundTask.test.ts": "024926bffc8e8e743773f14a905df9805e7d46ff7d5ecc9be26457a50d87f0d7"
       },
-      "head": "b89a2c1af6a2b9f4c79739299b18488b519b858d",
+      "head": "c3f5ad8c36b770f6cdf500054876e536d2b250be",
       "outcome": "no-change",
-      "reason": "Tests that write durations as texts, take the network from Reach or hold a fix. The skills say nothing against what they expect.",
+      "reason": "Expo SDK 58 and its expiration are the matter of one adapter; what the other guidance teaches is the same.",
       "evidence": [
-        "Read the names of the tests that came and went, and what changed besides the form of a duration."
+        "Changed: packages/adapters/expo-background-task/src/expoBackgroundTask.test.ts at c3f5ad8c36b770f6cdf500054876e536d2b250be"
       ]
     },
     "source:packages/adapters/expo-sqlite/README.md": {
@@ -1387,14 +1391,16 @@
       "evidence": ["Read as the difference from 8e60e29 to b89a2c1."]
     },
     "source:packages/core/src/utils/internal/runtime/Runner.ts": {
-      "fingerprint": "2b797854af583acd8098e72583c3d31fb4ea39ff578147961704bb42a98708ce",
+      "fingerprint": "4999fb2983e19c2646be32a758f7f282b58eda5cc919b3018a99264c01858d53",
       "snapshot": {
-        "packages/core/src/utils/internal/runtime/Runner.ts": "a453c77c0fb656e2503e04391f46783cc14fab9f0bc4c244aff03a3943195db4"
+        "packages/core/src/utils/internal/runtime/Runner.ts": "e1362fa43a89d48edc48e2b651b16a90d6442ae41cf42d99b74f9b51d0653857"
       },
-      "head": "b89a2c1af6a2b9f4c79739299b18488b519b858d",
+      "head": "c3f5ad8c36b770f6cdf500054876e536d2b250be",
       "outcome": "no-change",
-      "reason": "How Shift asks a Reach. write-adapter says that `network` takes a Reach, and durable-jobs teaches no network constraint.",
-      "evidence": ["Read as the difference from 8e60e29 to b89a2c1."]
+      "reason": "Expo SDK 58 and its expiration are the matter of one adapter; what the other guidance teaches is the same.",
+      "evidence": [
+        "Changed: packages/core/src/utils/internal/runtime/Runner.ts at c3f5ad8c36b770f6cdf500054876e536d2b250be"
+      ]
     },
     "source:packages/core/src/utils/internal/runtime/classifyFailure.ts": {
       "fingerprint": "202253b33250b30acdf5deef3747367b2310ab58e156f2d39c2d85b13a6f9f7b",
@@ -2172,6 +2178,150 @@
       "reason": "The skills name no SDK version of Expo; how a queue is set up is the same.",
       "evidence": [
         "Changed: packages/adapters/expo-sqlite/src/conformance.test.ts at baf7f077023ca80cc9c3ac6a14ffd013823c2f49"
+      ]
+    },
+    "source:packages/adapters/expo-background-task/src/expiration.test.ts": {
+      "fingerprint": "4ea113523bdacd549294d2940e5f850902ec653025cf3be0ccbde4e571c9bc40",
+      "snapshot": {
+        "packages/adapters/expo-background-task/src/expiration.test.ts": "5259fdf660f0c96f807dc35679e57cf40fc9d1f71b612320cab6fe1c9b18e50e"
+      },
+      "head": "c3f5ad8c36b770f6cdf500054876e536d2b250be",
+      "outcome": "no-change",
+      "reason": "Expo SDK 58 and its expiration are the matter of one adapter; what the other guidance teaches is the same.",
+      "evidence": [
+        "Changed: packages/adapters/expo-background-task/src/expiration.test.ts at c3f5ad8c36b770f6cdf500054876e536d2b250be"
+      ]
+    },
+    "source:packages/adapters/expo-background-task/src/expoBackgroundTask.contracts.ts": {
+      "fingerprint": "d685ff1619299b29db234654eacf7d1fc976e787cde9311105d06f2da8753ecc",
+      "snapshot": {
+        "packages/adapters/expo-background-task/src/expoBackgroundTask.contracts.ts": "8e2b7cdeb588cde39d58521c609335ce1a3a6dc6e5973afa7a6d98dfaa660826"
+      },
+      "head": "c3f5ad8c36b770f6cdf500054876e536d2b250be",
+      "outcome": "no-change",
+      "reason": "Expo SDK 58 and its expiration are the matter of one adapter; what the other guidance teaches is the same.",
+      "evidence": [
+        "Changed: packages/adapters/expo-background-task/src/expoBackgroundTask.contracts.ts at c3f5ad8c36b770f6cdf500054876e536d2b250be"
+      ]
+    },
+    "source:packages/adapters/expo-background-task/src/expoBackgroundTask.ts": {
+      "fingerprint": "a7a3947b356494ed89bbdcf9bc9609799469de90d8bcaf64e45a60929edb7f21",
+      "snapshot": {
+        "packages/adapters/expo-background-task/src/expoBackgroundTask.ts": "601e9fcdeca74845b362ff16ff6941ef9225fdc4b39eea8c0b14a36567902ea3"
+      },
+      "head": "c3f5ad8c36b770f6cdf500054876e536d2b250be",
+      "outcome": "no-change",
+      "reason": "Expo SDK 58 and its expiration are the matter of one adapter; what the other guidance teaches is the same.",
+      "evidence": [
+        "Changed: packages/adapters/expo-background-task/src/expoBackgroundTask.ts at c3f5ad8c36b770f6cdf500054876e536d2b250be"
+      ]
+    },
+    "source:packages/adapters/expo-background-task/src/fakeExpoBackgroundTask.fixture.ts": {
+      "fingerprint": "349b065cfb36a9b9f6cb10d03dafb3b04ee9e976103d1eca807b157d82a46aa0",
+      "snapshot": {
+        "packages/adapters/expo-background-task/src/fakeExpoBackgroundTask.fixture.ts": "13a598eac209c261b309c1d9d9e21a57689c6a4e0c4226fbcaf595c5862efb42"
+      },
+      "head": "c3f5ad8c36b770f6cdf500054876e536d2b250be",
+      "outcome": "no-change",
+      "reason": "Expo SDK 58 and its expiration are the matter of one adapter; what the other guidance teaches is the same.",
+      "evidence": [
+        "Changed: packages/adapters/expo-background-task/src/fakeExpoBackgroundTask.fixture.ts at c3f5ad8c36b770f6cdf500054876e536d2b250be"
+      ]
+    },
+    "source:packages/adapters/expo-background-task/src/types/internal/ExpoGlobalLike.ts": {
+      "fingerprint": "5dbc1a40b8e61631ba1b6ef5388cecde2957b3b3a64d7008884361a5eddf9513",
+      "snapshot": {
+        "packages/adapters/expo-background-task/src/types/internal/ExpoGlobalLike.ts": "e836433295ea8aa67c1726e31d22f77395d737b033dd173e10e3fe4449d789b9"
+      },
+      "head": "c3f5ad8c36b770f6cdf500054876e536d2b250be",
+      "outcome": "no-change",
+      "reason": "Expo SDK 58 and its expiration are the matter of one adapter; what the other guidance teaches is the same.",
+      "evidence": [
+        "Changed: packages/adapters/expo-background-task/src/types/internal/ExpoGlobalLike.ts at c3f5ad8c36b770f6cdf500054876e536d2b250be"
+      ]
+    },
+    "source:packages/adapters/expo-background-task/src/types/internal/OwnedHost.ts": {
+      "fingerprint": "a512d83c762c8a9f310dcf6078a3c3629c426dd1a80994b60139babbfd354fdf",
+      "snapshot": {
+        "packages/adapters/expo-background-task/src/types/internal/OwnedHost.ts": "b781e7f73745fac70082303fceb0601e18d0cb1d8b0591beb4c84e09fa7131ba"
+      },
+      "head": "c3f5ad8c36b770f6cdf500054876e536d2b250be",
+      "outcome": "no-change",
+      "reason": "Expo SDK 58 and its expiration are the matter of one adapter; what the other guidance teaches is the same.",
+      "evidence": [
+        "Changed: packages/adapters/expo-background-task/src/types/internal/OwnedHost.ts at c3f5ad8c36b770f6cdf500054876e536d2b250be"
+      ]
+    },
+    "source:packages/adapters/expo-background-task/src/types/internal/TaskBinding.ts": {
+      "fingerprint": "476f1c23569292c49593175dce36507094688daa32658c0c12109fd57c0f5199",
+      "snapshot": {
+        "packages/adapters/expo-background-task/src/types/internal/TaskBinding.ts": "49bfb1890c05b48077879448301eb7c41835083bfd7a17168551e45533631296"
+      },
+      "head": "c3f5ad8c36b770f6cdf500054876e536d2b250be",
+      "outcome": "no-change",
+      "reason": "Expo SDK 58 and its expiration are the matter of one adapter; what the other guidance teaches is the same.",
+      "evidence": [
+        "Changed: packages/adapters/expo-background-task/src/types/internal/TaskBinding.ts at c3f5ad8c36b770f6cdf500054876e536d2b250be"
+      ]
+    },
+    "source:packages/adapters/expo-background-task/src/utils/constants/expoBackgroundTask.ts": {
+      "fingerprint": "a799713a651319cbd4c101417f1e0138568058c2508db8246e558efc0ae9caf9",
+      "snapshot": {
+        "packages/adapters/expo-background-task/src/utils/constants/expoBackgroundTask.ts": "9ffd949c3eca0c4ed70584a5ca96b6c097f2bf34cbb016c72f9702bdb0c70fac"
+      },
+      "head": "c3f5ad8c36b770f6cdf500054876e536d2b250be",
+      "outcome": "no-change",
+      "reason": "Expo SDK 58 and its expiration are the matter of one adapter; what the other guidance teaches is the same.",
+      "evidence": [
+        "Changed: packages/adapters/expo-background-task/src/utils/constants/expoBackgroundTask.ts at c3f5ad8c36b770f6cdf500054876e536d2b250be"
+      ]
+    },
+    "source:packages/adapters/expo-background-task/src/utils/createTaskCallback.ts": {
+      "fingerprint": "903f33866b0ec4aa980036fceb298897081386e795c1a14fd01cfed198c253b9",
+      "snapshot": {
+        "packages/adapters/expo-background-task/src/utils/createTaskCallback.ts": "fa766e3822e232394784d6eda04be4cf970f22444c2426d588c4b38eb297e452"
+      },
+      "head": "c3f5ad8c36b770f6cdf500054876e536d2b250be",
+      "outcome": "no-change",
+      "reason": "Expo SDK 58 and its expiration are the matter of one adapter; what the other guidance teaches is the same.",
+      "evidence": [
+        "Changed: packages/adapters/expo-background-task/src/utils/createTaskCallback.ts at c3f5ad8c36b770f6cdf500054876e536d2b250be"
+      ]
+    },
+    "source:packages/adapters/expo-background-task/src/utils/getExpiration.ts": {
+      "fingerprint": "4f1cd76d0fe7983ebd2a4d6abd5f09bed28986d3866346a241fc050577635cd1",
+      "snapshot": {
+        "packages/adapters/expo-background-task/src/utils/getExpiration.ts": "eafc1f03e5ced2050015c21d78c4751b571bd04c06bce73b63053bc59ddab94a"
+      },
+      "head": "c3f5ad8c36b770f6cdf500054876e536d2b250be",
+      "outcome": "no-change",
+      "reason": "Expo SDK 58 and its expiration are the matter of one adapter; what the other guidance teaches is the same.",
+      "evidence": [
+        "Changed: packages/adapters/expo-background-task/src/utils/getExpiration.ts at c3f5ad8c36b770f6cdf500054876e536d2b250be"
+      ]
+    },
+    "source:packages/adapters/expo-background-task/src/utils/getTaskObservation.ts": {
+      "fingerprint": "f3d0e19153b32cbf17c004003c76141889b52e44e3453a62c2d73ad49bd0ae4c",
+      "snapshot": {
+        "packages/adapters/expo-background-task/src/utils/getTaskObservation.ts": "7346a649d9e27e9831a454a89b38e6f41e8c5b0db9c5cf8f915f5a6185f10fce"
+      },
+      "head": "c3f5ad8c36b770f6cdf500054876e536d2b250be",
+      "outcome": "no-change",
+      "reason": "Expo SDK 58 and its expiration are the matter of one adapter; what the other guidance teaches is the same.",
+      "evidence": [
+        "Changed: packages/adapters/expo-background-task/src/utils/getTaskObservation.ts at c3f5ad8c36b770f6cdf500054876e536d2b250be"
+      ]
+    },
+    "source:packages/core/src/utils/Shift.scheduling.test.ts": {
+      "fingerprint": "25abc30ad8559c9758820648b82cb542c6227b897b45191857903c9f39dd383a",
+      "snapshot": {
+        "packages/core/src/utils/Shift.scheduling.test.ts": "d7458de7816640565c7f4df60524b7dc86851e4b974837540372ad4b1ec29e82"
+      },
+      "head": "c3f5ad8c36b770f6cdf500054876e536d2b250be",
+      "outcome": "no-change",
+      "reason": "Expo SDK 58 and its expiration are the matter of one adapter; what the other guidance teaches is the same.",
+      "evidence": [
+        "Changed: packages/core/src/utils/Shift.scheduling.test.ts at c3f5ad8c36b770f6cdf500054876e536d2b250be"
       ]
     }
   }
