@@ -229,14 +229,16 @@
       "evidence": ["Read as the difference from 8e60e29 to b89a2c1."]
     },
     "source:README.md": {
-      "fingerprint": "fa5eb0570159f0c61bf415a5bed5daa0a379b3fd720e2c64a944b313b42efac3",
+      "fingerprint": "6b3352643fae5dcc70074edb4a28af743fe1ce6182659ad46bb2073a46ef5dd6",
       "snapshot": {
-        "README.md": "3711f05289c58a124b568f02038fec0c0af72ba183347e6051f44b6ac59afef2"
+        "README.md": "4a326d7bbd318bf63cedd884df023f36df0ed97c2524e5826977167a99f52809"
       },
-      "head": "b89a2c1af6a2b9f4c79739299b18488b519b858d",
+      "head": "ce1b286048be75ca9f874c985506f009cc670185",
       "outcome": "no-change",
-      "reason": "It says for people what changed: the network from Reach, durations as texts, two phones. The skills say the same or do not speak about it.",
-      "evidence": ["Read as the difference from 8e60e29 to b89a2c1."]
+      "reason": "It says on how many days the phones ran. No skill speaks about that.",
+      "evidence": [
+        "The changed sentence was read, and the skills were searched for phones and wakes."
+      ]
     },
     "source:RELEASING.md": {
       "fingerprint": "5cae7e651594931438fea35ffac1a209de907012b24d1128ee9738ff84206b54",
@@ -259,14 +261,14 @@
       "evidence": ["Read as the difference from 8e60e29 to b89a2c1."]
     },
     "source:compatibility.json": {
-      "fingerprint": "e703ab386b00001ad78dcf56c8b0adc71306dab625b0bc50d2e0cb13e7d6ea64",
+      "fingerprint": "5b2f9b671dd8dd4b03407ef98cc99bd2c2ad55873d6e96b9474b12c7e993e8fa",
       "snapshot": {
-        "compatibility.json": "c4ae7f09f7df04963a57752fa120f4f45d114c147901bf80299e44b887a57368"
+        "compatibility.json": "847ae524e30c9812d46ee7b8dc25554c89972ee5ba977071d146d3f81bc24cb1"
       },
-      "head": "b89a2c1af6a2b9f4c79739299b18488b519b858d",
+      "head": "ce1b286048be75ca9f874c985506f009cc670185",
       "outcome": "out-of-scope",
       "reason": "What ran on phones. No skill claims a phone.",
-      "evidence": ["Read as the difference from 8e60e29 to b89a2c1."]
+      "evidence": ["The changed records were read."]
     },
     "source:docs/api.md": {
       "fingerprint": "2e2492db03813ed9a575a11a4e399c6eead28efad9fde475e846afc26e93070b",
@@ -329,14 +331,16 @@
       "evidence": ["Read as the difference from 8e60e29 to b89a2c1."]
     },
     "source:docs/verification.md": {
-      "fingerprint": "db271fc512acdc3160943faef9e45b9e4b7cc825e523e7be82aff6d6b5656cf8",
+      "fingerprint": "f03f364eb0e4ac4011fea25851610cb9c9d92ccc6f3588cdde8df0025b5add79",
       "snapshot": {
-        "docs/verification.md": "add897e2ed7d2229377e12606205e5a1cb2f8cba71c5398b5eea17e2472565de"
+        "docs/verification.md": "35426192ade16587a3b49b50836070a0cac195579a5959758501b889093cb8a8"
       },
-      "head": "b89a2c1af6a2b9f4c79739299b18488b519b858d",
+      "head": "ce1b286048be75ca9f874c985506f009cc670185",
       "outcome": "no-change",
-      "reason": "A page that no skill names as its source. It says the network from Reach and durations as texts, as the skills do.",
-      "evidence": ["Read as the difference from 8e60e29 to b89a2c1."]
+      "reason": "A page that no skill names as its source. It says what two phones did in an evening and a night. durable-jobs says about wakes what docs/expo.md says, and that did not change.",
+      "evidence": [
+        "The change was read beside the section about wakes in durable-jobs."
+      ]
     },
     "source:eslint.config.js": {
       "fingerprint": "474da5160cef13135c7a2fc66b31ecbdb3afcca1b29cc8ac7bf80b946e3bb263",
@@ -1551,14 +1555,14 @@
       "evidence": ["Read its README and the list of its files."]
     },
     "source:tools/device/README.md": {
-      "fingerprint": "5e19d77d8704b562588ca65bcea38fa87c55bd30c1de7ab29962b46740ea7d4c",
+      "fingerprint": "bac495ca55f7d10d9f6171a355b385c648411ed2259155d70fc2092b921b486a",
       "snapshot": {
-        "tools/device/README.md": "6f25b5521176c2ed48c031acba23375bcd265a09d455eec8893de9b3bbf1694f"
+        "tools/device/README.md": "2b6ee3e576bae22141f7d066028dc0a79e9c470ff7cb39979b41220cf7d42951"
       },
-      "head": "b89a2c1af6a2b9f4c79739299b18488b519b858d",
+      "head": "ce1b286048be75ca9f874c985506f009cc670185",
       "outcome": "out-of-scope",
       "reason": "The private app that collects evidence on phones. It is in no package, and no skill speaks about it.",
-      "evidence": ["Read its README and the list of its files."]
+      "evidence": ["Its README and the lines of the journal were read."]
     },
     "source:tools/device/app.json": {
       "fingerprint": "19e6110ac632d1176d8f1af659e88c9f21f0e30c2731340c75e87bb9ec9100af",
@@ -2109,6 +2113,36 @@
       "outcome": "out-of-scope",
       "reason": "The private app that collects evidence on phones. It is in no package, and no skill speaks about it.",
       "evidence": ["Read its README and the list of its files."]
+    },
+    "source:tools/device/evidence/galaxy-a14-evening.jsonl": {
+      "fingerprint": "7045a2e9ef4d916da695b2e71247bf4cef20d0bfc49226843422fe182773c8bc",
+      "snapshot": {
+        "tools/device/evidence/galaxy-a14-evening.jsonl": "3b5d2466d2c9a7264034777a37cd27e89c9d5a2d26d8b737e267321cf6c7f693"
+      },
+      "head": "ce1b286048be75ca9f874c985506f009cc670185",
+      "outcome": "out-of-scope",
+      "reason": "The private app that collects evidence on phones. It is in no package, and no skill speaks about it.",
+      "evidence": ["Its README and the lines of the journal were read."]
+    },
+    "source:tools/device/evidence/iphone-12-pro-evening.jsonl": {
+      "fingerprint": "92d28f310fb4fbc6c665b680162b399661cab1cf56379c9f4e42dfdee3677aed",
+      "snapshot": {
+        "tools/device/evidence/iphone-12-pro-evening.jsonl": "a4eb13ea6d877aa5d8c22b787119778f1bb312800454580c64fb444254bc2369"
+      },
+      "head": "ce1b286048be75ca9f874c985506f009cc670185",
+      "outcome": "out-of-scope",
+      "reason": "The private app that collects evidence on phones. It is in no package, and no skill speaks about it.",
+      "evidence": ["Its README and the lines of the journal were read."]
+    },
+    "source:tools/device/evidence/iphone-12-pro-night.jsonl": {
+      "fingerprint": "35d28ee6ffd13a25f07f739b2ec14409de6c271c1ef262006d96346bee185efc",
+      "snapshot": {
+        "tools/device/evidence/iphone-12-pro-night.jsonl": "55467a41d06d316ab39ff8db6934435e063bb7bb7ecfebd7b3c497a389344bff"
+      },
+      "head": "ce1b286048be75ca9f874c985506f009cc670185",
+      "outcome": "out-of-scope",
+      "reason": "The private app that collects evidence on phones. It is in no package, and no skill speaks about it.",
+      "evidence": ["Its README and the lines of the journal were read."]
     }
   }
 }
