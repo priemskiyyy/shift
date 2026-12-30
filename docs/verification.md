@@ -135,10 +135,18 @@ Later that day `shift-react-native` 0.1.1 ran on both phones with React Native 0
 
 `shift-expo-sqlite` 0.1.1 ran in the same apps with `expo-sqlite` 58.0.20. Both phones loaded SQLite 3.53.3 and used the WAL journal, also for the file that the app on SDK 57 had written with DELETE. In the Expo example on SDK 58 the process was ended hard about 3 seconds into a report of six pages, with `SIGKILL` on the iPhone and `am force-stop` on the Galaxy. After the start the job still stood as running, with 2 pages sent on the iPhone and 1 on the Galaxy. After the lease of a minute it was done, and the new process had sent only the pages that were missing. That an app on SDK 57 refuses the converted file was seen on a simulator and an emulator.
 
+`shift-expo-background-task` 0.1.1 with `shift` 0.1.1 ran in the evidence app on Expo SDK 58.1.5 the same evening, on both phones:
+
+- **An expiration on iOS.** Apple's debug trigger said that the time was up 0.4 seconds after the callback began, in seven launches in the background. Each time JavaScript heard it after 2 or 3 milliseconds. All eight interruptions were stored within 20 milliseconds, and the callback ended after them. Later the app was opened, and both jobs succeeded.
+- **A suspended app on iOS.** With the trigger set to 3 seconds iOS suspended the app before it, within about a second of the launch. The next process took the two jobs over after their lease.
+- **Wakes on Android.** The operating system began three by itself, about 15 minutes apart, each in a new process after `am kill`. Two of them ran a plain job and a gated one, the third had none due, and each callback ended in less than 0.6 seconds. A wake that was forced over adb while the app was hidden ran both jobs too.
+- **The soft budget on Android.** In a process that a wake had started, the interruption was stored after 19 seconds, and then the callback ended. With the app open and hidden the timers stopped about five seconds after it was hidden, as on SDK 57, and the budget with them. The callback ended 8 milliseconds after the app was opened again.
+- **No wake from iOS itself.** The phone held the request, but iOS began no wake in the 51 minutes in which it was looked for. The native code that asks for one is the same in `expo-background-task` 57.0.21 and 58.0.16.
+
 ## What was never run
 
 - No other phone, and no other version of iOS or Android.
-- `shift-expo-background-task` with Expo SDK 58 on a phone, and so an expiration that reaches JavaScript. That SDK hands it over on iOS from `expo-background-task` 58.0.16. This is read in its source, and the tests use a fake.
+- An update from Expo SDK 57 to 58 with `shift-expo-background-task` in the app, and a wake or an expiration that iOS begins by itself on SDK 58.
 - With the network from Reach: a wake without a network on the iPhone, and `internet: "reported"` on either phone.
 - Battery behavior and memory use are not measured. How often a system wakes an app was counted in one night and one morning on one iPhone, and that promises nothing for another day or phone.
 
