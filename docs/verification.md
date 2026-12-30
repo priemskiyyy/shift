@@ -135,6 +135,8 @@ In the afternoon the Expo example of 0.1.0 ran on the iPhone, also as a release 
 
 Later that day `shift-react-native` 0.1.1 ran on both phones with React Native 0.88.2, in a private app on Expo SDK 58.1.5. A job waited in SQLite without a network and ran with one, twice on each phone. The app replaced one on Expo SDK 57 and kept its database.
 
+`shift-react-native` 0.1.1 also ran on both phones with React Native 0.89.1, in that app on the beta of Expo SDK 59 (59.0.7), on Android with R8. The job waited without a network and ran with one, twice on each phone.
+
 `shift-expo-sqlite` 0.1.1 ran in the same apps with `expo-sqlite` 58.0.20. Both phones loaded SQLite 3.53.3 and used the WAL journal, also for the file that the app on SDK 57 had written with DELETE. In the Expo example on SDK 58 the process was ended hard about 3 seconds into a report of six pages, with `SIGKILL` on the iPhone and `am force-stop` on the Galaxy. After the start the job still stood as running, with 2 pages sent on the iPhone and 1 on the Galaxy. After the lease of a minute it was done, and the new process had sent only the pages that were missing. That an app on SDK 57 refuses the converted file was seen on a simulator and an emulator.
 
 `shift-expo-background-task` 0.1.1 with `shift` 0.1.1 ran in the evidence app on Expo SDK 58.1.5 the same evening, on both phones:
