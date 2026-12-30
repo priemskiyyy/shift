@@ -1,5 +1,9 @@
 # Changelog
 
+## @priemskiyyy/shift-react-native - Unreleased
+
+- It takes React Native 0.88 too, which Expo SDK 58 brings. Nothing else changes.
+
 ## @priemskiyyy/shift 0.1.0 - 2026-12-30
 
 The first stable version. Its code is that of 0.1.0-rc.2. [Verification](docs/verification.md) says what ran on an iPhone and on a Galaxy, and what did not.
