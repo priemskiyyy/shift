@@ -31,27 +31,41 @@ export const createTaskCallback =
     const controller = current.runtime.createAbortController();
     let subscription: { remove: () => void } | null = null;
 
-    // The pinned SDK never emits this event on iOS (its notification carries no payload), so expiration stays soft-only.
+    // Expo hands the expiration over from SDK 58. In 57 it drops the event, and the listener only waits.
     if (platform === "ios" && sdk.addExpirationListener !== undefined) {
       try {
         subscription = sdk.addExpirationListener(() => controller.abort());
       } catch {
+        owned.expiration = "soft-only";
         current.diagnostic("NATIVE_EXPIRATION_UNAVAILABLE");
       }
     }
 
     try {
+      const serviced = current.handle({
+        id: event.executionInfo.eventId,
+        source: "native",
+        signal: controller.signal,
+        budget: EXPO_BACKGROUND_TASK.budget,
+      });
+
       const report = await withinBudget(
         current.runtime,
-        current.handle({
-          id: event.executionInfo.eventId,
-          source: "native",
-          signal: controller.signal,
-          budget: EXPO_BACKGROUND_TASK.budget,
-        }),
+        serviced,
         EXPO_BACKGROUND_TASK.budget,
         controller.signal,
-      );
+      ).catch((error: Error) => {
+        if (!controller.signal.aborted) {
+          throw error;
+        }
+
+        // The host answers once it stored what the expiration cut off, so the callback ends after that.
+        return withinBudget(
+          current.runtime,
+          serviced,
+          EXPO_BACKGROUND_TASK.expirationGrace,
+        );
+      });
 
       if (report.infrastructure > 0) {
         return failed;

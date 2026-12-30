@@ -1,5 +1,15 @@
 # Changelog
 
+## @priemskiyyy/shift-expo-background-task - Unreleased
+
+- It takes Expo SDK 58 too: `expo-background-task` from 58.0.16 and `expo-task-manager` from 58.0.14. On SDK 57 nothing changes.
+- On iOS with SDK 58 it hears that the system ends a wake early. The signal of the running handler is aborted at once, and the job is queued again and need not wait for its lease. `observed.expiration` says `"native"` there, and `"soft-only"` everywhere else as before.
+- An expired callback ends after the interruption is stored, or after two seconds. That needs the next release of `@priemskiyyy/shift`. With 0.1.0 it ends at once, and the interruption is stored right after.
+
+## @priemskiyyy/shift - Unreleased
+
+- A native opportunity that its scheduler cuts off reports after the interruption is stored, and counts it as `interrupted`. Before, it reported at once, with a run that had started and not ended. A storage that does not answer holds the report for two seconds at most.
+
 ## @priemskiyyy/shift-expo-sqlite 0.1.1 - 2026-12-30
 
 - It takes `expo-sqlite` of Expo SDK 58 too. That one brings SQLite 3.53.3, so the queue uses the WAL journal there. The jobs of an app on SDK 57 are kept: its file is converted when it is opened for the first time.
