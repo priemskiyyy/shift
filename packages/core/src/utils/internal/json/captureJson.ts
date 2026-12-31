@@ -115,7 +115,8 @@ export const captureJson = <TValue>(
 
       const prototype: object | null = Object.getPrototypeOf(child);
 
-      if (prototype !== Object.prototype && prototype !== null) {
+      // Another realm, such as the one of fetch in a test with Jest, has an Object.prototype of its own.
+      if (prototype !== null && Object.getPrototypeOf(prototype) !== null) {
         return invalid(
           "is not a plain object (a class instance or a Date)",
           path,

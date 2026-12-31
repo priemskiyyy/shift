@@ -72,6 +72,13 @@ export const mutants = [
     tests: ["packages/core/src/utils/Shift.regressions.test.ts"],
   },
   {
+    describes: "plain data of another realm is no plain data",
+    file: "packages/core/src/utils/internal/json/captureJson.ts",
+    find: "Object.getPrototypeOf(prototype) !== null",
+    replace: "prototype !== Object.prototype",
+    tests: ["packages/core/src/utils/Shift.regressions.test.ts"],
+  },
+  {
     describes: "a quarantined job is quarantined again",
     file: "packages/core/src/utils/internal/runtime/migrate.ts",
     find: '      job.lifecycle.state !== "quarantined"',
