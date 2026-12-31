@@ -1,3 +1,4 @@
+import { runInNewContext } from "node:vm";
 import { expect, test } from "vitest";
 import { z } from "zod";
 
@@ -277,6 +278,37 @@ test("payload keys named __proto__ are rejected instead of being dropped on pers
   expect(
     await jobs.task("work").enqueue(JSON.parse('{"a":1,"__proto__":2}')),
   ).toMatchObject({ status: "rejected", error: { code: "VALIDATION" } });
+  await jobs.dispose();
+});
+
+test("plain data of another realm is accepted, and its Date, Map or class instance is not", async () => {
+  const jobs = createShift({
+    namespace: "realms",
+    tasks: {
+      work: task({ version: 1, input: z.any(), run: () => {} }),
+    },
+  });
+
+  const enqueue = (source: string) =>
+    jobs.task("work").enqueue(runInNewContext(source));
+
+  const job = accepted(await enqueue("({ page: { ids: [1, 2] } })"));
+
+  expect(await job.read()).toMatchObject({
+    value: { input: { page: { ids: [1, 2] } } },
+  });
+
+  for (const source of [
+    "({ at: new Date(0) })",
+    "({ seen: new Map() })",
+    "({ draft: new (class Draft {})() })",
+  ]) {
+    expect(await enqueue(source)).toMatchObject({
+      status: "rejected",
+      error: { code: "VALIDATION" },
+    });
+  }
+
   await jobs.dispose();
 });
 
