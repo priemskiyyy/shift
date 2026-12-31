@@ -1,5 +1,10 @@
 # Changelog
 
+## @priemskiyyy/shift 0.1.2 - 2026-12-31
+
+- Plain data of another JavaScript realm is plain data. A test in Jest runs in a realm of its own, so what `await response.json()` and `structuredClone()` give there comes from another one. `enqueue` rejected it with `VALIDATION`, as "not a plain object". `saveCheckpoint` refused it, and a job with such an output was quarantined with `INVALID_OUTPUT`. All three take it now. A Date, a Map and a class instance are refused as before.
+- A finished app is hardly affected, because it has one realm. Tests in Jest are, and code that runs in several realms.
+
 ## @priemskiyyy/shift-react-native 0.1.2 - 2026-12-30
 
 - It takes React Native 0.89 too.

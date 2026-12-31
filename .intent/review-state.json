@@ -105,15 +105,15 @@
       ]
     },
     "source:CHANGELOG.md": {
-      "fingerprint": "11f7f5238215067754b50451fc58fb5e2ea02eaa662923af419f7876d8e6ba4a",
+      "fingerprint": "606d05570d409e2b925451a4c3fafcc87166eabae78b57a914256cecdd7b0349",
       "snapshot": {
-        "CHANGELOG.md": "bb67b7a6c5fc4e1d999691a83d39f57683d99aecb6ae10cf8ed08ecd943b58ed"
+        "CHANGELOG.md": "10b65b7482675f461429ae60973dbff1566c2c530c6e6a942483165f9588e54f"
       },
-      "head": "d58c2a83b4f09f2d920c542f36ffb7f87bae7181",
+      "head": "1353ce28ddb2f830045a95c121ab7077aec7cfce",
       "outcome": "no-change",
-      "reason": "React Native 0.89 is only a wider range; Linking and AppState are the same there",
+      "reason": "Plain data of another JavaScript realm is taken as plain data. No API, option or advice of a skill changed.",
       "evidence": [
-        "Changed: CHANGELOG.md at d58c2a83b4f09f2d920c542f36ffb7f87bae7181"
+        "Changed: CHANGELOG.md at 1353ce28ddb2f830045a95c121ab7077aec7cfce"
       ]
     },
     "source:packages/core/src/laws/Race.fixture.ts": {
@@ -199,15 +199,15 @@
       ]
     },
     "source:scripts/mutants.mjs": {
-      "fingerprint": "e3a1eb9c363553494cd16fe416059317e11814afe1eea6bf1b1a0116086f8a63",
+      "fingerprint": "e3e9cd7327747cfb59f1d86f89f450606188ea55da29facb2c5cb59d1d87ed96",
       "snapshot": {
-        "scripts/mutants.mjs": "4ac3ae5a1bc01820ae8bd86126216f5a22f3c9ffcea4c02fcdb8dd67141bc0bb"
+        "scripts/mutants.mjs": "33f93e796889224f2d10ec1539f8da44b8a40eaf83039ef0951118318aa29930"
       },
-      "head": "c3f5ad8c36b770f6cdf500054876e536d2b250be",
+      "head": "1353ce28ddb2f830045a95c121ab7077aec7cfce",
       "outcome": "no-change",
-      "reason": "Expo SDK 58 and its expiration are the matter of one adapter; what the other guidance teaches is the same.",
+      "reason": "Plain data of another JavaScript realm is taken as plain data. No API, option or advice of a skill changed.",
       "evidence": [
-        "Changed: scripts/mutants.mjs at c3f5ad8c36b770f6cdf500054876e536d2b250be"
+        "Changed: scripts/mutants.mjs at 1353ce28ddb2f830045a95c121ab7077aec7cfce"
       ]
     },
     "source:packages/core/src/utils/internal/scheduling/BackgroundController.ts": {
@@ -1247,15 +1247,15 @@
       ]
     },
     "source:packages/core/src/utils/Shift.regressions.test.ts": {
-      "fingerprint": "0958fdfdd76bd8d80b5b08e3abae78aa3f63b13de9184e078c86fe35c2006059",
+      "fingerprint": "76a03f2d1f57900a8a62581371589f15cd0c2d2ff89b8487d0da0924e079802d",
       "snapshot": {
-        "packages/core/src/utils/Shift.regressions.test.ts": "19536014647e64e497512ce5da5c829644e8ded1402ff0594e0132ab4a3932d5"
+        "packages/core/src/utils/Shift.regressions.test.ts": "3ae4118b86be988798fe14dde632f05e2b3d86fb80ec30951340c32040c04c8f"
       },
-      "head": "b89a2c1af6a2b9f4c79739299b18488b519b858d",
+      "head": "1353ce28ddb2f830045a95c121ab7077aec7cfce",
       "outcome": "no-change",
-      "reason": "Tests that write durations as texts, take the network from Reach or hold a fix. The skills say nothing against what they expect.",
+      "reason": "Plain data of another JavaScript realm is taken as plain data. No API, option or advice of a skill changed.",
       "evidence": [
-        "Read the names of the tests that came and went, and what changed besides the form of a duration."
+        "Changed: packages/core/src/utils/Shift.regressions.test.ts at 1353ce28ddb2f830045a95c121ab7077aec7cfce"
       ]
     },
     "source:packages/core/src/utils/Shift.resilience.test.ts": {
@@ -2388,6 +2388,18 @@
       "reason": "React Native 0.89 is only a wider range; Linking and AppState are the same there",
       "evidence": [
         "Changed: tools/device/evidence/iphone-12-pro-op-sqlite-19.jsonl at d58c2a83b4f09f2d920c542f36ffb7f87bae7181"
+      ]
+    },
+    "source:packages/core/src/utils/internal/json/captureJson.ts": {
+      "fingerprint": "eabd280ed581effb0640217196cad00655a17eede18b7f2bfa885a01afac4bb0",
+      "snapshot": {
+        "packages/core/src/utils/internal/json/captureJson.ts": "79ac99948581745ca5d5219e77ce066349d5d16468ca94195379c3b2b999ddf4"
+      },
+      "head": "1353ce28ddb2f830045a95c121ab7077aec7cfce",
+      "outcome": "no-change",
+      "reason": "Plain data of another JavaScript realm is taken as plain data. No API, option or advice of a skill changed.",
+      "evidence": [
+        "Changed: packages/core/src/utils/internal/json/captureJson.ts at 1353ce28ddb2f830045a95c121ab7077aec7cfce"
       ]
     }
   }
