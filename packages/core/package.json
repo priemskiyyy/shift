@@ -1,6 +1,6 @@
 {
   "name": "@priemskiyyy/shift",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Durable, typed, observable jobs for React Native.",
   "type": "module",
   "license": "MIT",
