@@ -8,7 +8,7 @@
     "lint:typescript": "tsc --noEmit -p . && ../typescript-7/node_modules/.bin/tsc --noEmit -p ."
   },
   "dependencies": {
-    "@op-engineering/op-sqlite": "18.2.5",
+    "@op-engineering/op-sqlite": "19.1.1",
     "@priemskiyyy/reach": "0.1.0",
     "@priemskiyyy/reach-netinfo": "0.1.0",
     "@priemskiyyy/shift": "workspace:*",
