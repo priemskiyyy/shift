@@ -36,10 +36,10 @@ importers:
         version: 0.1.0(@priemskiyyy/reach@0.1.0)
       '@priemskiyyy/reach-netinfo':
         specifier: 0.1.0
-        version: 0.1.0(@priemskiyyy/reach@0.1.0)(@react-native-community/netinfo@12.0.1(react-native@0.86.3(@babel/core@7.29.7)(@types/react@19.2.17)(react@19.2.3))(react@19.2.3))
+        version: 0.1.0(@priemskiyyy/reach@0.1.0)(@react-native-community/netinfo@12.1.6(react-native@0.86.3(@babel/core@7.29.7)(@types/react@19.2.17)(react@19.2.3))(react@19.2.3))
       '@react-native-community/netinfo':
-        specifier: 12.0.1
-        version: 12.0.1(react-native@0.86.3(@babel/core@7.29.7)(@types/react@19.2.17)(react@19.2.3))(react@19.2.3)
+        specifier: 12.1.6
+        version: 12.1.6(react-native@0.86.3(@babel/core@7.29.7)(@types/react@19.2.17)(react@19.2.3))(react@19.2.3)
       '@tanstack/intent':
         specifier: 0.5.7
         version: 0.5.7
@@ -135,7 +135,7 @@ importers:
         version: 0.1.0(@priemskiyyy/reach@0.1.0)
       '@priemskiyyy/reach-netinfo':
         specifier: 0.1.0
-        version: 0.1.0(@priemskiyyy/reach@0.1.0)(@react-native-community/netinfo@12.0.1(react-native@0.86.3(@babel/core@7.29.7)(@types/react@19.2.17)(react@19.2.3))(react@19.2.3))
+        version: 0.1.0(@priemskiyyy/reach@0.1.0)(@react-native-community/netinfo@12.1.6(react-native@0.86.3(@babel/core@7.29.7)(@types/react@19.2.17)(react@19.2.3))(react@19.2.3))
       '@priemskiyyy/shift':
         specifier: workspace:*
         version: link:../../packages/core
@@ -155,8 +155,8 @@ importers:
         specifier: workspace:*
         version: link:../../packages/adapters/react-native
       '@react-native-community/netinfo':
-        specifier: 12.0.1
-        version: 12.0.1(react-native@0.86.3(@babel/core@7.29.7)(@types/react@19.2.17)(react@19.2.3))(react@19.2.3)
+        specifier: 12.1.6
+        version: 12.1.6(react-native@0.86.3(@babel/core@7.29.7)(@types/react@19.2.17)(react@19.2.3))(react@19.2.3)
       class-variance-authority:
         specifier: 0.7.1
         version: 0.7.1
@@ -336,7 +336,7 @@ importers:
         version: 0.1.0
       '@priemskiyyy/reach-netinfo':
         specifier: 0.1.0
-        version: 0.1.0(@priemskiyyy/reach@0.1.0)(@react-native-community/netinfo@12.0.1(react-native@0.86.3(@babel/core@7.29.7)(@types/react@19.2.17)(react@19.2.3))(react@19.2.3))
+        version: 0.1.0(@priemskiyyy/reach@0.1.0)(@react-native-community/netinfo@12.1.6(react-native@0.86.3(@babel/core@7.29.7)(@types/react@19.2.17)(react@19.2.3))(react@19.2.3))
       '@priemskiyyy/shift':
         specifier: workspace:*
         version: link:../../packages/core
@@ -356,8 +356,8 @@ importers:
         specifier: workspace:*
         version: link:../../packages/adapters/sqlite
       '@react-native-community/netinfo':
-        specifier: 12.0.1
-        version: 12.0.1(react-native@0.86.3(@babel/core@7.29.7)(@types/react@19.2.17)(react@19.2.3))(react@19.2.3)
+        specifier: 12.1.6
+        version: 12.1.6(react-native@0.86.3(@babel/core@7.29.7)(@types/react@19.2.17)(react@19.2.3))(react@19.2.3)
       expo:
         specifier: 57.0.23
         version: 57.0.23(@babel/core@7.29.7)(@expo/dom-webview@57.0.1)(react-dom@19.2.3(react@19.2.3))(react-native-web@0.21.3(react-dom@19.2.3(react@19.2.3))(react@19.2.3))(react-native@0.86.3(@babel/core@7.29.7)(@types/react@19.2.17)(react@19.2.3))(react@19.2.3)(typescript@6.0.3)
@@ -1477,8 +1477,8 @@ packages:
   '@quansync/fs@1.1.0':
     resolution: {integrity: sha512-qAPG/t3HqML1TlN7sY/pTbEjzFVAKsMjNNMGheyDosro+kT4iw2KCUoHcVdmliwWjorm4elZbgNQyU2eD97eDg==}
 
-  '@react-native-community/netinfo@12.0.1':
-    resolution: {integrity: sha512-P/3caXIvfYSJG8AWJVefukg+ZGRPs+M4Lp3pNJtgcTYoJxCjWrKQGNnCkj/Cz//zWa/avGed0i/wzm0T8vV2IQ==}
+  '@react-native-community/netinfo@12.1.6':
+    resolution: {integrity: sha512-inv2UEGcmsh5BrOLn0ZexFwJTSAQHomXSWfVcHg9r0W/cJjj5j6wBfsxioKUyk49q4YbZazS09KG8NJwZS5llg==}
     peerDependencies:
       react: '*'
       react-native: '>=0.59'
@@ -6470,11 +6470,11 @@ snapshots:
     dependencies:
       '@priemskiyyy/reach': 0.1.0
 
-  '@priemskiyyy/reach-netinfo@0.1.0(@priemskiyyy/reach@0.1.0)(@react-native-community/netinfo@12.0.1(react-native@0.86.3(@babel/core@7.29.7)(@types/react@19.2.17)(react@19.2.3))(react@19.2.3))':
+  '@priemskiyyy/reach-netinfo@0.1.0(@priemskiyyy/reach@0.1.0)(@react-native-community/netinfo@12.1.6(react-native@0.86.3(@babel/core@7.29.7)(@types/react@19.2.17)(react@19.2.3))(react@19.2.3))':
     dependencies:
       '@priemskiyyy/reach': 0.1.0
     optionalDependencies:
-      '@react-native-community/netinfo': 12.0.1(react-native@0.86.3(@babel/core@7.29.7)(@types/react@19.2.17)(react@19.2.3))(react@19.2.3)
+      '@react-native-community/netinfo': 12.1.6(react-native@0.86.3(@babel/core@7.29.7)(@types/react@19.2.17)(react@19.2.3))(react@19.2.3)
 
   '@priemskiyyy/reach@0.1.0': {}
 
@@ -6486,7 +6486,7 @@ snapshots:
     dependencies:
       quansync: 1.0.0
 
-  '@react-native-community/netinfo@12.0.1(react-native@0.86.3(@babel/core@7.29.7)(@types/react@19.2.17)(react@19.2.3))(react@19.2.3)':
+  '@react-native-community/netinfo@12.1.6(react-native@0.86.3(@babel/core@7.29.7)(@types/react@19.2.17)(react@19.2.3))(react@19.2.3)':
     dependencies:
       react: 19.2.3
       react-native: 0.86.3(@babel/core@7.29.7)(@types/react@19.2.17)(react@19.2.3)
